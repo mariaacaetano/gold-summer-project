@@ -1,0 +1,5 @@
+UPDATE content SET body='Texto preliminar para revisão antes da publicação.\n\nOs acessórios contam com a garantia legal prevista no Código de Defesa do Consumidor. A Gold não oferece garantia contratual adicional. O prazo legal para reclamar de vícios aparentes ou de fácil constatação é de 30 dias para produtos não duráveis e 90 dias para produtos duráveis, contados da entrega. Em caso de vício oculto, o prazo começa quando o defeito se evidencia.\n\nNas contratações realizadas fora do estabelecimento, incluindo quando aplicável pelo Instagram ou em atendimento domiciliar, o art. 49 prevê direito de arrependimento em até sete dias contados da assinatura ou do recebimento. Fale com a Gold pelos canais oficiais para exercer seus direitos.\n\nFonte: Lei nº 8.078/1990, arts. 24, 26 e 49.' WHERE id='garantia' AND body='';
+INSERT IGNORE INTO content (id,title,body,position,on_home,visible) VALUES
+ ('universo','O universo Gold','',5,1,0),
+ ('canais','Canais comerciais','https://www.instagram.com/goldsummerstore/\ngoldsummerstore@gmail.com',0,0,1),
+ ('privacidade','Política de privacidade','',14,0,0);

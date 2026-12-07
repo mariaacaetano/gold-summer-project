@@ -1,0 +1,107 @@
+import { notFound } from "next/navigation";
+import { contents } from "@/lib/catalog";
+import { email, instagram } from "@/lib/rules";
+import { LocalSelection } from "@/components/selection";
+import type { Metadata } from "next";
+export const dynamic = "force-dynamic";
+const titles: Record<string, string> = {
+  historia: "História da Gold",
+  fundadora: "A fundadora",
+  garantia: "Garantia e direitos do consumidor",
+  cuidados: "Cuidados e conservação",
+  privacidade: "Política de privacidade",
+  contato: "Contato e atendimento",
+  favoritos: "Favoritos",
+  sacola: "Sacola de seleção",
+};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ section: string }>;
+}): Promise<Metadata> {
+  const { section } = await params;
+  return {
+    title: titles[section],
+    robots: { index: !["sacola", "favoritos"].includes(section) },
+    alternates: { canonical: "/" + section },
+  };
+}
+export default async function Institutional({
+  params,
+}: {
+  params: Promise<{ section: string }>;
+}) {
+  const { section } = await params;
+  if (!Object.hasOwn(titles, section)) notFound();
+  const content = await contents();
+  const c = content.find((x) => x.id === section);
+  const [social, contact] = content
+    .find((x) => x.id === "canais")
+    ?.body.split("\n") ?? [instagram, email];
+  const local = section === "favoritos" || section === "sacola";
+  if (section === "fundadora" && c?.image_id) {
+    return (
+      <section className="section page editorial founder">
+        <div className="founder-copy">
+          <h1>{c.title}</h1>
+          {c.body && <p>{c.body}</p>}
+        </div>
+        <img
+          className="founder-portrait"
+          src={"/media/" + c.image_id}
+          alt="Retrato da fundadora da Gold Summer Store"
+          width={864}
+          height={1536}
+        />
+      </section>
+    );
+  }
+  return (
+    <section className="section page prose">
+      <h1>{c?.title || titles[section]}</h1>
+      {local ? (
+        <LocalSelection kind={section} instagram={social || instagram} />
+      ) : (
+        <>
+          {c?.image_id && (
+            <img src={"/media/" + c.image_id} alt={c.title} loading="lazy" />
+          )}
+          {c?.body ? (
+            <p>{c.body}</p>
+          ) : section === "privacidade" ? (
+            <>
+              <p>
+                O site guarda favoritos, itens da sacola e a indicação de
+                primeira visita no seu navegador. Você pode apagar esses dados
+                nas configurações do navegador.
+              </p>
+              <p>
+                Links de solicitação podem incluir referências técnicas dos
+                produtos, quantidades, região e horário. A hospedagem pode
+                manter registros técnicos, como IP, URL, horário de acesso e
+                erros. A área administrativa usa um cookie de sessão.
+              </p>
+              <p>
+                Ao abrir o Instagram, você acessa o serviço da Meta. Para
+                dúvidas sobre privacidade, escreva para{" "}
+                <a href={"mailto:" + (contact || email)}>{contact || email}</a>.
+              </p>
+            </>
+          ) : section === "contato" ? null : (
+            <p>
+              Conteúdo em preparação. Fale com a Gold para mais informações.
+            </p>
+          )}
+          {section === "contato" && (
+            <div className="actions">
+              <a className="button" href={social || instagram}>
+                Instagram
+              </a>
+              <a href={"mailto:" + (contact || email)}>{contact || email}</a>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

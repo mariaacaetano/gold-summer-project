@@ -1,0 +1,153 @@
+import { hasDb, rows } from "./db";
+import { menuPhotography } from "./editorial";
+import { storeSections } from "./store-sections";
+export type Category = {
+  id: string;
+  name: string;
+  position: number;
+  active: number;
+};
+export type Product = {
+  id: string;
+  sku: string;
+  name: string;
+  description: string;
+  category_id: string;
+  collection_id: string | null;
+  cents: number;
+  promo: number | null;
+  available: number;
+  launch: number;
+  featured: number;
+  published: number;
+  material: string;
+  dimensions: string;
+  care: string;
+  warranty: string;
+  image: string | null;
+  imageAlt: string | null;
+};
+export type Content = {
+  id: string;
+  title: string;
+  body: string;
+  image_id: string | null;
+  visible: number;
+  position: number;
+  on_home: number;
+};
+export type Region = {
+  id: string;
+  city: string;
+  neighborhood: string;
+  min_fee: number;
+  max_fee: number;
+  active: number;
+};
+export type Schedule = { kind: string; day: string; time: string };
+export const categories = async (
+  table: "categories" | "collections" = "categories",
+  all = false,
+): Promise<Category[]> =>
+  hasDb()
+    ? rows(
+        "SELECT * FROM " +
+          table +
+          (all ? "" : " WHERE active=1") +
+          " ORDER BY position,name",
+      )
+    : table === "categories"
+      ? [
+          ...menuPhotography,
+          { id: "colares", name: "Colares" },
+          { id: "outros", name: "Outros" },
+          ...storeSections,
+        ].map(({ id, name }, position) => ({ id, name, position, active: 1 }))
+      : [];
+export async function products({
+  id,
+  all = false,
+  search,
+  category,
+  categoryIds,
+  collection,
+  availability,
+  launch,
+  featured,
+  min,
+  max,
+  limit = 60,
+  offset = 0,
+  ids,
+}: {
+  id?: string;
+  all?: boolean;
+  search?: string;
+  category?: string;
+  categoryIds?: string[];
+  collection?: string;
+  availability?: string;
+  launch?: boolean;
+  featured?: boolean;
+  min?: number;
+  max?: number;
+  limit?: number;
+  offset?: number;
+  ids?: string[];
+} = {}) {
+  if (!hasDb() || ids?.length === 0 || categoryIds?.length === 0) return [];
+  const clauses = all ? ["1=1"] : ["p.published=1", "c.active=1"];
+  const values: (string | number)[] = [];
+  const add = (sql: string, ...args: (string | number)[]) => {
+    clauses.push(sql);
+    values.push(...args);
+  };
+  if (id) add("p.id=?", id);
+  if (ids) add("p.id IN (" + ids.map(() => "?").join(",") + ")", ...ids);
+  if (search)
+    add("(LOCATE(?, p.name)>0 OR LOCATE(?, p.sku)>0)", search, search);
+  if (category) add("p.category_id=?", category);
+  if (categoryIds)
+    add(
+      "p.category_id IN (" + categoryIds.map(() => "?").join(",") + ")",
+      ...categoryIds,
+    );
+  if (collection) add("p.collection_id=? AND co.active=1", collection);
+  if (availability === "sim" || availability === "nao")
+    add("p.available=?", Number(availability === "sim"));
+  if (launch) add("p.launch=1");
+  if (featured) add("p.featured=1");
+  if (min !== undefined) add("COALESCE(p.promo,p.cents)>=?", min);
+  if (max !== undefined) add("COALESCE(p.promo,p.cents)<=?", max);
+  return rows<Product>(
+    "SELECT p.*, ph.media_id AS image, ph.alt AS imageAlt FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN collections co ON co.id=p.collection_id LEFT JOIN photos ph ON ph.product_id=p.id AND ph.position=0 WHERE " +
+      clauses.join(" AND ") +
+      " ORDER BY p.created_at DESC,p.id LIMIT ? OFFSET ?",
+    [...values, limit, offset],
+  );
+}
+export const photos = (id: string) =>
+  rows<{ media_id: string; alt: string }>(
+    "SELECT media_id,alt FROM photos WHERE product_id=? ORDER BY position",
+    [id],
+  );
+export const contents = async (all = false): Promise<Content[]> =>
+  hasDb()
+    ? rows(
+        "SELECT * FROM content " +
+          (all ? "" : "WHERE visible=1 ") +
+          "ORDER BY position,id",
+      )
+    : [];
+export const regions = async (all = false): Promise<Region[]> =>
+  hasDb()
+    ? rows(
+        "SELECT * FROM regions " +
+          (all ? "" : "WHERE active=1 ") +
+          "ORDER BY city,neighborhood",
+      )
+    : [];
+export const schedule = async (): Promise<Schedule[]> =>
+  hasDb() ? rows("SELECT kind,day,time FROM schedule ORDER BY day,time") : [];
+export const productPrice = (product: Product) =>
+  product.promo ?? product.cents;
