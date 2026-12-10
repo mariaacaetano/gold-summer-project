@@ -8,6 +8,11 @@
 
 - Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.
 
+## História da Gold
+
+- Página “História da Gold” atualizada com o texto aprovado pela proprietária, em oito parágrafos e com a frase final em destaque.
+- Migração 007 publica o conteúdo na página institucional; o texto continua editável no painel administrativo.
+
 ## Banco local persistente e exportação
 
 - MySQL exclusivo da Gold em Docker Compose, na porta local 3308, com dados em volume persistente e credenciais fora do código.

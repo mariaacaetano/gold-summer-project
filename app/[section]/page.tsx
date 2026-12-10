@@ -14,6 +14,12 @@ const titles: Record<string, string> = {
   favoritos: "Favoritos",
   sacola: "Sacola de seleção",
 };
+function ContentParagraphs({ text }: { text: string }) {
+  return text.split(/\r?\n\s*\r?\n/).filter(Boolean).map((paragraph, index) => {
+    const bold = paragraph.match(/^\*\*(.+)\*\*$/s);
+    return <p key={index}>{bold ? <strong>{bold[1]}</strong> : paragraph}</p>;
+  });
+}
 export async function generateMetadata({
   params,
 }: {
@@ -44,7 +50,7 @@ export default async function Institutional({
       <section className="section page editorial founder">
         <div className="founder-copy">
           <h1>{c.title}</h1>
-          {c.body && <p>{c.body}</p>}
+          {c.body && <ContentParagraphs text={c.body} />}
         </div>
         <img
           className="founder-portrait"
@@ -67,7 +73,7 @@ export default async function Institutional({
             <img src={"/media/" + c.image_id} alt={c.title} loading="lazy" />
           )}
           {c?.body ? (
-            <p>{c.body}</p>
+            <ContentParagraphs text={c.body} />
           ) : section === "privacidade" ? (
             <>
               <p>
