@@ -93,7 +93,6 @@ export default async function Layout({
             <h2>A Gold</h2>
             <Link href="/historia">História da Gold</Link>
             <Link href="/fundadora">Fundadora</Link>
-            <Link href="/catalogo">Catálogo</Link>
           </nav>
           <nav aria-label="Atendimento">
             <h2>Atendimento</h2>

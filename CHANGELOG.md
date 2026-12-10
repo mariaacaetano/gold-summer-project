@@ -69,6 +69,10 @@
 - `db:backup` exporta o banco e as imagens em SQL compactado para a futura migração à hospedagem.
 - Painel administrativo conectado ao banco; criação da conta exige senha e confirmação do autenticador no terminal da proprietária.
 
+## Links do rodapé
+
+- Link “Catálogo” removido da seção “A Gold”.
+
 ## Quadro de mensagens do catálogo
 
 - Fundo das mensagens de catálogo vazio ou sem resultados atualizado para `#faa7b8`.
