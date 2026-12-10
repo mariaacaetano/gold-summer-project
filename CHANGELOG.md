@@ -5,6 +5,12 @@
 - Migração 021 substitui a apresentação da Maria pelo texto enviado pela proprietária, mantendo os parágrafos, os dois destaques e a assinatura em duas linhas.
 - Página e prévia administrativa usam a formatação Markdown existente também para destaques dentro dos parágrafos.
 
+## Sacola lateral
+
+- Sacola abre em painel pela direita, sobre a página atual, pelo ícone do cabeçalho ou ao adicionar uma peça. Fecha pelo X, Esc, clique fora ou “Continuar escolhendo”, com foco contido no painel e rolagem de fundo bloqueada.
+- Fotos, quantidades com controles +/−, remoção, limpeza e total estimado dos itens disponíveis. A seleção continua no navegador, com contador atualizado também entre abas; preços são consultados no catálogo ao abrir.
+- Rodapé da sacola mantém cópia do link de seleção e abertura do Instagram para atendimento. A rota antiga `/sacola` abre o painel sobre o catálogo. No celular, a sacola usa toda a largura, com movimento reduzido respeitado.
+
 ## Categorias sem posição manual
 
 - Removidos o campo de posição, a indicação nos resumos e as opções de ordenação por posição das categorias. O padrão passa a ser nome A–Z, mantendo busca e ordenação por nome, criação ou estado ativo.

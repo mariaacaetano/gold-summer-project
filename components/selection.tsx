@@ -2,25 +2,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
-import { encodeSelection, selection, price, type Selection } from "@/lib/rules";
-function read(key: string): Selection {
-  try {
-    const result = selection.safeParse(
-      JSON.parse(localStorage.getItem(key) || "{}"),
-    );
-    return result.success ? result.data : {};
-  } catch {
-    return {};
-  }
-}
-function persist(key: string, items: Selection) {
-  try {
-    localStorage.setItem(key, JSON.stringify(items));
-    return true;
-  } catch {
-    return false;
-  }
-}
+import { selection, price, encodeSelection, type Selection } from "@/lib/rules";
+import { openBag, persistSelection as persist, readSelection as read, selectionChanged } from "@/lib/browser-selection";
+import { GoldIcon } from "./gold-icon";
 export function ProductActions({
   id,
   available,
@@ -47,6 +31,7 @@ export function ProductActions({
       setMessage("O navegador bloqueou o armazenamento da seleção.");
       return;
     }
+    if (key === "gold-sacola") window.dispatchEvent(new Event(openBag));
     if (key === "gold-favoritos") setSaved(Boolean(items[id]));
     setMessage(
       key === "gold-favoritos"
@@ -77,9 +62,11 @@ export function ProductActions({
 export function Share({
   path,
   instagram,
+  compact = false,
 }: {
   path: string;
   instagram: string;
+  compact?: boolean;
 }) {
   const [message, setMessage] = useState("");
   const [link, setLink] = useState("");
@@ -109,14 +96,14 @@ export function Share({
           Abrir Instagram
         </a>
       </div>
-      <label>
+      {compact ? <details className="bag-share-link"><summary>Ver link da seleção</summary><label>Link compartilhável<input readOnly value={link} onFocus={event => event.currentTarget.select()} /></label></details> : <label>
         Link compartilhável
         <input
           readOnly
           value={link}
           onFocus={(e) => e.currentTarget.select()}
         />
-      </label>
+      </label>}
       <p role="status">{message}</p>
     </>
   );
@@ -125,12 +112,12 @@ export function Summary({
   items,
   products,
   onChange,
-  favorites = false,
+  compact = false,
 }: {
   items: Selection;
   products: Product[];
   onChange?: (id: string, n: number) => void;
-  favorites?: boolean;
+  compact?: boolean;
 }) {
   const list = new Map(products.map((p) => [p.id, p]));
   const total = Object.entries(items).reduce((sum, [id, n]) => {
@@ -144,14 +131,14 @@ export function Summary({
           const p = list.get(id);
           return (
             <li key={id}>
-              {p?.image && (
+              {p?.image ? (
                 <img
                   src={"/media/" + p.image}
                   alt={p.imageAlt || p.name}
                   width="72"
                   height="72"
                 />
-              )}
+              ) : compact ? <span className="bag-item-placeholder"><GoldIcon name="bag" /></span> : null}
               <div>
                 {p ? (
                   <>
@@ -164,9 +151,12 @@ export function Summary({
                 ) : (
                   <p>Acessório removido ou indisponível no catálogo.</p>
                 )}
-                {!favorites &&
-                  (onChange ? (
-                    <label>
+                {(onChange ? (
+                    compact ? <div className="bag-quantity" role="group" aria-label={"Quantidade de " + (p?.name || id)}>
+                      <button type="button" aria-label={"Diminuir quantidade de " + (p?.name || id)} disabled={n <= 1} onClick={() => onChange(id, n - 1)}>−</button>
+                      <input type="number" aria-label={"Quantidade de " + (p?.name || id)} min={1} max={99} value={n} onChange={event => {const value=event.target.valueAsNumber;if(Number.isInteger(value)&&value>=1&&value<=99)onChange(id,value);}} />
+                      <button type="button" aria-label={"Aumentar quantidade de " + (p?.name || id)} disabled={n >= 99} onClick={() => onChange(id, n + 1)}>+</button>
+                    </div> : <label>
                       Quantidade
                       <input
                         type="number"
@@ -184,12 +174,12 @@ export function Summary({
                   ) : (
                     <p>Quantidade: {n}</p>
                   ))}
-                {!favorites && Boolean(p?.available) && p && (
+                {Boolean(p?.available) && p && (
                   <p>Subtotal: {price((p.promo ?? p.cents) * n)}</p>
                 )}
               </div>
               {onChange && (
-                <button className="outline" onClick={() => onChange(id, 0)}>
+                <button className="outline" aria-label={compact ? "Remover " + (p?.name || "peça da sacola") : undefined} onClick={() => onChange(id, 0)}>
                   Remover
                 </button>
               )}
@@ -197,7 +187,7 @@ export function Summary({
           );
         })}
       </ul>
-      {!favorites && (
+      {!compact && (
         <>
           <strong>Total estimado dos itens disponíveis: {price(total)}</strong>
           <p>
@@ -209,6 +199,79 @@ export function Summary({
     </>
   );
 }
+export function BagSelection() {
+  const key = "gold-sacola";
+  const [items, setItems] = useState<Selection | null>(null);
+  const [result, setResult] = useState<{
+    query: string;
+    products: Product[];
+    error: boolean;
+  } | null>(null);
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    const refresh = () => setItems(read(key));
+    refresh();
+    window.addEventListener("storage", refresh);
+    window.addEventListener(selectionChanged, refresh);
+    return () => { window.removeEventListener("storage", refresh); window.removeEventListener(selectionChanged, refresh); };
+  }, [key]);
+  const query = Object.keys(items || {}).join(",");
+  useEffect(() => {
+    if (!query) return;
+    const abort = new AbortController();
+    fetch("/api/catalogo?ids=" + encodeURIComponent(query), {
+      signal: abort.signal,
+    })
+      .then((r) => {
+        if (!r.ok) throw new Error();
+        return r.json();
+      })
+      .then((products) => setResult({ query, products, error: false }))
+      .catch(() => {
+        if (!abort.signal.aborted)
+          setResult({ query, products: [], error: true });
+      });
+    return () => abort.abort();
+  }, [query]);
+  function update(next: Selection) {
+    if (persist(key, next)) setItems(next);
+    else setStatus("Não foi possível salvar a seleção.");
+  }
+  if (!items) return <p role="status">Carregando seleção…</p>;
+  if (!query)
+    return (
+      <div className="bag-empty">
+        <span className="bag-empty-symbol"><GoldIcon name="bag" /></span>
+        <h2>
+          Sua sacola está vazia
+        </h2>
+        <p>Encontre suas próximas peças e traga um pouco mais de verão para o seu dia.</p>
+        <Link className="button" href="/catalogo">
+          Explorar catálogo
+        </Link>
+      </div>
+    );
+  if (result?.query !== query)
+    return <p role="status">Consultando o catálogo…</p>;
+  if (result.error)
+    return (
+      <p role="alert">
+        Não foi possível consultar o catálogo. Recarregue a página.
+      </p>
+    );
+    const total = Object.entries(items).reduce((sum,[id,quantity]) => {
+      const product=result.products.find(product=>product.id===id);
+      return sum + (product?.available ? (product.promo ?? product.cents)*quantity : 0);
+    },0);
+    return <div className="bag-selection">
+      <div className="bag-items"><Summary items={items} products={result.products} compact onChange={(id,n)=>{const next={...items};if(n)next[id]=n;else delete next[id];update(next);}} />
+        <button type="button" className="bag-clear" onClick={()=>{if(confirm("Limpar todos os itens da sacola?"))update({});}}>Limpar sacola</button>
+        {status && <p role="alert">{status}</p>}
+      </div>
+      <div className="bag-summary"><p className="bag-total"><span>Total estimado</span><strong>{price(total)}</strong></p><p>Preços e disponibilidade serão confirmados no atendimento.</p><Share compact path={"/solicitacao?s="+encodeURIComponent(encodeSelection(items))} instagram="https://www.instagram.com/goldsummerstore/" /></div>
+    </div>;
+}
+
 export function LocalSelection({
   kind,
   instagram,
@@ -278,7 +341,6 @@ export function LocalSelection({
       <Summary
         items={items}
         products={result.products}
-        favorites={favorites}
         onChange={(id, n) => {
           const next = { ...items };
           if (n) next[id] = n;

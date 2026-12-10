@@ -5,6 +5,7 @@ import "@fontsource-variable/lora/wght-italic.css";
 import "./style.css";
 import "./editorial.css";
 import "./search.css";
+import "./bag.css";
 import { instagram } from "@/lib/rules";
 import { requireProductionUrl } from "@/lib/db";
 import { categories, contents } from "@/lib/catalog";
@@ -13,6 +14,7 @@ import BrandImage from "@/components/brand-image";
 import { GoldIcon } from "@/components/gold-icon";
 import { SiteSearch } from "@/components/site-search";
 import { SiteFooter } from "@/components/site-footer";
+import { BagDrawer } from "@/components/bag-drawer";
 import { GoldMenu } from "@/components/gold-menu";
 export const metadata: Metadata = {
   metadataBase: requireProductionUrl(),
@@ -65,9 +67,7 @@ export default async function Layout({
               <Link href="/favoritos" aria-label="Favoritos">
                 <GoldIcon name="heart" />
               </Link>
-              <Link href="/sacola" aria-label="Sacola">
-                <GoldIcon name="bag" />
-              </Link>
+              <BagDrawer/>
             </nav>
             <GoldMenu />
           </div>

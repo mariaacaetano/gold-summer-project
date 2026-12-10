@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, products } from "@/lib/catalog";
 import { ProductCard } from "@/components/product";
-import { catalogSearchMatches } from "@/lib/search";
 import { CatalogFilters } from "@/components/catalog-filters";
 import { storeSections } from "@/lib/store-sections";
+import { catalogSearchMatches } from "@/lib/search";
+import { OpenBagOnLoad } from "@/components/bag-drawer";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Catálogo",
@@ -63,6 +64,7 @@ export default async function Catalog({
     }).toString();
   return (
     <section className="section page catalog-page">
+      {val("sacola")==="1" && <OpenBagOnLoad/>}
       <p className="eyebrow">GOLD SUMMER STORE</p>
       <h1>{section?.name ?? "Catálogo"}</h1>
       <div className="catalog-layout">
