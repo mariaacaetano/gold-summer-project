@@ -4,6 +4,11 @@
 
 - Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
 
+## Cuidados com as peças
+
+- Migração 012 torna visível a página “Cuidados com as peças” com o texto enviado pela proprietária, organizado em introdução, listas de cuidados com semijoias e peças folheadas, óculos de sol e relógios, contato pelo Instagram e a assinatura da Gold.
+- Subtítulos e negritos destacam os cuidados, incluindo a retirada das semijoias antes de dormir e a ausência de resistência à água dos relógios. O conteúdo continua editável no painel.
+
 ## Página de garantia
 
 - Títulos e links da garantia simplificados para “Garantia”, incluindo a página, a Home, os produtos e o campo do painel.

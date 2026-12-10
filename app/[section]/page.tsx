@@ -9,7 +9,7 @@ const titles: Record<string, string> = {
   historia: "História da Gold",
   fundadora: "A fundadora",
   garantia: "Garantia",
-  cuidados: "Cuidados e conservação",
+  cuidados: "Cuidados com as peças",
   privacidade: "Política de privacidade",
   contato: "Contato e atendimento",
   favoritos: "Favoritos",
