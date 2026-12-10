@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
 
 const defaults: Content[] = [
-  ["inicio", "Gold Summer Store", "Mais do que acessórios, um estilo de vida."],
+  ["inicio", "Gold Summer Store", "Permita-se ser sempre o verão."],
   ["categorias", "Explore por categoria", ""],
   ["borboleta", "Conjunto Borboleta", "Delicadeza e brilho em cada detalhe."],
   [
