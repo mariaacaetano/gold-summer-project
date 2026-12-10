@@ -4,12 +4,14 @@ import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
 import "./style.css";
 import "./editorial.css";
+import "./search.css";
 import { instagram } from "@/lib/rules";
 import { requireProductionUrl } from "@/lib/db";
-import { contents } from "@/lib/catalog";
+import { categories, contents } from "@/lib/catalog";
 import { storeSections } from "@/lib/store-sections";
 import BrandImage from "@/components/brand-image";
 import { GoldIcon } from "@/components/gold-icon";
+import { SiteSearch } from "@/components/site-search";
 import { SiteFooter } from "@/components/site-footer";
 import { GoldMenu } from "@/components/gold-menu";
 export const metadata: Metadata = {
@@ -32,7 +34,7 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
-  const sections = await contents();
+  const [sections, groups] = await Promise.all([contents(), categories()]);
   const settings = sections.find((c) => c.id === "canais");
   const [social] = settings?.body.split("\n") ?? [instagram];
   return (
@@ -59,9 +61,7 @@ export default async function Layout({
           </nav>
           <div className="gold-header-actions">
             <nav aria-label="Minha seleção">
-              <Link href="/catalogo#filtros" aria-label="Buscar no catálogo">
-                <GoldIcon name="search" />
-              </Link>
+              <SiteSearch categories={groups.map(({ id, name }) => ({ id, name }))} />
               <Link href="/favoritos" aria-label="Favoritos">
                 <GoldIcon name="heart" />
               </Link>

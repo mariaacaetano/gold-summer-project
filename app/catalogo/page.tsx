@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, products } from "@/lib/catalog";
 import { ProductCard } from "@/components/product";
+import { catalogSearchMatches } from "@/lib/search";
 import { CatalogFilters } from "@/components/catalog-filters";
 import { storeSections } from "@/lib/store-sections";
 export const dynamic = "force-dynamic";
@@ -34,8 +35,11 @@ export default async function Catalog({
     categories(),
     categories("collections"),
   ]);
+  const query = val("q").trim();
+  const { categoryIds } = catalogSearchMatches(query, groups);
   const items = await products({
-    search: val("q"),
+    search: query,
+    searchCategoryIds: categoryIds,
     category: val("categoria"),
     categoryIds: section?.categories,
     collection: val("colecao"),

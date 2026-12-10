@@ -71,6 +71,7 @@ export async function products({
   id,
   all = false,
   search,
+  searchCategoryIds,
   category,
   categoryIds,
   collection,
@@ -86,6 +87,7 @@ export async function products({
   id?: string;
   all?: boolean;
   search?: string;
+  searchCategoryIds?: string[];
   category?: string;
   categoryIds?: string[];
   collection?: string;
@@ -107,8 +109,18 @@ export async function products({
   };
   if (id) add("p.id=?", id);
   if (ids) add("p.id IN (" + ids.map(() => "?").join(",") + ")", ...ids);
-  if (search)
-    add("(LOCATE(?, p.name)>0 OR LOCATE(?, p.sku)>0)", search, search);
+  if (search) {
+    const categoryMatch = searchCategoryIds?.length
+      ? " OR p.category_id IN (" + searchCategoryIds.map(() => "?").join(",") + ")"
+      : "";
+    add(
+      "(LOCATE(?, p.name)>0 OR LOCATE(?, p.sku)>0" + categoryMatch + ")",
+      search,
+      search,
+      ...(searchCategoryIds ?? []),
+    );
+  }
+
   if (category) add("p.category_id=?", category);
   if (categoryIds)
     add(

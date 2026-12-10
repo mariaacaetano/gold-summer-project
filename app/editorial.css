@@ -59,7 +59,8 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.gold-header-actions > nav a,
+.gold-header-actions > nav > a,
+.site-search-trigger,
 .gold-menu summary {
   display: grid;
   place-items: center;
@@ -392,7 +393,8 @@
   .gold-header .brand img {
     width: 68px;
   }
-  .gold-header-actions > nav a,
+  .gold-header-actions > nav > a,
+  .site-search-trigger,
   .gold-menu summary {
     width: 42px;
   }

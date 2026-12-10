@@ -86,6 +86,14 @@
 - `db:backup` exporta o banco e as imagens em SQL compactado para a futura migração à hospedagem.
 - Painel administrativo conectado ao banco; criação da conta exige senha e confirmação do autenticador no terminal da proprietária.
 
+## Busca pela lupa do cabeçalho
+
+- Janela de pesquisa no computador e no celular, com sugestões ao digitar para produtos, tipos de peça e catálogos.
+- Produtos publicados com foto, preço atual, referência e disponibilidade; acesso ao produto ou aos resultados completos no catálogo.
+- Categorias e seções reconhecem acentos, singular e plural. A busca por um tipo também encontra os produtos cadastrados nessa categoria.
+- Sem resultados ou em caso de falha na consulta, a navegação por categorias e catálogos permanece disponível.
+- Requisições antigas são canceladas; a janela fecha por Esc, botão ou clique fora e devolve o foco à lupa.
+
 ## Links do rodapé
 
 - Link “Catálogo” removido da seção “A Gold”.

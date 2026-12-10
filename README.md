@@ -21,7 +21,7 @@ Preserve `.local/mysql` e o volume do banco. Remover o volume com `docker compos
 
 ## Operação
 
-- **Produtos** — Cadastre SKU, nome e categoria. Para publicar, acrescente descrição, valor e fotografia. Os campos de preço do painel usam centavos. Use a ordem das imagens para escolher a foto principal. Um rascunho pode ser conferido pela prévia privada.
+- **Busca** — A lupa abre a pesquisa de produtos, tipos de peça e catálogos. Os resultados aparecem enquanto a pessoa digita; Enter ou “Pesquisar” abre o catálogo com o mesmo termo. Sem um produto correspondente, a pessoa pode explorar outra categoria ou o catálogo completo. Produtos só aparecem após publicação no banco.
 - **Conteúdo** — Edite os registros iniciais e adicione seções editoriais. Use posição, visibilidade e exibição na página inicial. Em Canais comerciais, informe primeiro o perfil HTTPS do Instagram e depois o e-mail. Revise os textos institucionais antes de exibi-los.
 - **Entregas** — A página `/entregas`, acessível pelas quatro opções do rodapé, mostra retirada gratuita e taxas locais por bairro. Conforme aprovado pela proprietária, as entregas usam as mesmas regiões ativas e valores cadastrados para visitas. Alterar essas taxas no painel atualiza ambas as páginas. Frete de transportadora/Correios é calculado individualmente por pedido conforme a localidade e o peso da caixa; valores e prazos são consultados pelo Instagram. Pelos Correios, são enviadas somente semijoias; produtos Natura e Avon não são enviados por essa modalidade.
 Consulte [deploy](DEPLOYMENT.md), [arquitetura](ARCHITECTURE.md) e [aceitação](ACCEPTANCE.md).
