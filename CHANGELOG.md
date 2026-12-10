@@ -4,6 +4,10 @@
 
 - Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
 
+## Texto da fundadora
+
+- Parágrafo sobre a formação no Instituto Federal Catarinense substituído pelo texto enviado pela proprietária, com a remoção do trecho sobre a chegada do instituto à cidade.
+
 ## Cor do cabeçalho e do card do catálogo
 
 - Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.
