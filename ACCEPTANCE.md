@@ -1,5 +1,9 @@
 # Aceitação local
 
+## Editor de conteúdo — 8 de dezembro de 2026
+
+- TypeScript e verificação de espaços do diff aprovados. Componente renderizado sem acesso ao banco e conferido no navegador em 1440 e 390 px: campo com peso 400, orientação Markdown visível e associada ao campo por `aria-describedby`.
+
 ## Fundo fluido do admin — 8 de dezembro de 2026
 
 - TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.

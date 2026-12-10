@@ -77,7 +77,7 @@ export function ContentEditor({ text, rich = false }: { text: string; rich?: boo
     <div className="admin-text-editor">
       <div className="admin-editor-heading"><span>Conteúdo da página</span><button type="button" className="admin-quiet-button" aria-expanded={preview} onClick={() => setPreview(!preview)}>{preview ? "Ocultar prévia" : "Ver prévia do texto"}</button></div>
       <label>Texto<textarea ref={input} name="body" aria-describedby={hint} value={value} onChange={event => setValue(event.target.value)} maxLength={20000} rows={12} /></label>
-      <small id={hint}>Separe os parágrafos com uma linha em branco.</small>
+      <small id={hint}>Escreva em Markdown (MD). Separe os parágrafos com uma linha em branco.{rich && " Use ### para subtítulos, - para listas e [texto](https://...) para links."}</small>
       {preview && <div className="admin-content-preview"><p className="admin-overline">Prévia do texto</p>{rich ? <InstitutionalContent text={value || "O seu texto aparece aqui enquanto você escreve."} /> : <div className="institutional-content">{(value || "O seu texto aparece aqui enquanto você escreve.").split(/\r?\n\s*\r?\n/).filter(Boolean).map((paragraph, index) => <p key={index}>{/^\*\*.+\*\*$/s.test(paragraph) ? <strong>{paragraph.slice(2, -2)}</strong> : paragraph}</p>)}</div>}</div>}
     </div>
   );

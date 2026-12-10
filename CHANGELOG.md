@@ -1,5 +1,10 @@
 # Histórico
 
+## Orientação do editor de conteúdo
+
+- Campo de texto com orientação explícita para escrever em Markdown (MD), exemplos de subtítulos, listas e links nas páginas de cuidados e garantia e ajuda associada ao campo para leitores de tela.
+- O corpo editável usa peso normal, sem herdar o negrito do rótulo.
+
 ## Fundo fluido na entrada do admin
 
 - A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
