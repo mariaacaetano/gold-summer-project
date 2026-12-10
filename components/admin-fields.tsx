@@ -1,8 +1,7 @@
 import { type Product, type Category, type Collection, type Content, type Region, type Schedule, photos } from "@/lib/catalog";
 import { AdminForm } from "./admin-form";
-import { ContentEditor, MoneyField, PhotoUpload, ScheduleTime } from "./admin-inputs";
-import { saveProduct, deleteProduct, saveGroup, deleteGroup, saveContent, saveRegion, deleteRegion, saveSchedule, deleteSchedule } from "@/app/admin/manage";
-
+import { ContentEditor, MoneyField, PhotoUpload } from "./admin-inputs";
+import { saveProduct, deleteProduct, saveGroup, deleteGroup, saveContent, saveRegion, deleteRegion, deleteSchedule } from "@/app/admin/manage";
 import { scheduleRuleLabel, scheduleRuleSummary } from "@/lib/visit-calendar";
 import { productFinishes } from "@/lib/product-finishes";
 
@@ -52,7 +51,7 @@ export function ContentForm({ item }: { item?: Content }) {
   return <AdminForm action={saveContent} resetOnSuccess={!item}>
     {item ? <input type="hidden" name="id" value={item.id} /> : <label>Identificador da seção<input name="id" required pattern="[a-z0-9][a-z0-9-]{0,63}" placeholder="Ex.: novidades-do-verao" /><small>Use letras minúsculas e hífens, sem espaços ou acentos.</small></label>}
     <label>Título<input name="title" required defaultValue={item?.title} maxLength={160} /></label>
-    {item?.id === "canais" ? <label>URL do Instagram e e-mail em linhas separadas<textarea name="body" defaultValue={item.body} maxLength={20000} /><small>Perfil do Instagram na primeira linha e e-mail na segunda.</small></label> : <ContentEditor text={item?.body || ""} rich={item?.id === "garantia" || item?.id === "cuidados"} />}
+    {item?.id === "canais" ? <label>URL do Instagram e e-mail em linhas separadas<textarea name="body" defaultValue={item.body} maxLength={20000} /><small>Perfil do Instagram na primeira linha e e-mail na segunda.</small></label> : <ContentEditor text={item?.body || ""} rich={item?.id === "garantia" || item?.id === "cuidados" || item?.id === "fundadora"} />}
     {item?.image_id && <div className="admin-current-image"><img src={"/media/" + item.image_id} alt={item.title} width={160} /><Check name="remove-image" label="Remover fotografia" /></div>}
     <PhotoUpload name="image" label="Fotografia" />
     <fieldset className="admin-fieldset"><legend>Exibição</legend><div className="admin-switches"><Check name="visible" label="Visível" on={Boolean(item?.visible)} /><Check name="on_home" label="Exibir na página inicial" on={Boolean(item?.on_home)} /></div><label>Posição na página inicial<input type="number" name="position" defaultValue={item?.position ?? 0} min={0} max={10000} required /><small>Números menores aparecem primeiro.</small></label></fieldset>

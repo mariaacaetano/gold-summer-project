@@ -1,5 +1,9 @@
 # Aceitação local
 
+## Texto da fundadora — 8 de dezembro de 2026
+
+- Migração 021 aplicada. Texto completo conferido no navegador em 1440 e 390 px, com os seis parágrafos, os dois destaques e a quebra da assinatura; fotografia e links de LinkedIn/GitHub preservados. Sem rolagem horizontal. TypeScript e verificação de espaços do diff aprovados.
+
 ## Categorias sem posição — 8 de dezembro de 2026
 
 - Migração 019 conferida em banco descartável, preservando nomes, estados, datas e o vínculo de um produto existente, e aplicada localmente. Build e TypeScript aprovados; 71 testes passaram e 11 de autenticação dependentes de ambiente foram ignorados nesta rodada.

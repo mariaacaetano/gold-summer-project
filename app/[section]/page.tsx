@@ -52,7 +52,7 @@ export default async function Institutional({
       <section className="section page editorial founder">
         <div className="founder-copy">
           <h1>{c.title}</h1>
-          {c.body && <ContentParagraphs text={c.body} />}
+          {c.body && <InstitutionalContent text={c.body} />}
         </div>
         <div className="founder-profile">
           <img
@@ -97,7 +97,7 @@ export default async function Institutional({
             <img src={"/media/" + c.image_id} alt={c.title} loading="lazy" />
           )}
           {c?.body ? (
-            section === "garantia" || section === "cuidados" ? (
+            section === "garantia" || section === "cuidados" || section === "fundadora" ? (
               <InstitutionalContent text={c.body} />
             ) : (
               <ContentParagraphs text={c.body} />
