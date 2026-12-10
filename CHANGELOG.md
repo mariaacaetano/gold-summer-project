@@ -1,5 +1,9 @@
 # Histórico
 
+## Menu superior responsivo
+
+- Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
+
 ## Cor do cabeçalho e do card do catálogo
 
 - Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.

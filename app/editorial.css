@@ -67,6 +67,9 @@
   min-height: 44px;
   cursor: pointer;
 }
+.gold-menu {
+  display: none;
+}
 .gold-menu summary::marker {
   content: "";
 }
@@ -149,6 +152,9 @@
 @media (max-width: 1040px) {
   .gold-primary {
     display: none;
+  }
+  .gold-menu {
+    display: block;
   }
 }
 @media (max-width: 650px) {
