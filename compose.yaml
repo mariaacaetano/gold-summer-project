@@ -1,0 +1,43 @@
+name: gold-summer-local
+
+services:
+  db:
+    image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3308:3306"
+    environment:
+      MYSQL_DATABASE: gold_summer
+      MYSQL_USER: gold_app
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      MYSQL_PASSWORD_FILE: /run/secrets/mysql_app_password
+      TZ: America/Sao_Paulo
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    secrets:
+      - mysql_root_password
+      - mysql_app_password
+      - mysql_root_client
+      - mysql_app_client
+    healthcheck:
+      test: ["CMD", "mysql", "--defaults-extra-file=/run/secrets/mysql_app_client", "--database=gold_summer", "--execute=SELECT 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mysql_data:
+
+secrets:
+  mysql_root_password:
+    file: .local/mysql/root-password
+  mysql_app_password:
+    file: .local/mysql/app-password
+  mysql_root_client:
+    file: .local/mysql/root.cnf
+  mysql_app_client:
+    file: .local/mysql/app.cnf

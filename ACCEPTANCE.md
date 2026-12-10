@@ -1,5 +1,16 @@
 # Aceitação local
 
+## Banco local com Docker — 7 de dezembro de 2026
+
+Verificado em Linux com Node.js 24.14.0, Docker Compose e MySQL 8.0.46:
+
+- Banco `gold_summer` criado em contêiner próprio, acessível em `127.0.0.1:3308`, com seis migrações aplicadas e catálogo vazio.
+- Reinício do contêiner preservou o banco; repetir `db:local` preservou as credenciais e a chave TOTP existentes.
+- Backup `db:backup` gerado e restaurado em banco descartável. Uma exportação adicional de teste preservou bytes binários, acentos, emoji e valores em centavos.
+- Compilação de produção, verificação TypeScript e 37 testes unitários aprovados. Os 14 testes Playwright passaram com MySQL real, incluindo autenticação com segundo fator e busca de produtos publicados.
+- Testes que criam registros executados somente em bancos descartáveis `gold_test_*`, removidos ao final. O banco da proprietária permaneceu com zero produtos e zero contas administrativas após a verificação.
+- `admin:create` alcançou o pedido de e-mail administrativo, sem solicitar conexão ou senha do MySQL. A conta será cadastrada pela proprietária no próprio terminal.
+
 Verificação executada em 6 de dezembro de 2026, no Windows com Node.js 22, Chromium e MariaDB 11.8 em instância isolada no WSL.
 
 | Área | Resultado | Arquivos |

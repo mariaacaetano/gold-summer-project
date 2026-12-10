@@ -6,6 +6,6 @@ Next.js App Router, React e TypeScript servem a vitrine e o painel no mesmo apli
 
 As imagens enviadas ficam em uma tabela de mídia após recodificação WebP. Assim sobrevivem à substituição do diretório da aplicação e acompanham o backup do banco. A rota de mídia verifica a visibilidade atual ou uma sessão administrativa. Compare o crescimento do banco e o tamanho dos dumps com os limites do plano.
 
-Dados de clientes e pedidos são dispensáveis. O navegador guarda apenas identificadores e quantidades nas seleções. O link recebe um formato versionado validado no servidor. Usar o site sem banco é possível para prévia da identidade e do catálogo vazio. A operação administrativa, o catálogo cadastrado e a agenda requerem conexão real.
+O ambiente local dispõe de um MySQL exclusivo em Docker Compose, exposto apenas em `127.0.0.1:3308`. O volume nomeado guarda os dados; segredos por arquivo mantêm as senhas fora do Compose e do código. `scripts/local-db.ts` prepara a configuração, preserva a chave TOTP existente, aplica migrações e exporta backups SQL compactados. O formato de exportação permite mover os dados para uma base MySQL da hospedagem sem depender do volume Docker local.
 
 A marca em `public/marca` deriva dos originais em `Imagens/midia kit`. A fotografia de abertura e as duas cenas de campanha em `public/editorial` são recortes de `Imagens/landing`. Os títulos e links das cenas são renderizados em HTML. As fotos de categoria vêm de `Imagens/menu`. Os originais permanecem nessas pastas.

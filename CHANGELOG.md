@@ -1,5 +1,12 @@
 # Histórico
 
+## Banco local persistente e exportação
+
+- MySQL exclusivo da Gold em Docker Compose, na porta local 3308, com dados em volume persistente e credenciais fora do código.
+- Comando `db:local` prepara o banco e aplica migrações; `db:up` e `db:stop` controlam o serviço preservando os dados.
+- `db:backup` exporta o banco e as imagens em SQL compactado para a futura migração à hospedagem.
+- Painel administrativo conectado ao banco; criação da conta exige senha e confirmação do autenticador no terminal da proprietária.
+
 ## Atualização editorial
 
 - Nova página inicial com abertura fotográfica, oito categorias ilustradas e os editoriais Borboleta e Búzios.

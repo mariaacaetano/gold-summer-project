@@ -7,6 +7,10 @@
     "build": "next build",
     "start": "next start",
     "db:migrate": "node --experimental-strip-types scripts/setup.ts migrate",
+    "db:local": "node --experimental-strip-types scripts/local-db.ts setup",
+    "db:up": "docker compose up -d --wait --wait-timeout 120 db",
+    "db:stop": "docker compose stop db",
+    "db:backup": "node --experimental-strip-types scripts/local-db.ts backup",
     "admin:create": "node --experimental-strip-types scripts/setup.ts admin",
     "admin:recover": "node --experimental-strip-types scripts/setup.ts recover",
     "test:e2e": "playwright test"

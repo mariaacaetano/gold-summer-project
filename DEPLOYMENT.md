@@ -10,6 +10,8 @@ Node.js 22, Next.js full-stack e banco MySQL estão documentados para Business/U
 
 ## Backup, atualizações e restauração
 
+No ambiente local com Docker, execute `npm run db:backup`. O arquivo `backups/gold-summer-*.sql.gz` contém as tabelas e os uploads do banco, incluindo os registros das migrações. As imagens binárias são exportadas em hexadecimal. O dump usa uma transação consistente e omite comandos globais de GTID e criação de tablespaces; evite executar migrações enquanto a exportação estiver em andamento.
+
 Exportar banco e mídia juntos em arquivo protegido. Verificar a inclusão de todos os objetos e preservar uma cópia segura de `TOTP_KEY` separadamente. Confirmar retenção no hPanel. Antes de migrar, restaurar uma cópia em banco de homologação e testar catálogo, agenda e login. Aplicar as migrações pendentes depois do backup, instalar a versão e conferir os fluxos essenciais. Para recuperar, restaurar um dump em banco separado, configurar a mesma chave, validar e apontar o aplicativo para a base recuperada. Sessões restauradas podem ser revogadas removendo-as da base por procedimento administrativo autorizado.
 
 Limites e política de backup da conta, disponibilidade de terminal, capacidade do banco, conexão e restauração no ambiente real ainda dependem de validação no hPanel.

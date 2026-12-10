@@ -4,11 +4,20 @@ Boutique digital de acessórios femininos e atendimento domiciliar pelo Instagra
 
 ## Ambiente local
 
-1. Use Node.js 22 e execute `npm ci`.
-2. Copie `.env.example` para `.env.local`. A vitrine pode ser visualizada sem banco, com o catálogo vazio.
-3. Para testar a operação completa, crie um banco MySQL/MariaDB dedicado com padrão `utf8mb4` e configure `DATABASE_URL`. Gere uma chave com `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` e guarde-a em `TOTP_KEY`.
-4. Execute `npm run db:migrate` e depois `npm run admin:create` em terminal privado. Cadastre o segredo no autenticador e valide um código de seis dígitos. Guarde os códigos de recuperação offline.
-5. Execute `npm run dev` e acesse http://localhost:3000. O painel fica em `/admin`.
+## Banco local com Docker
+
+O banco `gold_summer` fica em `127.0.0.1:3308`, no projeto Compose `gold-summer-local`. O usuário da aplicação tem acesso somente ao banco da Gold. O volume `gold-summer-local_mysql_data` guarda os dados entre reinícios; as credenciais ficam em `.local/mysql` e `.env.local`, fora do Git. A aplicação continua rodando com `npm run dev` ou `npm start`.
+
+A conexão local usa a chave pública do próprio contêiner para autenticar no MySQL, obtida diretamente pelo Docker. Essa configuração acompanha a URL local; ao mudar de servidor, configure uma nova `DATABASE_URL` com os parâmetros do destino.
+
+O acesso em `/admin` usa um código de seis dígitos enviado exclusivamente para `goldsummerstore@gmail.com`, sem senha do site. O código expira em dez minutos, é de uso único e só funciona no navegador que o solicitou. A conta é criada automaticamente após a primeira confirmação. `admin:create` é um alias de `admin:email`. O catálogo começa vazio para o cadastro pela proprietária.
+
+- `npm run db:up`: inicia o banco já configurado e aguarda ficar pronto.
+- `npm run db:stop`: para o banco preservando os dados.
+- `npm run db:local`: prepara ou reutiliza a configuração local e aplica migrações pendentes, preservando senhas e a chave existentes.
+- `npm run db:backup`: exporta banco e imagens para `backups/gold-summer-*.sql.gz`, com acesso restrito ao usuário local e fora do Git.
+
+Preserve `.local/mysql` e o volume do banco. Remover o volume com `docker compose down -v` apaga os dados locais. A configuração usa [segredos por arquivo do Compose](https://docs.docker.com/compose/how-tos/use-secrets/) e exportação por [mysqldump](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html).
 
 ## Operação
 
