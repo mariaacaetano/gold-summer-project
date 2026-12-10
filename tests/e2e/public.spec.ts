@@ -115,6 +115,22 @@ for (const width of [390, 1440]) {
       await expect(
         page.getByRole("heading", { name: "Natura & Avon", exact: true }),
       ).toBeVisible();
+      if (width === 390) {
+        await expect(
+          page.getByLabel("Buscar por nome ou referência"),
+        ).toBeHidden();
+        await page.getByRole("button", { name: "Abrir filtros" }).click();
+        await expect(page.getByRole("dialog", { name: "Filtros" })).toBeVisible();
+      } else {
+        await expect(
+          page.getByRole("button", { name: "Abrir filtros" }),
+        ).toBeHidden();
+        const sidebar = await page
+          .getByRole("complementary", { name: "Filtros do catálogo" })
+          .boundingBox();
+        const results = await page.locator(".catalog-results").boundingBox();
+        expect(sidebar!.x + sidebar!.width).toBeLessThan(results!.x);
+      }
       await expect(
         page.getByRole("combobox", { name: "Categoria" }).locator("option"),
       ).toHaveText(["Todas", "Natura", "Avon"]);
@@ -123,6 +139,8 @@ for (const width of [390, 1440]) {
         .getByRole("region", { name: "Explore por categoria" })
         .getByRole("link", { name: "Brincos", exact: true })
         .click();
+      if (width === 390)
+        await page.getByRole("button", { name: "Abrir filtros" }).click();
       await expect(
         page.getByRole("combobox", { name: "Categoria", exact: true }),
       ).toHaveValue("brincos");
@@ -133,6 +151,14 @@ for (const width of [390, 1440]) {
       await expect(
         page.getByRole("heading", { name: "Nenhum acessório encontrado" }),
       ).toBeVisible();
+      await expect(page).toHaveURL(/q=sem\+registro\+encontrado\+xyz/);
+      if (width === 390) {
+        await expect(page.getByRole("dialog")).toBeHidden();
+        await page.getByRole("button", { name: "Abrir filtros" }).click();
+      }
+      await expect(page.getByLabel("Buscar por nome ou referência")).toHaveValue(
+        "sem registro encontrado xyz",
+      );
     },
   );
 }
@@ -154,6 +180,56 @@ test("links antigos de Natura e Avon abrem o catálogo conjunto com filtros por 
     await expect(page).toHaveURL(/\/catalogo\?linha=natura-avon$/);
     await expect(category).toHaveValue("");
   }
+});
+test("modal dos filtros fecha, devolve o foco e acompanha a largura da tela", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.goto("/catalogo?linha=natura#filtros");
+  const modal = page.getByRole("dialog", { name: "Filtros" });
+  const trigger = page.getByRole("button", { name: "Abrir filtros" });
+  await expect(modal).toBeVisible();
+  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
+  const accessibility = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(accessibility.violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("button", { name: "Fechar filtros" }).click();
+  await expect(modal).toBeHidden();
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await trigger.click();
+  await page.getByRole("button", { name: "Fechar filtros" }).focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(modal.getByRole("link", { name: "Limpar" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Fechar filtros" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(modal).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.mouse.click(4, 4);
+  await expect(modal).toBeHidden();
+  await page.goto("/catalogo#filtros");
+  await expect(modal).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByLabel("Buscar por nome ou referência")).toBeVisible();
+  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
+  await page.goto("/catalogo?linha=natura&q=teste");
+  await page.getByRole("link", { name: "Limpar", exact: true }).click();
+  await expect(page).toHaveURL(/\/catalogo\?linha=natura-avon$/);
+  await page.setViewportSize({ width: 390, height: 640 });
+  await expect(page.getByLabel("Buscar por nome ou referência")).toBeHidden();
+  await trigger.click();
+  await expect(modal).toBeVisible();
+  await page.getByLabel("Buscar por nome ou referência").fill("busca temporária");
+  await modal.getByRole("link", { name: "Limpar" }).click();
+  await expect(modal).toBeHidden();
+  await trigger.click();
+  await expect(page.getByLabel("Buscar por nome ou referência")).toHaveValue("");
+  expect(
+    await page.locator("body").evaluate((el) => el.scrollWidth),
+  ).toBeLessThanOrEqual(390);
 });
 test("estados vazios, validação e rotas protegidas", async ({
   page,

@@ -15,6 +15,15 @@ const paths = {
     </>
   ),
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+  filter: (
+    <>
+      <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10" />
+      <circle cx="9" cy="6" r="2" />
+      <circle cx="15" cy="12" r="2" />
+      <circle cx="9" cy="18" r="2" />
+    </>
+  ),
+  close: <path d="m6 6 12 12M6 18 18 6" />,
   instagram: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="5" />
