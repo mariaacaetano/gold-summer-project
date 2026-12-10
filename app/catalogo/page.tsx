@@ -25,7 +25,10 @@ export default async function Catalog({
     1,
     Math.min(10000, Number.parseInt(val("pagina")) || 1),
   );
-  const section = storeSections.find(({ id }) => id === val("linha"));
+  const sectionId = ["natura", "avon"].includes(val("linha"))
+    ? "natura-avon"
+    : val("linha");
+  const section = storeSections.find(({ id }) => id === sectionId);
   const [groups, collections, items] = await Promise.all([
     categories(),
     categories("collections"),

@@ -70,6 +70,11 @@
 - Páginas internas usam rosa nos botões, filtros, cabeçalho e detalhes, com fundos suaves.
 - A paleta sazonal da landing page permanece independente das páginas internas.
 
+## Natura & Avon
+
+- Marcas reunidas em uma única opção no menu e página de catálogo, com filtro para escolher Natura ou Avon.
+- Links antigos das duas marcas continuam abrindo a página conjunta.
+
 ## Marca no cabeçalho
 
 - Link “Home” adicionado antes das categorias nos menus do computador e do celular.

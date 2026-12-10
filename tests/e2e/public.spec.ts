@@ -91,8 +91,7 @@ for (const width of [390, 1440]) {
         "Semijoias",
         "Acessórios",
         "Masculino",
-        "Natura",
-        "Avon",
+        "Natura & Avon",
       ];
       const desktopMenu = page.getByRole("navigation", {
         name: "Menu principal",
@@ -110,15 +109,15 @@ for (const width of [390, 1440]) {
         await expect(desktopMenu.getByRole("link")).toHaveText(expectedMenu);
       }
       await (width === 390 ? mobileMenu : desktopMenu)
-        .getByRole("link", { name: "Natura", exact: true })
+        .getByRole("link", { name: "Natura & Avon", exact: true })
         .click();
-      await expect(page).toHaveURL(/\/catalogo\?linha=natura$/);
+      await expect(page).toHaveURL(/\/catalogo\?linha=natura-avon$/);
       await expect(
-        page.getByRole("heading", { name: "Natura", exact: true }),
+        page.getByRole("heading", { name: "Natura & Avon", exact: true }),
       ).toBeVisible();
       await expect(
         page.getByRole("combobox", { name: "Categoria" }).locator("option"),
-      ).toHaveText(["Todas", "Natura"]);
+      ).toHaveText(["Todas", "Natura", "Avon"]);
       await page.goto("/");
       await page
         .getByRole("region", { name: "Explore por categoria" })
@@ -137,6 +136,25 @@ for (const width of [390, 1440]) {
     },
   );
 }
+test("links antigos de Natura e Avon abrem o catálogo conjunto com filtros por marca", async ({
+  page,
+}) => {
+  for (const brand of ["natura", "avon"]) {
+    await page.goto("/catalogo?linha=" + brand);
+    await expect(
+      page.getByRole("heading", { name: "Natura & Avon", exact: true }),
+    ).toBeVisible();
+    const category = page.getByRole("combobox", { name: "Categoria", exact: true });
+    await expect(category.locator("option")).toHaveText(["Todas", "Natura", "Avon"]);
+    await category.selectOption(brand);
+    await page.getByRole("button", { name: "Aplicar filtros" }).click();
+    await expect(page).toHaveURL(new RegExp("linha=natura-avon.*categoria=" + brand));
+    await expect(category).toHaveValue(brand);
+    await page.getByRole("link", { name: "Limpar", exact: true }).click();
+    await expect(page).toHaveURL(/\/catalogo\?linha=natura-avon$/);
+    await expect(category).toHaveValue("");
+  }
+});
 test("estados vazios, validação e rotas protegidas", async ({
   page,
   request,

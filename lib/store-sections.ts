@@ -20,6 +20,5 @@ export const storeSections = [
     categories: ["acessorios", "oculos", "relogios", "outros"],
   },
   { id: "masculino", name: "Masculino", categories: ["masculino"] },
-  { id: "natura", name: "Natura", categories: ["natura"] },
-  { id: "avon", name: "Avon", categories: ["avon"] },
+  { id: "natura-avon", name: "Natura & Avon", categories: ["natura", "avon"] },
 ];

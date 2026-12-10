@@ -62,7 +62,9 @@ export const categories = async (
           { id: "colares", name: "Colares" },
           { id: "correntes", name: "Correntes" },
           { id: "outros", name: "Outros" },
-          ...storeSections,
+          ...storeSections.filter(({ id }) => id !== "natura-avon"),
+          { id: "natura", name: "Natura" },
+          { id: "avon", name: "Avon" },
         ].map(({ id, name }, position) => ({ id, name, position, active: 1 }))
       : [];
 export async function products({
