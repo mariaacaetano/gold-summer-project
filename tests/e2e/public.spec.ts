@@ -240,9 +240,8 @@ test("estados vazios, validação e rotas protegidas", async ({
     page.getByRole("heading", { name: "Sua sacola está vazia" }),
   ).toBeVisible();
   await page.goto("/favoritos");
-  await expect(
-    page.getByRole("heading", { name: "Seus favoritos ficam aqui" }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/catalogo$/);
+  await expect(page.getByRole("link", {name:"Favoritos",exact:true})).toHaveCount(0);
   await page.goto("/solicitacao?s=1:produto.100");
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
     "link é inválido",

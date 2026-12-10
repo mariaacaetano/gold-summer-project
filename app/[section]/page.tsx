@@ -3,7 +3,6 @@ import { contents } from "@/lib/catalog";
 import { email, instagram } from "@/lib/rules";
 import { InstitutionalContent } from "@/components/institutional-content";
 import { GoldIcon } from "@/components/gold-icon";
-import { LocalSelection } from "@/components/selection";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 const titles: Record<string, string> = {
@@ -13,8 +12,6 @@ const titles: Record<string, string> = {
   cuidados: "Cuidados com as peças",
   privacidade: "Política de privacidade",
   contato: "Contato e atendimento",
-  favoritos: "Favoritos",
-  sacola: "Sacola de seleção",
 };
 function ContentParagraphs({ text }: { text: string }) {
   return text.split(/\r?\n\s*\r?\n/).filter(Boolean).map((paragraph, index) => {
@@ -30,7 +27,6 @@ export async function generateMetadata({
   const { section } = await params;
   return {
     title: titles[section],
-    robots: { index: !["sacola", "favoritos"].includes(section) },
     alternates: { canonical: "/" + section },
   };
 }
@@ -46,7 +42,6 @@ export default async function Institutional({
   const [social, contact] = content
     .find((x) => x.id === "canais")
     ?.body.split("\n") ?? [instagram, email];
-  const local = section === "favoritos" || section === "sacola";
   if (section === "fundadora" && c?.image_id) {
     return (
       <section className="section page editorial founder">
@@ -89,10 +84,7 @@ export default async function Institutional({
   return (
     <section className="section page prose">
       <h1>{c?.title || titles[section]}</h1>
-      {local ? (
-        <LocalSelection kind={section} instagram={social || instagram} />
-      ) : (
-        <>
+      <>
           {c?.image_id && (
             <img src={"/media/" + c.image_id} alt={c.title} loading="lazy" />
           )}
@@ -105,7 +97,7 @@ export default async function Institutional({
           ) : section === "privacidade" ? (
             <>
               <p>
-                O site guarda favoritos, itens da sacola e a indicação de
+                O site guarda itens da sacola e a indicação de
                 primeira visita no seu navegador. Você pode apagar esses dados
                 nas configurações do navegador.
               </p>
@@ -145,8 +137,7 @@ export default async function Institutional({
               </section>
             </div>
           )}
-        </>
-      )}
+      </>
     </section>
   );
 }

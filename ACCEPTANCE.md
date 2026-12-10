@@ -4,6 +4,13 @@
 
 - Migração 021 aplicada. Texto completo conferido no navegador em 1440 e 390 px, com os seis parágrafos, os dois destaques e a quebra da assinatura; fotografia e links de LinkedIn/GitHub preservados. Sem rolagem horizontal. TypeScript e verificação de espaços do diff aprovados.
 
+## Sacola lateral — 8 de dezembro de 2026
+
+- Build de produção, TypeScript e verificação de espaços aprovados; 71 testes unitários passaram, com 11 de autenticação dependentes de ambiente não executados nesta rodada. Doze cenários Playwright de sacola, vitrine, navegação, autenticação e compartilhamento aprovados em banco descartável e SMTP local.
+- Sacola conferida em 1440 e 390 px, vazia e com produtos, sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe no painel. Capturas revisadas; abertura pela direita, largura total no celular e movimento reduzido conferidos.
+- Verificados abertura pelo cabeçalho e ao adicionar sem mudar a página, foco e Tab/Shift+Tab, Esc, clique externo, X e continuar escolhendo; rolagem de fundo bloqueada. Quantidades de 1 a 99, contador, remoção, limpeza, persistência após recarregar e sincronização entre abas aprovadas.
+- Total conferido com promoção, alteração real de preço e itens indisponíveis, removidos ou privados; produtos de rascunho não são expostos. Link copiado contém somente identificadores e quantidades e abre a solicitação com preços atuais. A rota antiga `/sacola` abre o painel sobre o catálogo. Nenhum produto de teste foi cadastrado no banco da proprietária.
+
 ## Categorias sem posição — 8 de dezembro de 2026
 
 - Migração 019 conferida em banco descartável, preservando nomes, estados, datas e o vínculo de um produto existente, e aplicada localmente. Build e TypeScript aprovados; 71 testes passaram e 11 de autenticação dependentes de ambiente foram ignorados nesta rodada.

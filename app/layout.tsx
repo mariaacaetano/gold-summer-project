@@ -11,11 +11,10 @@ import { requireProductionUrl } from "@/lib/db";
 import { categories, contents } from "@/lib/catalog";
 import { storeSections } from "@/lib/store-sections";
 import BrandImage from "@/components/brand-image";
-import { GoldIcon } from "@/components/gold-icon";
+import { GoldMenu } from "@/components/gold-menu";
 import { SiteSearch } from "@/components/site-search";
 import { SiteFooter } from "@/components/site-footer";
 import { BagDrawer } from "@/components/bag-drawer";
-import { GoldMenu } from "@/components/gold-menu";
 export const metadata: Metadata = {
   metadataBase: requireProductionUrl(),
   title: {
@@ -64,9 +63,6 @@ export default async function Layout({
           <div className="gold-header-actions">
             <nav aria-label="Minha seleção">
               <SiteSearch categories={groups.map(({ id, name }) => ({ id, name }))} />
-              <Link href="/favoritos" aria-label="Favoritos">
-                <GoldIcon name="heart" />
-              </Link>
               <BagDrawer/>
             </nav>
             <GoldMenu />

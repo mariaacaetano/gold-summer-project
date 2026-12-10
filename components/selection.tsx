@@ -12,52 +12,16 @@ export function ProductActions({
   id: string;
   available: boolean;
 }) {
-  const [saved, setSaved] = useState(false);
   const [message, setMessage] = useState("");
-  useEffect(() => {
-    setSaved(Boolean(read("gold-favoritos")[id]));
-  }, [id]);
-  function add(key: string) {
-    const items = read(key);
-    if (key === "gold-favoritos" && items[id]) delete items[id];
-    else
-      items[id] =
-        key === "gold-favoritos" ? 1 : Math.min(99, (items[id] || 0) + 1);
-    if (!selection.safeParse(items).success) {
-      setMessage("O limite é de 25 acessórios por lista.");
-      return;
-    }
-    if (!persist(key, items)) {
-      setMessage("O navegador bloqueou o armazenamento da seleção.");
-      return;
-    }
-    if (key === "gold-sacola") window.dispatchEvent(new Event(openBag));
-    if (key === "gold-favoritos") setSaved(Boolean(items[id]));
-    setMessage(
-      key === "gold-favoritos"
-        ? items[id]
-          ? "Salvo nos favoritos."
-          : "Removido dos favoritos."
-        : "Adicionado à sacola.",
-    );
+  function add() {
+    const items = read("gold-sacola");
+    items[id] = Math.min(99, (items[id] || 0) + 1);
+    if (!selection.safeParse(items).success) { setMessage("O limite é de 25 acessórios na sacola."); return; }
+    if (!persist("gold-sacola", items)) { setMessage("O navegador bloqueou o armazenamento da seleção."); return; }
+    window.dispatchEvent(new Event(openBag));
+    setMessage("Adicionado à sacola.");
   }
-  return (
-    <>
-      <div className="actions">
-        <button disabled={!available} onClick={() => add("gold-sacola")}>
-          Adicionar à sacola
-        </button>
-        <button
-          className="outline"
-          aria-pressed={saved}
-          onClick={() => add("gold-favoritos")}
-        >
-          {saved ? "Remover dos favoritos" : "Favoritar"}
-        </button>
-      </div>
-      <p role="status">{message}</p>
-    </>
-  );
+  return <><div className="actions"><button disabled={!available} onClick={add}>Adicionar à sacola</button></div><p role="status">{message}</p></>;
 }
 export function Share({
   path,
@@ -270,103 +234,4 @@ export function BagSelection() {
       </div>
       <div className="bag-summary"><p className="bag-total"><span>Total estimado</span><strong>{price(total)}</strong></p><p>Preços e disponibilidade serão confirmados no atendimento.</p><Share compact path={"/solicitacao?s="+encodeURIComponent(encodeSelection(items))} instagram="https://www.instagram.com/goldsummerstore/" /></div>
     </div>;
-}
-
-export function LocalSelection({
-  kind,
-  instagram,
-}: {
-  kind: "favoritos" | "sacola";
-  instagram: string;
-}) {
-  const key = "gold-" + kind;
-  const favorites = kind === "favoritos";
-  const [items, setItems] = useState<Selection | null>(null);
-  const [result, setResult] = useState<{
-    query: string;
-    products: Product[];
-    error: boolean;
-  } | null>(null);
-  const [status, setStatus] = useState("");
-  useEffect(() => {
-    const refresh = () => setItems(read(key));
-    refresh();
-    window.addEventListener("storage", refresh);
-    return () => window.removeEventListener("storage", refresh);
-  }, [key]);
-  const query = Object.keys(items || {}).join(",");
-  useEffect(() => {
-    if (!query) return;
-    const abort = new AbortController();
-    fetch("/api/catalogo?ids=" + encodeURIComponent(query), {
-      signal: abort.signal,
-    })
-      .then((r) => {
-        if (!r.ok) throw new Error();
-        return r.json();
-      })
-      .then((products) => setResult({ query, products, error: false }))
-      .catch(() => {
-        if (!abort.signal.aborted)
-          setResult({ query, products: [], error: true });
-      });
-    return () => abort.abort();
-  }, [query]);
-  function update(next: Selection) {
-    if (persist(key, next)) setItems(next);
-    else setStatus("Não foi possível salvar a seleção.");
-  }
-  if (!items) return <p role="status">Carregando seleção…</p>;
-  if (!query)
-    return (
-      <div className="empty">
-        <h2>
-          {favorites ? "Seus favoritos ficam aqui" : "Sua sacola está vazia"}
-        </h2>
-        <Link className="button" href="/catalogo">
-          Explorar catálogo
-        </Link>
-      </div>
-    );
-  if (result?.query !== query)
-    return <p role="status">Consultando o catálogo…</p>;
-  if (result.error)
-    return (
-      <p role="alert">
-        Não foi possível consultar o catálogo. Recarregue a página.
-      </p>
-    );
-  return (
-    <>
-      <Summary
-        items={items}
-        products={result.products}
-        onChange={(id, n) => {
-          const next = { ...items };
-          if (n) next[id] = n;
-          else delete next[id];
-          update(next);
-        }}
-      />
-      {!favorites && (
-        <>
-          <button
-            className="outline"
-            onClick={() => {
-              if (confirm("Limpar todos os itens da sacola?")) update({});
-            }}
-          >
-            Limpar sacola
-          </button>
-          <Share
-            path={
-              "/solicitacao?s=" + encodeURIComponent(encodeSelection(items))
-            }
-            instagram={instagram}
-          />
-        </>
-      )}
-      <p role="status">{status}</p>
-    </>
-  );
 }
