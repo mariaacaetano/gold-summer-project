@@ -60,6 +60,20 @@ body {
   font-weight: 400;
   line-height: 1.55;
 }
+#principal:not(:has(> .gold-home)) {
+  position: relative;
+  isolation: isolate;
+}
+#principal:not(:has(> .gold-home))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/marca/estampa.webp") center top / 640px auto repeat;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
 a {
   color: inherit;
 }
@@ -269,6 +283,11 @@ button:disabled {
 }
 .filters .actions {
   margin: 0;
+}
+@media (max-width: 800px) {
+  #principal:not(:has(> .gold-home))::before {
+    background-size: 480px auto;
+  }
 }
 .filters .check {
   align-self: center;

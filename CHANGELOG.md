@@ -28,6 +28,11 @@
 
 - Fundo do menu inferior atualizado para `#6b0a27`, mantendo textos brancos e a logo em branco e rosa claro.
 
+## Estampa floral nas páginas internas
+
+- Estampa oficial de flores da Gold aplicada ao fundo das páginas internas com opacidade de 3,5%, adaptada ao computador e ao celular.
+- Landing page, menus e rodapé conservam seus fundos; a estampa fica atrás do conteúdo e não interfere nos cliques.
+
 ## Cores dos menus definidas pela proprietária
 
 - Menu inferior com fundo `#820d2f` e menu superior com fundo `#ffa5c5`.
