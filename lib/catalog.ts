@@ -7,6 +7,12 @@ export type Category = {
   position: number;
   active: number;
 };
+export type Collection = {
+  id: string;
+  name: string;
+  description: string;
+  active: number;
+};
 export type Product = {
   id: string;
   sku: string;
@@ -45,16 +51,19 @@ export type Region = {
   active: number;
 };
 export type Schedule = { kind: string; day: string; time: string };
-export const categories = async (
+export function categories(table?: "categories", all?: boolean): Promise<Category[]>;
+export function categories(table: "collections", all?: boolean): Promise<Collection[]>;
+export function categories(table: "categories" | "collections", all?: boolean): Promise<(Category | Collection)[]>;
+export async function categories(
   table: "categories" | "collections" = "categories",
   all = false,
-): Promise<Category[]> =>
-  hasDb()
+): Promise<(Category | Collection)[]> {
+  return hasDb()
     ? rows(
         "SELECT * FROM " +
           table +
           (all ? "" : " WHERE active=1") +
-          " ORDER BY position,name",
+          (table === "collections" ? " ORDER BY name,id" : " ORDER BY position,name"),
       )
     : table === "categories"
       ? [
@@ -65,8 +74,9 @@ export const categories = async (
           ...storeSections.filter(({ id }) => id !== "natura-avon"),
           { id: "natura", name: "Natura" },
           { id: "avon", name: "Avon" },
-        ].map(({ id, name }, position) => ({ id, name, position, active: 1 }))
+        ].map(({ id, name }, position) => ({ id, name, active: 1, position }))
       : [];
+}
 export async function products({
   id,
   all = false,

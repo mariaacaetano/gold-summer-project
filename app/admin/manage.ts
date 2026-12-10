@@ -199,24 +199,34 @@ export async function deleteProduct(_prev: FormState, form: FormData) {
       await removeUnusedMedia(db, String(photo.media_id));
   });
 }
-const groupSchema = z.object({
+const groupFields = {
   id: z.union([idSchema, z.literal("")]),
   name: small,
-  position: integer.max(10000),
-  table: z.enum(["categories", "collections"]),
-});
+};
+const groupSchema = z.discriminatedUnion("table", [
+  z.object({ ...groupFields, table: z.literal("categories"), position: integer.max(10000) }),
+  z.object({ ...groupFields, table: z.literal("collections"), description: body }),
+]);
 export async function saveGroup(_prev: FormState, form: FormData) {
   return save("taxonomy-save", async (db) => {
-    const { id, name, position, table } = groupSchema.parse(values(form));
+    const input = groupSchema.parse(values(form));
+    const { id, name, table } = input;
+    if (input.table === "collections") {
+      if (id)
+        await db.execute("UPDATE collections SET name=?,description=?,active=? WHERE id=?", [name, input.description, checked(form, "active"), id]);
+      else
+        await db.execute("INSERT INTO collections (id,name,description,active) VALUES (?,?,?,?)", [randomUUID(), name, input.description, checked(form, "active")]);
+      return;
+    }
     if (id)
       await db.execute(
         "UPDATE " + table + " SET name=?,position=?,active=? WHERE id=?",
-        [name, position, checked(form, "active"), id],
+        [name, input.position, checked(form, "active"), id],
       );
     else
       await db.execute(
         "INSERT INTO " + table + " (id,name,position,active) VALUES (?,?,?,?)",
-        [randomUUID(), name, position, checked(form, "active")],
+        [randomUUID(), name, input.position, checked(form, "active")],
       );
   });
 }

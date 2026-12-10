@@ -10,6 +10,11 @@
 - A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
 - O celular usa uma composição mais leve para preservar a leitura. A imagem original continua intacta e é reutilizada pelo navegador.
 
+## Descrição das coleções
+
+- Coleções passam a ter nome, descrição e estado ativo, sem campo de posição. A descrição é salva no banco, exibida no resumo do registro e incluída na busca do painel.
+- Migração 015 adiciona a descrição e remove a coluna de posição apenas de coleções, preservando os demais dados. Coleções são listadas por nome; categorias mantêm a ordenação por posição.
+
 ## Admin mais intuitivo
 
 - Área de gestão com identidade própria, navegação lateral no computador e atalhos adaptados ao celular; tela de entrada renovada mantendo o acesso por código de e-mail.

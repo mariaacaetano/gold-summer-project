@@ -9,6 +9,11 @@
 - TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.
 - Capturas revisadas no computador, painel alto e celular: flores individuais sem faixas de repetição, com menos elementos no celular. Nenhum código de acesso foi solicitado e nenhum cadastro foi alterado.
 
+## Coleções com descrição — 7 de dezembro de 2026
+
+- Migração 015 aplicada. Build de produção e TypeScript aprovados; três cenários Playwright passaram em banco descartável, cobrindo o fluxo administrativo existente e a criação e edição de coleções com descrição.
+- Verificados ausência de posição nas coleções, descrição persistida após recarregar, resumo e busca pela descrição, e manutenção do campo de posição das categorias. Os dados de teste ficaram restritos ao banco descartável.
+
 ## Redesenho do admin — 7 de dezembro de 2026
 
 - Build de produção, TypeScript e 48 testes aprovados; quatro testes Playwright administrativos passaram usando apenas MySQL descartável e SMTP local.
