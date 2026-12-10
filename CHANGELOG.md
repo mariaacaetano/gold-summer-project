@@ -4,6 +4,11 @@
 
 - Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
 
+## Página de garantia
+
+- Títulos e links da garantia simplificados para “Garantia”, incluindo a página, a Home, os produtos e o campo do painel.
+- Migração 011 substitui o rascunho pelo texto enviado pela proprietária e torna a página visível, com subtítulos, listas, negritos e links para Instagram e a base legal no Planalto. O conteúdo continua editável no painel.
+
 ## Redes profissionais da fundadora
 
 - Card rosa “Conecte-se comigo” abaixo da foto na página “A fundadora”, com uma breve mensagem e links do LinkedIn e GitHub da Maria em formato de botão, no computador e no celular, com abertura em nova aba.

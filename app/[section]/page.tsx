@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { contents } from "@/lib/catalog";
 import { email, instagram } from "@/lib/rules";
+import { InstitutionalContent } from "@/components/institutional-content";
 import { LocalSelection } from "@/components/selection";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 const titles: Record<string, string> = {
   historia: "História da Gold",
   fundadora: "A fundadora",
-  garantia: "Garantia e direitos do consumidor",
+  garantia: "Garantia",
   cuidados: "Cuidados e conservação",
   privacidade: "Política de privacidade",
   contato: "Contato e atendimento",
@@ -95,7 +96,11 @@ export default async function Institutional({
             <img src={"/media/" + c.image_id} alt={c.title} loading="lazy" />
           )}
           {c?.body ? (
-            <ContentParagraphs text={c.body} />
+            section === "garantia" || section === "cuidados" ? (
+              <InstitutionalContent text={c.body} />
+            ) : (
+              <ContentParagraphs text={c.body} />
+            )
           ) : section === "privacidade" ? (
             <>
               <p>

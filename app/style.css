@@ -228,6 +228,24 @@ button:disabled {
 .editorial p {
   white-space: pre-wrap;
 }
+.institutional-content {
+  max-width: 75ch;
+}
+.institutional-content h2 {
+  margin: 2rem 0 1rem;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+.institutional-content ul {
+  padding-left: 1.5rem;
+}
+.institutional-content li + li {
+  margin-top: 0.75rem;
+}
+.institutional-content a {
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
 .founder {
   align-items: center;
 }

@@ -128,7 +128,7 @@ export async function ProductForm({
           <textarea name="care" defaultValue={p?.care} maxLength={20000} />
         </label>
         <label>
-          Garantia legal
+          Garantia
           <textarea
             name="warranty"
             defaultValue={p?.warranty}

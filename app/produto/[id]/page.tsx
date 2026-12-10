@@ -78,7 +78,7 @@ export default async function Detail({
             ["Material", p.material],
             ["Dimensões", p.dimensions],
             ["Cuidados", p.care],
-            ["Garantia legal", p.warranty],
+            ["Garantia", p.warranty],
           ]
             .filter(([, v]) => v)
             .map(([k, v]) => (
@@ -89,7 +89,7 @@ export default async function Detail({
             ))}
         </dl>
         <p>
-          <a href="/garantia">Garantia e direitos do consumidor</a>
+          <a href="/garantia">Garantia</a>
         </p>
       </div>
     </section>

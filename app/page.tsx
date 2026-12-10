@@ -268,7 +268,7 @@ export default async function Home() {
                 <span>{body}</span>
               </Link>
               <Link href="/garantia">
-                <strong>Garantia legal</strong>
+                <strong>Garantia</strong>
                 <span>Direitos do consumidor</span>
               </Link>
               <Link href="/contato">
