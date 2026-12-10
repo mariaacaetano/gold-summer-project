@@ -208,7 +208,7 @@ const groupFields = {
   name: small,
 };
 const groupSchema = z.discriminatedUnion("table", [
-  z.object({ ...groupFields, table: z.literal("categories"), position: integer.max(10000) }),
+  z.object({ ...groupFields, table: z.literal("categories") }),
   z.object({ ...groupFields, table: z.literal("collections"), description: body }),
 ]);
 export async function saveGroup(_prev: FormState, form: FormData) {
@@ -224,13 +224,13 @@ export async function saveGroup(_prev: FormState, form: FormData) {
     }
     if (id)
       await db.execute(
-        "UPDATE " + table + " SET name=?,position=?,active=? WHERE id=?",
-        [name, input.position, checked(form, "active"), id],
+        "UPDATE " + table + " SET name=?,active=? WHERE id=?",
+        [name, checked(form, "active"), id],
       );
     else
       await db.execute(
-        "INSERT INTO " + table + " (id,name,position,active) VALUES (?,?,?,?)",
-        [randomUUID(), name, input.position, checked(form, "active")],
+        "INSERT INTO " + table + " (id,name,active) VALUES (?,?,?)",
+        [randomUUID(), name, checked(form, "active")],
       );
   });
 }

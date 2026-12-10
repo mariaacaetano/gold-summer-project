@@ -1,5 +1,10 @@
 # Histórico
 
+## Categorias sem posição manual
+
+- Removidos o campo de posição, a indicação nos resumos e as opções de ordenação por posição das categorias. O padrão passa a ser nome A–Z, mantendo busca e ordenação por nome, criação ou estado ativo.
+- Migração 019 remove somente a coluna de posição das categorias, preservando nomes, identificadores, estados, datas e vínculos com produtos. As consultas da loja também usam ordem alfabética.
+
 ## Blocos e repetições na agenda
 
 - Selecionar um dia abre blocos de 30 minutos das 07:00 às 21:00, com seleção múltipla, seleção de todos, estados de disponibilidade e atalhos para o dia anterior e seguinte. Horários antigos fora dessa grade continuam visíveis.

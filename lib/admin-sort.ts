@@ -32,7 +32,7 @@ const status: AdminSortOption[] = [
   { value: "inativos", label: "Inativos primeiro" },
 ];
 export const adminSortOptions = {
-  categorias: [...names, ...dates, ...positions, ...status],
+  categorias: [...names, ...dates, ...status],
   colecoes: [...names, ...dates, ...status],
   conteudo: [...names, ...dates, ...positions, { value: "ativos", label: "Visíveis primeiro" }, { value: "inativos", label: "Ocultos primeiro" }],
   regioes: [...names, ...dates, { value: "preco-asc", label: "Taxa: menor primeiro" }, { value: "preco-desc", label: "Taxa: maior primeiro" }, { value: "cidade-az", label: "Cidade: A–Z" }, { value: "cidade-za", label: "Cidade: Z–A" }, ...status],

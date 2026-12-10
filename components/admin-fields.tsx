@@ -42,7 +42,6 @@ export function GroupForm({ group, table }: { group?: Category | Collection; tab
       <input type="hidden" name="table" value={table} /><input type="hidden" name="id" value={group?.id || ""} />
       <label>Nome<input name="name" defaultValue={group?.name} required maxLength={160} /></label>
       {table === "collections" && <label>Descrição<textarea name="description" aria-label="Descrição" defaultValue={group && "description" in group ? group.description : ""} maxLength={20000} rows={4} placeholder="Conte o que torna essa coleção especial…" /><small>Descreva a inspiração ou as peças que fazem parte desta coleção.</small></label>}
-      {table === "categories" && <label>Posição<input type="number" name="position" defaultValue={group && "position" in group ? group.position : 0} min={0} max={10000} required /></label>}
       <Check name="active" label="Ativo" on={group ? Boolean(group.active) : true} />
     </AdminForm>
     {group && <div className="admin-danger-zone"><p>Exclua apenas se não houver peças vinculadas.</p><AdminForm action={deleteGroup} label="Excluir" confirmText="Excluir este registro?"><input type="hidden" name="table" value={table} /><input type="hidden" name="id" value={group.id} /></AdminForm></div>}

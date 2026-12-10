@@ -1,5 +1,10 @@
 # Aceitação local
 
+## Categorias sem posição — 8 de dezembro de 2026
+
+- Migração 019 conferida em banco descartável, preservando nomes, estados, datas e o vínculo de um produto existente, e aplicada localmente. Build e TypeScript aprovados; 71 testes passaram e 11 de autenticação dependentes de ambiente foram ignorados nesta rodada.
+- Dois cenários Playwright passaram em banco descartável: cadastro e edição de categoria sem posição, persistência do estado inativo, ausência de posição nos formulários, resumos e ordenações, padrão A–Z e recuperação de URL antiga com ordenação por posição. Regressões de coleções e ordenação das listas também passaram; categoria conferida em 1440 e 390 px, sem rolagem horizontal no celular.
+
 ## Blocos e repetições de visitas — 8 de dezembro de 2026
 
 - Migração 018 validada em banco descartável e aplicada localmente, preservando os horários existentes. Build de produção e TypeScript aprovados; 71 testes passaram, com 11 cenários de autenticação dependentes de ambiente não executados nesta rodada.

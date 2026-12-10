@@ -133,7 +133,7 @@ for (const width of [390, 1440]) {
       }
       await expect(
         page.getByRole("combobox", { name: "Categoria" }).locator("option"),
-      ).toHaveText(["Todas", "Natura", "Avon"]);
+      ).toHaveText(["Todas", "Avon", "Natura"]);
       await page.goto("/");
       await page
         .getByRole("region", { name: "Explore por categoria" })
@@ -171,7 +171,7 @@ test("links antigos de Natura e Avon abrem o catálogo conjunto com filtros por 
       page.getByRole("heading", { name: "Natura & Avon", exact: true }),
     ).toBeVisible();
     const category = page.getByRole("combobox", { name: "Categoria", exact: true });
-    await expect(category.locator("option")).toHaveText(["Todas", "Natura", "Avon"]);
+    await expect(category.locator("option")).toHaveText(["Todas", "Avon", "Natura"]);
     await category.selectOption(brand);
     await page.getByRole("button", { name: "Aplicar filtros" }).click();
     await expect(page).toHaveURL(new RegExp("linha=natura-avon.*categoria=" + brand));

@@ -8,7 +8,6 @@ export type Category = {
   created_at: string | null;
   id: string;
   name: string;
-  position: number;
   active: number;
 };
 export type Collection = {
@@ -73,7 +72,7 @@ export async function categories(
         "SELECT * FROM " +
           table +
           (all ? "" : " WHERE active=1") +
-          (table === "collections" ? " ORDER BY name,id" : " ORDER BY position,name"),
+          " ORDER BY name,id",
       )
     : table === "categories"
       ? [
@@ -84,7 +83,7 @@ export async function categories(
           ...storeSections.filter(({ id }) => id !== "natura-avon"),
           { id: "natura", name: "Natura" },
           { id: "avon", name: "Avon" },
-        ].map(({ id, name }, position) => ({ id, name, active: 1, created_at: null, position }))
+        ].map(({ id, name }) => ({ id, name, active: 1, created_at: null })).sort((a,b) => a.name.localeCompare(b.name,"pt-BR") || a.id.localeCompare(b.id))
       : [];
 }
 export async function products({
@@ -144,7 +143,6 @@ export async function products({
       ...(searchCategoryIds ?? []),
     );
   }
-
   if (category) add("p.category_id=?", category);
   if (categoryIds)
     add(
