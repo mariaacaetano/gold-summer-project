@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
-import { selection, price, encodeSelection, type Selection } from "@/lib/rules";
+import { selection, price, type Selection } from "@/lib/rules";
 import { openBag, persistSelection as persist, readSelection as read, selectionChanged } from "@/lib/browser-selection";
 import { GoldIcon } from "./gold-icon";
 export function ProductActions({
@@ -232,6 +232,8 @@ export function BagSelection() {
         <button type="button" className="bag-clear" onClick={()=>{if(confirm("Limpar todos os itens da sacola?"))update({});}}>Limpar sacola</button>
         {status && <p role="alert">{status}</p>}
       </div>
-      <div className="bag-summary"><p className="bag-total"><span>Total estimado</span><strong>{price(total)}</strong></p><p>Preços e disponibilidade serão confirmados no atendimento.</p><Share compact path={"/solicitacao?s="+encodeURIComponent(encodeSelection(items))} instagram="https://www.instagram.com/goldsummerstore/" /></div>
+      <div className="bag-summary"><p className="bag-total"><span>Total estimado</span><strong>{price(total)}</strong></p><p>Confira os dados do pedido e a prévia de entrega ou retirada antes de continuar para o atendimento.</p>
+        {result.products.some(product=>Boolean(product.available)) ? <Link className="button bag-checkout" href="/finalizar-pedido">Finalizar pedido</Link> : <p>Não há peças disponíveis nesta seleção. Confira outras opções no catálogo.</p>}
+      </div>
     </div>;
 }

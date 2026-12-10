@@ -12,6 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         "/solicitacao",
         "/favoritos",
         "/sacola",
+        "/finalizar-pedido",
       ],
     },
     sitemap: new URL("/sitemap.xml", requireProductionUrl()).href,

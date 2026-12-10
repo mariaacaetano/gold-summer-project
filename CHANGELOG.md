@@ -1,5 +1,12 @@
 # Histórico
 
+## Carrinho e finalização no atendimento
+
+- Favoritos removidos do cabeçalho, dos produtos e das mensagens da loja. O endereço antigo `/favoritos` redireciona ao catálogo.
+- “Finalizar pedido” na sacola abre `/finalizar-pedido`, com peças, valores atuais, retirada gratuita, taxas locais por região e frete sob consulta. Peças indisponíveis não compõem a estimativa e regiões desconhecidas não recebem taxa zero.
+- “Próximo passo” abre o Instagram da Gold e tenta copiar o resumo para a cliente enviar na conversa, com alternativa de cópia manual. A página explica que confirmação, entrega/retirada e pagamento são combinados no atendimento; o site não cria compras, cobra ou reserva peças e não pede dados pessoais ou de pagamento nessa etapa.
+- A prévia compartilhável contém somente identificadores, quantidades e preferências de recebimento. Seus valores são consultados novamente no servidor ao abrir.
+
 ## Novo texto da fundadora
 
 - Migração 021 substitui a apresentação da Maria pelo texto enviado pela proprietária, mantendo os parágrafos, os dois destaques e a assinatura em duas linhas.

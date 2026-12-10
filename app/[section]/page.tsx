@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { contents } from "@/lib/catalog";
 import { email, instagram } from "@/lib/rules";
-import { InstitutionalContent } from "@/components/institutional-content";
 import { GoldIcon } from "@/components/gold-icon";
+import { InstitutionalContent } from "@/components/institutional-content";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 const titles: Record<string, string> = {
@@ -96,6 +96,7 @@ export default async function Institutional({
             )
           ) : section === "privacidade" ? (
             <>
+              <p>Ao preparar um pedido, o site consulta as peças e as taxas para mostrar uma estimativa de entrega ou retirada. Não solicitamos dados pessoais ou de pagamento nessa etapa, nem registramos uma compra ou reserva. Em “Próximo passo”, você acessa o atendimento da Gold no Instagram e pode enviar o resumo da seleção para combinar os dados completos, a entrega e o pagamento.</p>
               <p>Ao solicitar uma visita em “Gold em sua casa”, usamos seu nome, e-mail, endereço, região, dia, horário e as peças que você optar por incluir para enviar a solicitação ao e-mail da Gold e uma cópia ao seu e-mail. A visita depende de confirmação. Esses dados ficam no conteúdo dos e-mails, sem aparecer no link compartilhável e sem serem salvos no navegador pelo formulário.</p>
               <p>Para controlar o envio e evitar duplicações, usamos um registro técnico válido por 24 horas, com um resumo de região, horário, taxas e peças, sem nome, e-mail ou endereço em texto aberto. Registros expirados são eliminados no próximo envio de solicitação. Os e-mails recebidos continuam nas caixas de entrada dos destinatários.</p>
               <p>

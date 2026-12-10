@@ -1,5 +1,12 @@
 # Aceitação local
 
+## Finalização do carrinho no atendimento — 8 de dezembro de 2026
+
+- Build de produção, TypeScript e verificação de espaços aprovados; 107 testes passaram em MySQL descartável e SMTP local. Quinze cenários Playwright de carrinho, prévia de pedido, publicação, navegação e rotas protegidas aprovados, incluindo computador em 1440 px e celular em 390 px.
+- Conferidos ausência de favoritos e redirecionamento da rota antiga; “Finalizar pedido” no painel lateral; retirada gratuita, taxas de R$ 5/R$ 15, faixa de R$ 10 a R$ 15, região gratuita, outra localidade e frete sob consulta. Preços promocionais e atualizados vêm do servidor; itens indisponíveis ou privados não entram na estimativa e rascunhos não são expostos.
+- “Próximo passo” abriu o destino configurado em uma página de teste interceptada, com resumo copiado e alternativa manual em falha de permissão. Link compartilhável leva somente seleção e preferências e recalcula o total ao abrir. Nenhum POST ou gravação de pedido pelo fluxo testado, sem campos de dados pessoais ou pagamento. Falha de consulta mantém a sacola e permite tentar novamente.
+- Capturas revisadas nos dois tamanhos; sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe na prévia. Produtos e regiões de teste foram criados somente no banco descartável.
+
 ## Texto da fundadora — 8 de dezembro de 2026
 
 - Migração 021 aplicada. Texto completo conferido no navegador em 1440 e 390 px, com os seis parágrafos, os dois destaques e a quebra da assinatura; fotografia e links de LinkedIn/GitHub preservados. Sem rolagem horizontal. TypeScript e verificação de espaços do diff aprovados.
