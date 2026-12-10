@@ -7,6 +7,10 @@
 - “Próximo passo” abriu o destino configurado em uma página de teste interceptada, com resumo copiado e alternativa manual em falha de permissão. Link compartilhável leva somente seleção e preferências e recalcula o total ao abrir. Nenhum POST ou gravação de pedido pelo fluxo testado, sem campos de dados pessoais ou pagamento. Falha de consulta mantém a sacola e permite tentar novamente.
 - Capturas revisadas nos dois tamanhos; sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe na prévia. Produtos e regiões de teste foram criados somente no banco descartável.
 
+## Movimento nas categorias — 8 de dezembro de 2026
+
+- Conferidos no navegador: animação da foto e do nome no hover, retorno ao estado inicial, foco por teclado, navegação do link e ausência de movimento com preferência reduzida. Celular em 390 px sem rolagem horizontal; captura de hover revisada. Verificação de espaços do diff aprovada.
+
 ## Texto da fundadora — 8 de dezembro de 2026
 
 - Migração 021 aplicada. Texto completo conferido no navegador em 1440 e 390 px, com os seis parágrafos, os dois destaques e a quebra da assinatura; fotografia e links de LinkedIn/GitHub preservados. Sem rolagem horizontal. TypeScript e verificação de espaços do diff aprovados.

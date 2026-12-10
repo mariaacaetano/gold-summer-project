@@ -7,6 +7,11 @@
 - “Próximo passo” abre o Instagram da Gold e tenta copiar o resumo para a cliente enviar na conversa, com alternativa de cópia manual. A página explica que confirmação, entrega/retirada e pagamento são combinados no atendimento; o site não cria compras, cobra ou reserva peças e não pede dados pessoais ou de pagamento nessa etapa.
 - A prévia compartilhável contém somente identificadores, quantidades e preferências de recebimento. Seus valores são consultados novamente no servidor ao abrir.
 
+## Movimento nas categorias da home
+
+- Fotos ganham elevação de 10 px, zoom, inclinação alternada e sombra ao passar o mouse; os nomes acompanham com movimento e destaque.
+- Mesmo feedback ao navegar pelo teclado ou pressionar no celular, sem depender da classificação do ponteiro principal. Com movimento reduzido, há somente uma elevação discreta e imediata, sem zoom, inclinação ou transição.
+
 ## Novo texto da fundadora
 
 - Migração 021 substitui a apresentação da Maria pelo texto enviado pela proprietária, mantendo os parágrafos, os dois destaques e a assinatura em duas linhas.
