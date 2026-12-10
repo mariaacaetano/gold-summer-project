@@ -9,6 +9,12 @@
 - TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.
 - Capturas revisadas no computador, painel alto e celular: flores individuais sem faixas de repetição, com menos elementos no celular. Nenhum código de acesso foi solicitado e nenhum cadastro foi alterado.
 
+## Ordenação no admin — 7 de dezembro de 2026
+
+- Migração 017 aplicada; build de produção, TypeScript e 60 testes aprovados. Cinco cenários Playwright administrativos passaram em banco descartável, incluindo conferência de layout em desktop e celular.
+- Verificados A–Z/Z–A, criação, status, taxa e dia/horário nas listas correspondentes; datas históricas desconhecidas preservadas e colocadas por último. A ordenação e a busca funcionam juntas e a escolha permanece após recarregar e salvar uma edição.
+- Produtos testados com 17 registros: ordenação aplicada antes da paginação, manutenção do critério entre páginas, preço promocional considerado e valor não permitido na URL ignorado. Reordenar uma lista preserva os campos em edição; controles de ordenação sem violações A/AA detectadas pelo axe no cenário móvel testado.
+
 ## Banho e material — 7 de dezembro de 2026
 
 - Migração 016 aplicada; build de produção e TypeScript aprovados. Três cenários Playwright passaram em banco descartável, incluindo o fluxo administrativo existente e o novo campo.

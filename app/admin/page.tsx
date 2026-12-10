@@ -8,7 +8,8 @@ import { dateKey, openSlots, price, validDate } from "@/lib/rules";
 import { Login } from "@/components/admin-form";
 import { ContentForm, GroupForm, ProductForm, RegionForm, ScheduleForm } from "@/components/admin-fields";
 import { AdminShell, adminSections } from "@/components/admin-shell";
-import { AdminCollection } from "@/components/admin-inputs";
+import { adminSortOptions, resolveAdminSort } from "@/lib/admin-sort";
+import { AdminCollection, AdminProductSort } from "@/components/admin-inputs";
 import { GoldIcon } from "@/components/gold-icon";
 import { AdminLoginFlorals } from "@/components/admin-login-florals";
 export const dynamic = "force-dynamic";
@@ -32,12 +33,13 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   const page = Math.max(1, Math.min(10000, parseInt(get("pagina"), 10) || 1));
   let view: React.ReactNode;
   if (tab === "produtos") {
+    const sort = resolveAdminSort(get("ordem"), adminSortOptions.produtos, "recentes");
     const [items, groups, collections] = await Promise.all([
-      products({ all: true, search: get("q"), category: get("categoria"), availability: get("disponibilidade"), publication: get("publicacao"), limit: 13, offset: (page - 1) * 12 }),
+      products({ all: true, search: get("q"), category: get("categoria"), availability: get("disponibilidade"), publication: get("publicacao"), sort, limit: 13, offset: (page - 1) * 12 }),
       categories("categories", true), categories("collections", true),
     ]);
-    const pageLink = (n: number) => "/admin?" + new URLSearchParams({ area: tab, q: get("q"), categoria: get("categoria"), disponibilidade: get("disponibilidade"), publicacao: get("publicacao"), pagina: String(n) });
-    const clearLink = "/admin?" + new URLSearchParams({area: "produtos"});
+    const pageLink = (n: number) => "/admin?" + new URLSearchParams({ area: tab, q: get("q"), categoria: get("categoria"), disponibilidade: get("disponibilidade"), publicacao: get("publicacao"), ordem: sort, pagina: String(n) });
+    const clearLink = "/admin?" + new URLSearchParams({area: "produtos", ordem: sort});
     const filtered = Boolean(get("q") || get("categoria") || get("disponibilidade") || get("publicacao"));
     view = <>
       <form className="admin-filters" action="/admin"><input type="hidden" name="area" value={tab} />
@@ -45,7 +47,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
         <label>Categoria<select name="categoria" defaultValue={get("categoria")}><option value="">Todas as categorias</option>{groups.map(group => <option key={group.id} value={group.id}>{group.name}</option>)}</select></label>
         <label>Status<select name="publicacao" defaultValue={get("publicacao")}><option value="">Todos os status</option><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></label>
         <label>Disponibilidade<select name="disponibilidade" defaultValue={get("disponibilidade")}><option value="">Todas</option><option value="sim">Disponível</option><option value="nao">Indisponível</option></select></label>
-
+        <AdminProductSort value={sort} />
         <button type="submit"><GoldIcon name="search" />Buscar</button>{filtered && <Link className="admin-clear-filters" href={clearLink}>Limpar filtros</Link>}
       </form>
       <details className="admin-record admin-create" open={get("novo") === "1"}><summary><span className="admin-record-icon"><GoldIcon name="plus" /></span><span><strong>Novo produto</strong><small>Uma nova peça para encantar</small></span><GoldIcon name="chevron" /></summary><div className="admin-record-body"><ProductForm groups={groups} collections={collections} /></div></details>
@@ -62,13 +64,13 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
     const singular = tab === "categorias" ? "categoria" : "coleção";
     view = <>
       <details className="admin-record admin-create"><summary><span className="admin-record-icon"><GoldIcon name="plus" /></span><span><strong>Nova {singular}</strong><small>Organize as peças da sua loja</small></span><GoldIcon name="chevron" /></summary><div className="admin-record-body"><GroupForm table={table} /></div></details>
-      <AdminCollection key={table} label={"Buscar " + singular} placeholder={"Digite o nome da " + singular} items={list.map(group => ({ id: group.id, text: group.name + ("description" in group ? " " + group.description : ""), children: <details className="admin-record"><summary><span className="admin-record-icon"><GoldIcon name={tab === "categorias" ? "grid" : "layers"} /></span><span className="admin-record-title"><strong>{group.name}</strong>{"description" in group && <small className="admin-group-description">{group.description || "Adicione uma descrição para esta coleção."}</small>}</span><Badge active={Boolean(group.active)}>{group.active ? "Ativo" : "Inativo"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body"><GroupForm group={group} table={table} /></div></details> }))} />
+      <AdminCollection key={table} sortOptions={tab === "categorias" ? adminSortOptions.categorias : adminSortOptions.colecoes} defaultSort="nome-az" initialSort={get("ordem")} label={"Buscar " + singular} placeholder={"Digite o nome da " + singular} items={list.map(group => ({ id: group.id, text: group.name + ("description" in group ? " " + group.description : ""), sort: {name: group.name, createdAt: group.created_at, active: group.active}, children: <details className="admin-record"><summary><span className="admin-record-icon"><GoldIcon name={tab === "categorias" ? "grid" : "layers"} /></span><span className="admin-record-title"><strong>{group.name}</strong>{"description" in group && <small className="admin-group-description">{group.description || "Adicione uma descrição para esta coleção."}</small>}</span><Badge active={Boolean(group.active)}>{group.active ? "Ativo" : "Inativo"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body"><GroupForm group={group} table={table} /></div></details> }))} />
     </>;
   } else if (tab === "conteudo") {
     const list = await contents(true);
     view = <>
       <div className="admin-help-banner"><GoldIcon name="document" /><div><strong>A história da sua marca mora aqui.</strong><p>Abra uma página para editar o texto e a foto. Use a prévia para conferir antes de salvar.</p></div></div>
-      <AdminCollection key="conteudo" label="Buscar página ou seção" placeholder="Ex.: fundadora, garantia, cuidados…" items={list.map(item => ({ id: item.id, text: item.title + " " + item.id, children: <details className="admin-record" open={get("editar") === item.id}><summary><span className="admin-record-icon"><GoldIcon name={item.id === "canais" ? "instagram" : "document"} /></span><span className="admin-record-title"><strong>{item.title}</strong><small>{item.id === "canais" ? "Canais de atendimento" : item.on_home ? "Página inicial" : "Conteúdo institucional"}</small></span><Badge active={Boolean(item.visible)}>{item.visible ? "Visível" : "Oculto"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body">{["historia", "fundadora", "garantia", "cuidados", "privacidade", "contato"].includes(item.id) && <Link className="admin-page-preview-link" href={"/" + item.id} target="_blank" rel="noopener noreferrer">Ver página na loja <GoldIcon name="external" /></Link>}<ContentForm item={item} /></div></details> }))} />
+      <AdminCollection key="conteudo" sortOptions={adminSortOptions.conteudo} defaultSort="posicao-asc" initialSort={get("ordem")} label="Buscar página ou seção" placeholder="Ex.: fundadora, garantia, cuidados…" items={list.map(item => ({ id: item.id, text: item.title + " " + item.id, sort: {name: item.title, createdAt: item.created_at, position: item.position, active: item.visible}, children: <details className="admin-record" open={get("editar") === item.id}><summary><span className="admin-record-icon"><GoldIcon name={item.id === "canais" ? "instagram" : "document"} /></span><span className="admin-record-title"><strong>{item.title}</strong><small>{item.id === "canais" ? "Canais de atendimento" : item.on_home ? "Página inicial" : "Conteúdo institucional"}</small></span><Badge active={Boolean(item.visible)}>{item.visible ? "Visível" : "Oculto"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body">{["historia", "fundadora", "garantia", "cuidados", "privacidade", "contato"].includes(item.id) && <Link className="admin-page-preview-link" href={"/" + item.id} target="_blank" rel="noopener noreferrer">Ver página na loja <GoldIcon name="external" /></Link>}<ContentForm item={item} /></div></details> }))} />
       <details className="admin-record admin-create"><summary><span className="admin-record-icon"><GoldIcon name="plus" /></span><span><strong>Nova seção</strong><small>Adicione conteúdo à página inicial</small></span><GoldIcon name="chevron" /></summary><div className="admin-record-body"><ContentForm /></div></details>
     </>;
   } else if (tab === "visitas") {
@@ -80,7 +82,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
       <div className="admin-help-banner"><GoldIcon name="calendar" /><div><strong>As mesmas taxas, em dois lugares.</strong><p>Os valores por bairro aparecem nas entregas e na Gold em sua casa. Preencha em reais: 15,00 para uma taxa de R$ 15.</p></div></div>
       <div className="admin-section-heading"><div><h2>Regiões e taxas</h2><p>Defina onde a Gold chega e o valor para cada região.</p></div><Link href="/entregas" target="_blank" rel="noopener noreferrer">Ver na loja <GoldIcon name="external" /></Link></div>
       <details className="admin-record admin-create"><summary><span className="admin-record-icon"><GoldIcon name="plus" /></span><span><strong>Nova região</strong><small>Amplie os caminhos da Gold</small></span><GoldIcon name="chevron" /></summary><div className="admin-record-body"><RegionForm /></div></details>
-      <AdminCollection key="regioes" label="Buscar bairro ou cidade" placeholder="Ex.: Paulas, Centro, Barra do Sul…" items={places.map(region => ({ id: region.id, text: region.neighborhood + " " + region.city, children: <details className="admin-record"><summary><span className="admin-record-icon"><GoldIcon name="external" /></span><span className="admin-record-title"><strong>{region.neighborhood || region.city}</strong><small>{region.neighborhood ? region.city + " · " : ""}{region.max_fee === 0 ? "Gratuita" : region.min_fee === region.max_fee ? price(region.max_fee) : price(region.min_fee) + " a " + price(region.max_fee)}</small></span><Badge active={Boolean(region.active)}>{region.active ? "Atendida" : "Inativa"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body"><RegionForm region={region} /></div></details> }))} />
+      <AdminCollection key="regioes" sortOptions={adminSortOptions.regioes} defaultSort="cidade-az" initialSort={get("ordem")} label="Buscar bairro ou cidade" placeholder="Ex.: Paulas, Centro, Barra do Sul…" items={places.map(region => ({ id: region.id, text: region.neighborhood + " " + region.city, sort: {name: region.neighborhood || region.city, city: region.city, createdAt: region.created_at, price: region.max_fee, active: region.active}, children: <details className="admin-record"><summary><span className="admin-record-icon"><GoldIcon name="external" /></span><span className="admin-record-title"><strong>{region.neighborhood || region.city}</strong><small>{region.neighborhood ? region.city + " · " : ""}{region.max_fee === 0 ? "Gratuita" : region.min_fee === region.max_fee ? price(region.max_fee) : price(region.min_fee) + " a " + price(region.max_fee)}</small></span><Badge active={Boolean(region.active)}>{region.active ? "Atendida" : "Inativa"}</Badge><GoldIcon name="chevron" /></summary><div className="admin-record-body"><RegionForm region={region} /></div></details> }))} />
 
     </>;
   } else {

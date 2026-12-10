@@ -10,6 +10,12 @@
 - A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
 - O celular usa uma composição mais leve para preservar a leitura. A imagem original continua intacta e é reutilizada pelo navegador.
 
+## Ordenação nas listas do admin
+
+- Campo “Ordenar por” em produtos, categorias, coleções, conteúdo, regiões e horários, com nome A–Z/Z–A, criação mais recente/antiga e critérios próprios de cada lista: preço, referência, status, posição, cidade, taxa ou dia e horário.
+- A escolha é mantida na URL e combinada com a busca; nos produtos, a ordenação é aplicada no banco antes da paginação e preservada ao trocar de página. Nas demais listas, a ordenação mantém os campos em edição.
+- Migração 017 registra a data de criação dos novos cadastros. Registros anteriores que não tinham histórico mantêm a data desconhecida e ficam por último na ordenação por criação.
+
 ## Banho e material do produto
 
 - Cadastro com seção própria para escolher Banho em Ouro 18k, Banho em Prata 925, Banho em Ródio ou Aço Inoxidável. A opção “Não se aplica / não informado” mantém o cadastro adequado a outras linhas de produtos.

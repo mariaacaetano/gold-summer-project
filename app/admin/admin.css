@@ -364,10 +364,12 @@ body:has(.admin-app) #principal::before { display: none; }
 .admin-collection-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 250px) auto; }
 .admin-collection-search label { width: 100%; }
 .admin-collection-search > label:first-child { max-width: 480px; }
+.admin-sort-note { margin: -4px 0 16px; color: #725b65; font-size: 0.74rem; }
 @media (min-width: 1201px) { .admin-filters { grid-template-columns: minmax(150px, 1.5fr) repeat(4, minmax(105px, 1fr)) auto; } }
 @media (max-width: 760px) {
   .admin-collection-search { grid-template-columns: minmax(0, 1fr) auto; }
   .admin-collection-search > label:first-child { grid-column: 1/-1; max-width: none; }
+  .admin-collection-search > .admin-order-control { grid-column: 1; }
   .admin-collection-search > span { grid-column: 2; }
 }
 /* Visit calendar */

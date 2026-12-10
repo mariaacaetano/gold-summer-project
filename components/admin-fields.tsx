@@ -101,7 +101,7 @@ export function ScheduleForm({ rule }: { rule?: Schedule }) {
           label="Remover horário"
           confirmText="Remover esta regra de agenda?"
         >
-          {Object.entries(rule).map(([name, value]) => (
+          {Object.entries({ kind: rule.kind, day: rule.day, time: rule.time }).map(([name, value]) => (
             <input key={name} type="hidden" name={name} value={value} />
           ))}
         </AdminForm>

@@ -1,20 +1,25 @@
 import { hasDb, rows } from "./db";
 import { menuPhotography } from "./editorial";
 import { storeSections } from "./store-sections";
+import { adminProductOrder } from "./admin-sort";
 import type { ProductFinish } from "./product-finishes";
 export type Category = {
+  created_at: string | null;
   id: string;
   name: string;
   position: number;
   active: number;
 };
 export type Collection = {
+  created_at: string | null;
   id: string;
   name: string;
   description: string;
   active: number;
 };
 export type Product = {
+  created_at: string | null;
+  updated_at: string;
   id: string;
   sku: string;
   name: string;
@@ -36,6 +41,7 @@ export type Product = {
   imageAlt: string | null;
 };
 export type Content = {
+  created_at: string | null;
   id: string;
   title: string;
   body: string;
@@ -45,6 +51,7 @@ export type Content = {
   on_home: number;
 };
 export type Region = {
+  created_at: string | null;
   id: string;
   city: string;
   neighborhood: string;
@@ -52,7 +59,7 @@ export type Region = {
   max_fee: number;
   active: number;
 };
-export type Schedule = { kind: string; day: string; time: string };
+export type Schedule = { kind: string; day: string; time: string; created_at: string | null };
 export function categories(table?: "categories", all?: boolean): Promise<Category[]>;
 export function categories(table: "collections", all?: boolean): Promise<Collection[]>;
 export function categories(table: "categories" | "collections", all?: boolean): Promise<(Category | Collection)[]>;
@@ -76,7 +83,7 @@ export async function categories(
           ...storeSections.filter(({ id }) => id !== "natura-avon"),
           { id: "natura", name: "Natura" },
           { id: "avon", name: "Avon" },
-        ].map(({ id, name }, position) => ({ id, name, active: 1, position }))
+        ].map(({ id, name }, position) => ({ id, name, active: 1, created_at: null, position }))
       : [];
 }
 export async function products({
@@ -89,6 +96,7 @@ export async function products({
   collection,
   availability,
   publication,
+  sort,
   launch,
   featured,
   min,
@@ -106,6 +114,7 @@ export async function products({
   collection?: string;
   availability?: string;
   publication?: string;
+  sort?: string;
   launch?: boolean;
   featured?: boolean;
   min?: number;
@@ -153,7 +162,7 @@ export async function products({
   return rows<Product>(
     "SELECT p.*, ph.media_id AS image, ph.alt AS imageAlt FROM products p JOIN categories c ON c.id=p.category_id LEFT JOIN collections co ON co.id=p.collection_id LEFT JOIN photos ph ON ph.product_id=p.id AND ph.position=0 WHERE " +
       clauses.join(" AND ") +
-      " ORDER BY p.created_at DESC,p.id LIMIT ? OFFSET ?",
+      " ORDER BY " + (all ? adminProductOrder(sort) : "p.created_at DESC,p.id") + " LIMIT ? OFFSET ?",
     [...values, limit, offset],
   );
 }
@@ -179,6 +188,6 @@ export const regions = async (all = false): Promise<Region[]> =>
       )
     : [];
 export const schedule = async (): Promise<Schedule[]> =>
-  hasDb() ? rows("SELECT kind,day,time FROM schedule ORDER BY day,time") : [];
+  hasDb() ? rows("SELECT kind,day,time,created_at FROM schedule ORDER BY day,time") : [];
 export const productPrice = (product: Product) =>
   product.promo ?? product.cents;

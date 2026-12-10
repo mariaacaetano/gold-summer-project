@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { adminSortOptions, compareAdminItems, resolveAdminSort, type AdminSortData, type AdminSortKey, type AdminSortOption } from "@/lib/admin-sort";
 import { InstitutionalContent } from "./institutional-content";
 
 export function MoneyField({ name, label, cents, required = false, allowZero = false }: {
@@ -83,14 +84,41 @@ export function ContentEditor({ text, rich = false }: { text: string; rich?: boo
   );
 }
 
-export function AdminCollection({ items, label, placeholder }: {
-  items: { id: string; text: string; children: ReactNode }[]; label: string; placeholder: string;
+export function AdminProductSort({ value }: { value: string }) {
+  return <label>Ordenar por<select aria-label="Ordenar por" key={value} name="ordem" defaultValue={value} onChange={event => event.currentTarget.form?.requestSubmit()}>{adminSortOptions.produtos.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>;
+}
+
+export function AdminCollection({ items, label, placeholder, sortOptions, defaultSort, initialSort, sortParam = "ordem" }: {
+  items: { id: string; text: string; sort: AdminSortData; children: ReactNode }[];
+  label: string; placeholder: string; sortOptions: readonly AdminSortOption[];
+  defaultSort: AdminSortKey; initialSort?: string; sortParam?: string;
 }) {
   const [query, setQuery] = useState("");
+  const [order, setOrder] = useState(() => resolveAdminSort(initialSort, sortOptions, defaultSort));
+  useEffect(() => setOrder(resolveAdminSort(initialSort, sortOptions, defaultSort)), [initialSort, sortOptions, defaultSort]);
   const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const matches = (value: string) => normalize(value).includes(normalize(query.trim()));
+  const matches = (text: string) => normalize(text).includes(normalize(query.trim()));
   const count = items.filter(item => matches(item.text)).length;
-  return <div className="admin-collection"><div className="admin-collection-search"><label>{label}<input type="search" placeholder={placeholder} value={query} onChange={event => setQuery(event.target.value)} /></label><span role="status">{count} registros</span></div><div className="admin-list">{items.map(item => <div key={item.id} hidden={!matches(item.text)}>{item.children}</div>)}</div></div>;
+  const sorted = [...items].sort((a,b) => compareAdminItems(a,b,order));
+  const unknownDates = (order === "recentes" || order === "antigos") && items.some(item => !item.sort.createdAt);
+  return (
+    <div className="admin-collection">
+      <div className="admin-collection-search">
+        <label>{label}<input type="search" placeholder={placeholder} value={query} onChange={event => setQuery(event.target.value)} /></label>
+        <label className="admin-order-control">Ordenar por<select aria-label="Ordenar por" value={order} onChange={event => {
+          const next = resolveAdminSort(event.target.value, sortOptions, defaultSort);
+          setOrder(next);
+          const url = new URL(window.location.href);
+          url.searchParams.set(sortParam, next);
+          window.history.replaceState(null, "", url.toString());
+        }}>{sortOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+        <span role="status">{count} {count === 1 ? "registro" : "registros"}</span>
+      </div>
+      {unknownDates && <p className="admin-sort-note">Registros sem data de criação cadastrada aparecem por último.</p>}
+      <div className="admin-list">{sorted.map(item => <div key={item.id} hidden={!matches(item.text)}>{item.children}</div>)}</div>
+      {count === 0 && <div className="admin-empty"><h3>Nenhum resultado por aqui</h3><p>Tente outro termo para encontrar o que procura.</p><button className="admin-quiet-button" onClick={() => setQuery("")}>Limpar busca</button></div>}
+    </div>
+  );
 }
 
 export function ScheduleTime() {

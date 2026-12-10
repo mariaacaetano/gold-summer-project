@@ -29,6 +29,7 @@ const defaults: Content[] = [
   image_id: null,
   visible: 1,
   on_home: 1,
+  created_at: null,
 }));
 
 const scenes = {
