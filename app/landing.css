@@ -21,8 +21,7 @@
 .gold-category-heading h2 {
   margin: 0;
 }
-.gold-category-heading a,
-.gold-more-categories a {
+.gold-category-heading a {
   text-underline-offset: 0.3em;
 }
 .gold-category-list {
@@ -52,12 +51,6 @@
   object-fit: cover;
   border-radius: 46% 46% 5px 5px / 33% 33% 5px 5px;
   box-shadow: 0 8px 20px #793e3226;
-}
-.gold-more-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-top: 20px;
 }
 .gold-collection-links {
   display: flex;

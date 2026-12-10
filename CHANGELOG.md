@@ -64,6 +64,10 @@
 - Títulos da landing, páginas internas, produtos, filtros, serviços e rodapé compartilham o mesmo estilo, com tamanhos adaptados a cada contexto.
 - Texto dos filtros reduzido para 14 px, com rótulos e campos em Lora regular, sem negrito.
 
+## Categorias na landing page
+
+- Removidos os links avulsos “Colares”, “Correntes” e “Outros” abaixo das categorias ilustradas. As opções continuam disponíveis no filtro do catálogo.
+
 ## Rosa da Gold
 
 - Rodapé em rosa claro da marca, com texto escuro e assinatura oficial sem alteração de brilho.

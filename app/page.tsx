@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { categories, contents, products, type Content } from "@/lib/catalog";
 import { menuPhotography } from "@/lib/editorial";
-import { storeSections } from "@/lib/store-sections";
 import { hasDb } from "@/lib/db";
 import { ProductCard } from "@/components/product";
 import { BannerParallax } from "@/components/banner-parallax";
@@ -167,11 +166,6 @@ export default async function Home() {
     const category = groups.find(({ id }) => id === photo.id);
     return category ? [{ ...category, image: photo.image }] : [];
   });
-  const extraGroups = groups.filter(
-    ({ id }) =>
-      !menu.some((item) => item.id === id) &&
-      !storeSections.some((section) => section.id === id),
-  );
   const sets = groups.some(({ id }) => id === "conjuntos")
     ? "/catalogo?categoria=conjuntos"
     : "/catalogo";
@@ -222,15 +216,6 @@ export default async function Home() {
                   </li>
                 ))}
               </ul>
-              {extraGroups.length > 0 && (
-                <div className="gold-more-categories">
-                  {extraGroups.map(({ id, name }) => (
-                    <Link key={id} href={"/catalogo?categoria=" + id}>
-                      {name}
-                    </Link>
-                  ))}
-                </div>
-              )}
             </section>
           );
         if (id === "colecoes")
