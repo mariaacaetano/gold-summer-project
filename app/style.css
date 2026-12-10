@@ -231,6 +231,51 @@ button:disabled {
 .founder {
   align-items: center;
 }
+.founder-profile {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 460px);
+  justify-self: center;
+}
+.founder-connect {
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--header-border);
+  border-radius: 18px;
+  background: var(--header-bg);
+  color: var(--header-text);
+  text-align: center;
+}
+.founder-connect h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  line-height: 1.25;
+}
+.founder-connect p {
+  margin: 12px 0 20px;
+  font-size: 0.95rem;
+}
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  color: var(--wine);
+}
+.founder-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.founder-links a:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--button-text);
+}
 .founder .founder-portrait {
   width: min(100%, 460px);
   height: auto;

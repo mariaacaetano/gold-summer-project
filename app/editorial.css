@@ -179,7 +179,7 @@
   .editorial {
     grid-template-columns: 1fr;
   }
-  .founder .founder-portrait {
+  .founder .founder-profile {
     grid-row: 1;
   }
   .selection-list li {

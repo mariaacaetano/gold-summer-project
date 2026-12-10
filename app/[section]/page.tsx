@@ -52,13 +52,35 @@ export default async function Institutional({
           <h1>{c.title}</h1>
           {c.body && <ContentParagraphs text={c.body} />}
         </div>
-        <img
-          className="founder-portrait"
-          src={"/media/" + c.image_id}
-          alt="Maria, fundadora da Gold Summer"
-          width={1254}
-          height={1254}
-        />
+        <div className="founder-profile">
+          <img
+            className="founder-portrait"
+            src={"/media/" + c.image_id}
+            alt="Maria, fundadora da Gold Summer"
+            width={1254}
+            height={1254}
+          />
+          <section className="founder-connect" aria-labelledby="founder-connect-title">
+            <h2 id="founder-connect-title">Conecte-se comigo</h2>
+            <p>Acompanhe minha trajetória e conheça meus projetos.</p>
+            <nav className="founder-links" aria-label="Redes profissionais da Maria">
+              <a
+                href="https://www.linkedin.com/in/mariacaetano2804"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/mariaacaetano"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </nav>
+          </section>
+        </div>
       </section>
     );
   }

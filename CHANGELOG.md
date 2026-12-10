@@ -4,6 +4,10 @@
 
 - Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
 
+## Redes profissionais da fundadora
+
+- Card rosa “Conecte-se comigo” abaixo da foto na página “A fundadora”, com uma breve mensagem e links do LinkedIn e GitHub da Maria em formato de botão, no computador e no celular, com abertura em nova aba.
+
 ## Texto da fundadora
 
 - Parágrafo sobre a formação no Instituto Federal Catarinense substituído pelo texto enviado pela proprietária, com a remoção do trecho sobre a chegada do instituto à cidade.
