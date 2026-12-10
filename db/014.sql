@@ -1,0 +1,7 @@
+ALTER TABLE admins MODIFY password_hash VARCHAR(200) NULL, MODIFY totp_encrypted VARCHAR(250) NULL;
+
+CREATE TABLE IF NOT EXISTS admin_email_codes (
+ token_hash CHAR(64) PRIMARY KEY, email VARCHAR(254) NOT NULL, code_hash CHAR(64) NOT NULL,
+ attempts TINYINT UNSIGNED NOT NULL DEFAULT 0, delivered BOOLEAN NOT NULL DEFAULT FALSE,
+ expires_at DATETIME NOT NULL, INDEX (expires_at)
+);

@@ -4,6 +4,8 @@ Next.js App Router, React e TypeScript servem a vitrine e o painel no mesmo apli
 
 `app` contém as rotas. `components` mantém formulários e interações. `lib` reúne domínio, consultas, segurança e validação. `db` contém migrações aplicadas sob bloqueio do banco. Os processos usam pool pequeno, com consultas parametrizadas e mudanças administrativas transacionais.
 
+O login usa `lib/email-login.ts` e `lib/admin-mail.ts`: Nodemailer envia códigos temporários por SMTP exclusivamente para o e-mail fixo da Gold. A migração 014 adiciona desafios com hashes, expiração e tentativas e permite contas sem senha/TOTP. A verificação transacional cria a conta após prova de acesso ao e-mail e mantém a autorização de cada operação no servidor. `scripts/email-admin.ts` configura o envio Gmail em arquivo privado ou revoga sessões e códigos pelo terminal.
+
 As imagens enviadas ficam em uma tabela de mídia após recodificação WebP. Assim sobrevivem à substituição do diretório da aplicação e acompanham o backup do banco. A rota de mídia verifica a visibilidade atual ou uma sessão administrativa. Compare o crescimento do banco e o tamanho dos dumps com os limites do plano.
 
 O ambiente local dispõe de um MySQL exclusivo em Docker Compose, exposto apenas em `127.0.0.1:3308`. O volume nomeado guarda os dados; segredos por arquivo mantêm as senhas fora do Compose e do código. `scripts/local-db.ts` prepara a configuração, preserva a chave TOTP existente, aplica migrações e exporta backups SQL compactados. O formato de exportação permite mover os dados para uma base MySQL da hospedagem sem depender do volume Docker local.

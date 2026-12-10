@@ -1,5 +1,11 @@
 # Histórico
 
+## Admin com código por e-mail
+
+- Acesso sem senha do site, por código de seis dígitos enviado exclusivamente para `goldsummerstore@gmail.com`, com validade de dez minutos, uso único e vínculo ao navegador que fez a solicitação.
+- Limites de envio e tentativas persistidos no banco, transporte SMTP, migração 014 e criação da primeira conta somente após confirmação do código. Sessões e operações privadas continuam autorizadas no servidor.
+- `admin:email` configura a senha de app do Gmail com entrada oculta no terminal; envio real depende dessa configuração. `admin:recover` encerra sessões e invalida códigos pendentes.
+
 ## Texto dos cuidados sem negritos
 
 - Migração 013 remove os negritos do corpo da página “Cuidados com as peças”, preservando o texto, os subtítulos, as listas e o link para o Instagram.

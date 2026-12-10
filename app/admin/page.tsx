@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { adminEmail } from "@/lib/admin-mail";
 import { currentAdmin } from "@/lib/auth";
 import { hasDb, rows } from "@/lib/db";
 import {
@@ -39,7 +41,7 @@ export default async function Admin({
         <h1>Gold Admin</h1>
         <div className="panel">
           {hasDb() ? (
-            <Login />
+            <Login email={adminEmail} sent={Boolean((await cookies()).get("gold_admin_challenge")?.value)} />
           ) : (
             <p>O painel requer a configuração do banco de dados.</p>
           )}

@@ -10,6 +10,10 @@ export default defineConfig({
     env: {
       APP_URL: "http://localhost:3099",
       DATABASE_URL: process.env.GOLD_E2E_DATABASE_URL || "",
+      SMTP_HOST: process.env.GOLD_E2E_DATABASE_URL ? "127.0.0.1" : "",
+      SMTP_PORT: "2526",
+      SMTP_USER: "test",
+      SMTP_PASSWORD: "test",
     },
   },
 });

@@ -4,18 +4,33 @@ Boutique digital de acessórios femininos e atendimento domiciliar pelo Instagra
 
 ## Ambiente local
 
+1. Use Node.js 22 e execute `npm ci`.
+2. Se `.env.local` ainda não existir, copie `.env.example` para `.env.local`. A vitrine pode ser visualizada sem banco, com o catálogo vazio.
+3. Para usar o banco local com Docker, execute `npm run db:local`: o comando inicia o MySQL, configura `.env.local` e aplica as migrações. Para um banco MySQL/MariaDB externo, configure `DATABASE_URL` em `.env.local`.
+4. Execute `npm run db:migrate` e depois `npm run admin:email` no seu terminal privado para configurar o envio dos códigos de acesso. Na conta Google da Gold, ative a verificação em duas etapas e gere uma [senha de app](https://support.google.com/accounts/answer/185833?hl=pt-BR); cole-a somente no terminal com entrada oculta.
+5. Execute `npm run dev` e acesse http://localhost:3000. O painel fica em `/admin`.
+
 ## Banco local com Docker
 
 O banco `gold_summer` fica em `127.0.0.1:3308`, no projeto Compose `gold-summer-local`. O usuário da aplicação tem acesso somente ao banco da Gold. O volume `gold-summer-local_mysql_data` guarda os dados entre reinícios; as credenciais ficam em `.local/mysql` e `.env.local`, fora do Git. A aplicação continua rodando com `npm run dev` ou `npm start`.
 
 A conexão local usa a chave pública do próprio contêiner para autenticar no MySQL, obtida diretamente pelo Docker. Essa configuração acompanha a URL local; ao mudar de servidor, configure uma nova `DATABASE_URL` com os parâmetros do destino.
 
+```bash
+npm run db:local
+npm run admin:email
+```
+
 O acesso em `/admin` usa um código de seis dígitos enviado exclusivamente para `goldsummerstore@gmail.com`, sem senha do site. O código expira em dez minutos, é de uso único e só funciona no navegador que o solicitou. A conta é criada automaticamente após a primeira confirmação. `admin:create` é um alias de `admin:email`. O catálogo começa vazio para o cadastro pela proprietária.
+
+O configurador grava `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=goldsummerstore@gmail.com` e `SMTP_PASSWORD` em `.env.local` com acesso restrito. A mesma configuração envia os códigos de acesso e as solicitações de visita. A senha de app não deve ser colada em chats nem versionada. Reinicie o site após configurar. Sem SMTP válido, os envios permanecem indisponíveis; não é criada uma sessão administrativa.
 
 - `npm run db:up`: inicia o banco já configurado e aguarda ficar pronto.
 - `npm run db:stop`: para o banco preservando os dados.
 - `npm run db:local`: prepara ou reutiliza a configuração local e aplica migrações pendentes, preservando senhas e a chave existentes.
 - `npm run db:backup`: exporta banco e imagens para `backups/gold-summer-*.sql.gz`, com acesso restrito ao usuário local e fora do Git.
+
+Para levar à hospedagem, importe o SQL em um banco novo, configure a conexão do destino e transfira as configurações SMTP por um canal privado; preserve também a `TOTP_KEY` de instalações antigas, se existir. O dump não contém essa chave. A importação e a publicação no destino serão feitas após a definição da hospedagem. Veja [implantação e restauração](DEPLOYMENT.md).
 
 Preserve `.local/mysql` e o volume do banco. Remover o volume com `docker compose down -v` apaga os dados locais. A configuração usa [segredos por arquivo do Compose](https://docs.docker.com/compose/how-tos/use-secrets/) e exportação por [mysqldump](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html).
 
@@ -24,4 +39,8 @@ Preserve `.local/mysql` e o volume do banco. Remover o volume com `docker compos
 - **Busca** — A lupa abre a pesquisa de produtos, tipos de peça e catálogos. Os resultados aparecem enquanto a pessoa digita; Enter ou “Pesquisar” abre o catálogo com o mesmo termo. Sem um produto correspondente, a pessoa pode explorar outra categoria ou o catálogo completo. Produtos só aparecem após publicação no banco.
 - **Conteúdo** — Edite os registros iniciais e adicione seções editoriais. Use posição, visibilidade e exibição na página inicial. Em Canais comerciais, informe primeiro o perfil HTTPS do Instagram e depois o e-mail. Revise os textos institucionais antes de exibi-los.
 - **Entregas** — A página `/entregas`, acessível pelas quatro opções do rodapé, mostra retirada gratuita e taxas locais por bairro. Conforme aprovado pela proprietária, as entregas usam as mesmas regiões ativas e valores cadastrados para visitas. Alterar essas taxas no painel atualiza ambas as páginas. Frete de transportadora/Correios é calculado individualmente por pedido conforme a localidade e o peso da caixa; valores e prazos são consultados pelo Instagram. Pelos Correios, são enviadas somente semijoias; produtos Natura e Avon não são enviados por essa modalidade.
+- **Acesso** — O botão “Enviar código de acesso” envia somente para o e-mail fixo da Gold, independente dos canais editáveis da loja. Há até cinco envios a cada quinze minutos, um intervalo de um minuto entre envios e cinco tentativas por código. `npm run admin:recover` revoga as sessões e os códigos pendentes da Gold. Para trocar a senha de app, execute `npm run admin:email` e reinicie o site.
+
+Execute `npm test` para testes unitários. Instale o Chromium de testes com `npx playwright install chromium` e rode `npm run build` e `npm run test:e2e`. Para o cenário completo, configure um banco local descartável migrado com nome que começa com `gold_test_` e defina `GOLD_E2E_DATABASE_URL` no terminal de testes. Os testes de autenticação usam SMTP local, sem enviar mensagens reais, e criam conta, produto e regras de agenda temporários apenas no banco descartável. `npm test` também executa os cenários de código temporário quando essa variável está definida.
+
 Consulte [deploy](DEPLOYMENT.md), [arquitetura](ARCHITECTURE.md) e [aceitação](ACCEPTANCE.md).

@@ -2,14 +2,15 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { database, hasDb, rows, requireProductionUrl } from "./db";
 import { hash, randomToken } from "./credentials";
+import { email } from "./rules";
 const cookie = "gold_admin";
 export async function currentAdmin() {
   if (!hasDb()) return null;
   const token = (await cookies()).get(cookie)?.value;
   if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
   const [admin] = await rows<{ id: number; email: string }>(
-    "SELECT a.id,a.email FROM admins a JOIN sessions s ON s.admin_id=a.id WHERE s.token=? AND s.expires_at>UTC_TIMESTAMP()",
-    [hash(token)],
+    "SELECT a.id,a.email FROM admins a JOIN sessions s ON s.admin_id=a.id WHERE s.token=? AND s.expires_at>UTC_TIMESTAMP() AND a.email=?",
+    [hash(token), email],
   );
   return admin || null;
 }
