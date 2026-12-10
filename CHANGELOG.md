@@ -1,5 +1,9 @@
 # Histórico
 
+## Texto dos cuidados sem negritos
+
+- Migração 013 remove os negritos do corpo da página “Cuidados com as peças”, preservando o texto, os subtítulos, as listas e o link para o Instagram.
+
 ## Menu superior responsivo
 
 - Menu de três tracinhos exibido apenas no layout móvel, até 1040 px, quando as opções do menu horizontal ficam ocultas. No desktop, o cabeçalho mostra somente o menu horizontal.
