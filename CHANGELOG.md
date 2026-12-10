@@ -1,5 +1,9 @@
 # Histórico
 
+## Cor do cabeçalho e do card do catálogo
+
+- Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.
+
 ## Banco local persistente e exportação
 
 - MySQL exclusivo da Gold em Docker Compose, na porta local 3308, com dados em volume persistente e credenciais fora do código.
@@ -7,11 +11,55 @@
 - `db:backup` exporta o banco e as imagens em SQL compactado para a futura migração à hospedagem.
 - Painel administrativo conectado ao banco; criação da conta exige senha e confirmação do autenticador no terminal da proprietária.
 
+## Quadro de mensagens do catálogo
+
+- Fundo das mensagens de catálogo vazio ou sem resultados atualizado para `#faa7b8`.
+
+## Menu superior
+
+- Fundo do cabeçalho em `#faa7b8` e letras em `#6b0a27`, na landing e nas páginas internas.
+
+## Cores vivas nas páginas internas
+
+- Botões, títulos e textos em `#6b0a27`, com texto branco nos botões; painéis em `#ffa5c5`, acompanhando as cores escolhidas para os menus.
+- Bordas e detalhes em rosa mais vivo, substituindo os tons acinzentados de malva. Estampa floral mantida bem discreta e landing preservada.
+
+## Cor do rodapé
+
+- Fundo do menu inferior atualizado para `#6b0a27`, mantendo textos brancos e a logo em branco e rosa claro.
+
+## Cores dos menus definidas pela proprietária
+
+- Menu inferior com fundo `#820d2f` e menu superior com fundo `#ffa5c5`.
+- Texto do menu superior em rosa escuro para manter o contraste sobre o fundo escolhido.
+
+## Rosa claro no menu superior
+
+- Cabeçalho em rosa claro mais vivo e luminoso, com menos cinza, na landing e nas páginas internas.
+
+## Rodapé em rosa profundo
+
+- Fundo em rosa mais escuro e intenso, com textos e links brancos.
+- Assinatura da Gold em branco e rosa claro, com filtro de cor que preserva os contornos e detalhes originais; arquivo da marca preservado.
+- Foco de teclado em rosa claro para manter a navegação visível sobre o fundo escuro.
+
+## Rosa queimado e malva
+
+- Páginas internas com botões em rosa queimado, detalhes em malva e fundos neutros suaves.
+- Rodapé em rosa envelhecido, mais escuro e menos saturado, com texto escuro para preservar o contraste.
+- Cores oficiais da marca e paleta sazonal da landing preservadas.
+
 ## Tipografia do site
 
 - Estilo da referência aplicado em todo o site: Lora em itálico, peso 500, nos títulos; Lora regular nos textos, menus, botões e formulários.
 - Títulos da landing, páginas internas, produtos, filtros, serviços e rodapé compartilham o mesmo estilo, com tamanhos adaptados a cada contexto.
 - Texto dos filtros reduzido para 14 px, com rótulos e campos em Lora regular, sem negrito.
+
+## Rosa da Gold
+
+- Rodapé em rosa claro da marca, com texto escuro e assinatura oficial sem alteração de brilho.
+- Páginas internas usam rosa nos botões, filtros, cabeçalho e detalhes, com fundos suaves.
+- A paleta sazonal da landing page permanece independente das páginas internas.
 
 ## Atualização editorial
 

@@ -16,9 +16,9 @@
   gap: clamp(12px, 2.4vw, 42px);
   min-height: 118px;
   padding: 12px clamp(14px, 4vw, 60px);
-  color: #50171b;
-  background: #f7e9e2;
-  border-bottom: 1px solid #6f2b231a;
+  color: var(--header-text);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--header-border);
 }
 .gold-header .brand {
   display: grid;
@@ -84,7 +84,7 @@
   width: min(530px, calc(100vw - 28px));
   padding: 20px;
   border: 1px solid var(--line);
-  box-shadow: 0 12px 32px #34101322;
+  box-shadow: 0 12px 32px var(--menu-shadow);
   background: var(--paper);
 }
 .gold-menu-panel nav {

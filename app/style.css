@@ -7,8 +7,46 @@
   --petal: #f6c8d9;
   --gold: #c5a36a;
   --line: #e3cdc2;
+  --rose: #8f4d68;
+  --ink: #33232e;
+  --footer-bg: #6b0a27;
+  --footer-text: #fff;
+  --footer-line: #f8dce84d;
+  --button-bg: var(--wine);
+  --button-text: #fff;
+  --button-hover: #4c1119;
+  --button-hover-text: #fff;
+  --eyebrow: #713127;
+  --focus: #882b50;
+  --field-border: #ae8795;
+  --muted: #725966;
+  --empty-border: #d4a6b5;
+  --header-bg: #f7a8b8;
+  --header-text: #6b0a27;
+  --header-border: #e7b8cc;
+  --menu-shadow: #34101322;
+  --modal-backdrop: rgb(53 34 31 / 48%);
   --font-body: "Lora Variable", Georgia, serif;
   --font-heading: var(--font-body);
+}
+body:not(:has(.gold-home)) {
+  --cream: #ffa5c5;
+  --paper: #fffafd;
+  --berry: var(--footer-bg);
+  --rose: var(--footer-bg);
+  --wine: var(--rose);
+  --line: var(--cream);
+  --button-bg: var(--rose);
+  --button-text: #fff;
+  --button-hover: #940f3f;
+  --button-hover-text: #fff;
+  --eyebrow: var(--rose);
+  --focus: var(--rose);
+  --field-border: #c43770;
+  --muted: #8c2451;
+  --empty-border: #c43770;
+  --menu-shadow: #6b0a2722;
+  --modal-backdrop: rgb(107 10 39 / 38%);
 }
 * {
   box-sizing: border-box;
@@ -98,13 +136,13 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #882b50;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .eyebrow {
   font-size: 0.77rem;
   letter-spacing: 0.19em;
-  color: #713127;
+  color: var(--eyebrow);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -129,9 +167,9 @@ button {
   text-align: center;
   min-height: 44px;
   border-radius: 99px;
-  background: var(--wine);
-  border: 1px solid var(--wine);
-  color: white;
+  background: var(--button-bg);
+  border: 1px solid var(--button-bg);
+  color: var(--button-text);
   text-decoration: none;
   padding: 0.65rem 1.2rem;
   font-weight: 650;
@@ -142,8 +180,8 @@ button {
 }
 .button:hover,
 button:hover {
-  background: #4c1119;
-  color: white;
+  background: var(--button-hover);
+  color: var(--button-hover-text);
 }
 .button.light {
   color: var(--wine);
@@ -153,6 +191,7 @@ button:hover {
 .outline {
   color: var(--wine);
   background: transparent;
+  border-color: var(--wine);
 }
 button:disabled {
   cursor: default;
@@ -245,7 +284,7 @@ select,
 textarea {
   min-height: 44px;
   width: 100%;
-  border: 1px solid #ae8795;
+  border: 1px solid var(--field-border);
   border-radius: 8px;
   background: white;
   color: var(--berry);
@@ -288,15 +327,18 @@ textarea {
   padding: 1rem;
 }
 .product del {
-  color: #725966;
+  color: var(--muted);
 }
 .empty {
   text-align: center;
   padding: clamp(26px, 7vw, 85px) 16px;
-  border: 1px dashed #d4a6b5;
+  border: 1px dashed var(--empty-border);
   border-radius: 18px;
   margin: 1.75rem 0;
   background: var(--cream);
+}
+.catalog-results > .empty {
+  background: #f7a8b8;
 }
 .empty p {
   margin-inline: auto;
@@ -372,7 +414,7 @@ dd {
   padding: 0.5rem;
 }
 .notice {
-  background: #fae4eb;
+  background: var(--cream);
   border-radius: 10px;
   padding: 0.8rem;
 }
