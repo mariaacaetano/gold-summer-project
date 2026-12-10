@@ -3,6 +3,7 @@ import { menuPhotography } from "./editorial";
 import { storeSections } from "./store-sections";
 import { adminProductOrder } from "./admin-sort";
 import type { ProductFinish } from "./product-finishes";
+import type { ScheduleRule } from "./rules";
 export type Category = {
   created_at: string | null;
   id: string;
@@ -59,7 +60,7 @@ export type Region = {
   max_fee: number;
   active: number;
 };
-export type Schedule = { kind: string; day: string; time: string; created_at: string | null };
+export type Schedule = ScheduleRule & { created_at: string | null };
 export function categories(table?: "categories", all?: boolean): Promise<Category[]>;
 export function categories(table: "collections", all?: boolean): Promise<Collection[]>;
 export function categories(table: "categories" | "collections", all?: boolean): Promise<(Category | Collection)[]>;
@@ -187,7 +188,13 @@ export const regions = async (all = false): Promise<Region[]> =>
           "ORDER BY city,neighborhood",
       )
     : [];
-export const schedule = async (): Promise<Schedule[]> =>
-  hasDb() ? rows("SELECT kind,day,time,created_at FROM schedule ORDER BY day,time") : [];
+export const schedule = async (): Promise<Schedule[]> => {
+  if (!hasDb()) return [];
+  const [legacy, events] = await Promise.all([
+    rows<Schedule>("SELECT kind,day,time,created_at FROM schedule ORDER BY day,time,kind"),
+    rows<Schedule>("SELECT id,kind,day,time,recurrence,until_day,created_at FROM schedule_events ORDER BY day,time,kind"),
+  ]);
+  return [...legacy, ...events];
+};
 export const productPrice = (product: Product) =>
   product.promo ?? product.cents;

@@ -16,9 +16,10 @@ import {
   transaction,
   values,
 } from "@/lib/admin-data";
-import { dateKey, validDate, validTime } from "@/lib/rules";
+import { dateKey, hourFormat, validDate, validTime } from "@/lib/rules";
 import type { FormState } from "@/components/admin-form";
 import { productFinishIds } from "@/lib/product-finishes";
+import { scheduleBatchSchema } from "@/lib/visit-calendar";
 const messages: Record<string, string> = {
   ER_DUP_ENTRY: "Já existe um registro com essa referência ou horário.",
   ER_ROW_IS_REFERENCED_2:
@@ -392,10 +393,23 @@ export async function saveSchedule(_prev: FormState, form: FormData) {
 }
 export async function deleteSchedule(_prev: FormState, form: FormData) {
   return save("schedule-delete", (db) => {
+    if (form.get("id")) return db.execute("DELETE FROM schedule_events WHERE id=?", [z.uuid().parse(form.get("id"))]);
     const { kind, day, time } = scheduleFields(form);
     return db.execute(
       "DELETE FROM schedule WHERE kind=? AND day=? AND time=?",
       [kind, day, time],
     );
+  });
+}
+export async function saveScheduleBlocks(_prev: FormState, form: FormData) {
+  return save("schedule-blocks-add", async (db) => {
+    const data = scheduleBatchSchema.parse({...values(form), times: form.getAll("times")});
+    const now = new Date(), today = dateKey(now);
+    if (data.day < today) throw new Validation("Escolha uma data atual ou futura.");
+    if (data.day === today && data.times.some(time => time !== "*" && time <= hourFormat.format(now)))
+      throw new Validation("Selecione horários que ainda não passaram hoje.");
+    for (const time of data.times) {
+      await db.execute("INSERT INTO schedule_events (id,kind,day,time,recurrence,until_day) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=id", [randomUUID(), data.kind, data.day, time, data.recurrence, data.until_day]);
+    }
   });
 }

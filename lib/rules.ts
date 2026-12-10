@@ -47,33 +47,35 @@ export const hourFormat = new Intl.DateTimeFormat("en-GB", {
 export const dateKey = (date: Date) => dateFormat.format(date);
 export const validDate = z.iso.date();
 export const validTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
-export function openSlots(
-  rules: { day: string; time: string; kind: string }[],
-  now = new Date(),
-) {
+export type ScheduleRule = {
+  day: string; time: string; kind: string;
+  id?: string; recurrence?: "none" | "daily" | "weekdays" | "weekly"; until_day?: string | null;
+};
+export function matchesScheduleDay(rule: ScheduleRule, day: string) {
+  const weekday = new Date(day + "T12:00:00Z").getUTCDay();
+  if (rule.recurrence) {
+    if (day < rule.day || (rule.until_day && day > rule.until_day)) return false;
+    if (rule.recurrence === "daily") return true;
+    if (rule.recurrence === "weekdays") return weekday >= 1 && weekday <= 5;
+    if (rule.recurrence === "weekly") return weekday === new Date(rule.day + "T12:00:00Z").getUTCDay();
+    return day === rule.day;
+  }
+  return rule.kind === "recurring" ? rule.day === String(weekday) : rule.day === day;
+}
+export function daySchedule<T extends ScheduleRule>(rules: T[], day: string, now = new Date()) {
+  const matching = rules.filter(rule => matchesScheduleDay(rule, day));
+  const baseTimes = [...new Set(matching.filter(rule => rule.kind === "recurring" || rule.kind === "extra").map(rule => rule.time))].sort();
+  const blockedTimes = matching.filter(rule => rule.kind === "blocked").map(rule => rule.time);
+  const blocked = blockedTimes.includes("*");
+  const times = blocked ? [] : baseTimes.filter(time => !blockedTimes.includes(time));
   const today = dateKey(now);
-  const days = Array.from({ length: 30 }, (_, i) => {
-    const date = new Date(Date.parse(today + "T12:00:00Z") + i * 86400000);
-    const day = date.toISOString().slice(0, 10);
-    const times = new Set(
-      rules
-        .filter(
-          (r) =>
-            (r.kind === "recurring" && r.day === String(date.getUTCDay())) ||
-            (r.kind === "extra" && r.day === day),
-        )
-        .map((r) => r.time),
-    );
-    for (const rule of rules.filter(
-      (r) => r.kind === "blocked" && r.day === day,
-    )) {
-      if (rule.time === "*") times.clear();
-      else times.delete(rule.time);
-    }
-    return [...times]
-      .sort()
-      .filter((time) => day > today || time > hourFormat.format(now))
-      .map((time) => ({ day, time }));
-  });
-  return days.flat();
+  const available = times.filter(time => day > today || (day === today && time > hourFormat.format(now)));
+  return { matching, baseTimes, blockedTimes, blocked, times, available };
+}
+export function openSlots(rules: ScheduleRule[], now = new Date()) {
+  const today = dateKey(now);
+  return Array.from({ length: 30 }, (_, index) => {
+    const day = new Date(Date.parse(today + "T12:00:00Z") + index * 86400000).toISOString().slice(0, 10);
+    return daySchedule(rules, day, now).available.map(time => ({ day, time }));
+  }).flat();
 }

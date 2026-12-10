@@ -1,5 +1,11 @@
 # Histórico
 
+## Blocos e repetições na agenda
+
+- Selecionar um dia abre blocos de 30 minutos das 07:00 às 21:00, com seleção múltipla, seleção de todos, estados de disponibilidade e atalhos para o dia anterior e seguinte. Horários antigos fora dessa grade continuam visíveis.
+- Disponibilidades e bloqueios podem ser pontuais, diários, de segunda a sexta ou semanais, com data final inclusiva ou sem término. O início é a data selecionada; cada horário de uma repetição pode ser removido por inteiro, e bloqueios pontuais criam exceções às disponibilidades.
+- Migração 018 acrescenta `schedule_events`, preservando as regras anteriores. Lotes são validados e salvos em uma transação autorizada, sem duplicar regras idênticas. Calendário e consulta pública aplicam os mesmos limites e bloqueios.
+
 ## Orientação do editor de conteúdo
 
 - Campo de texto com orientação explícita para escrever em Markdown (MD), exemplos de subtítulos, listas e links nas páginas de cuidados e garantia e ajuda associada ao campo para leitores de tela.
