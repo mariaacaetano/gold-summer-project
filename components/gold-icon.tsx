@@ -1,4 +1,15 @@
 const paths = {
+  dashboard: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /></>,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></>,
+  layers: <><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5" /></>,
+  document: <><path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M8 12h8M8 16h6" /></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3" /></>,
+  external: <><path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7" /></>,
+  logout: <><path d="M10 3H4v18h6m5-14 5 5-5 5M9 12h11" /></>,
+  plus: <path d="M12 5v14M5 12h14" />,
+  arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
+  check: <path d="m5 12 4 4L19 6" />,
+  chevron: <path d="m8 5 7 7-7 7" />,
   search: (
     <>
       <circle cx="10.8" cy="10.8" r="6.8" />

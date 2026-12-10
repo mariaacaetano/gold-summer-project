@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { photos, products, productPrice } from "@/lib/catalog";
 import { itemId, price } from "@/lib/rules";
@@ -26,6 +27,7 @@ export default async function Preview({
         ))}
       </div>
       <div>
+        <Link className="admin-back-link" href={"/admin?area=produtos&editar=" + id}>← Voltar para editar a peça</Link>
         <p>
           Pré-visualização privada ·{" "}
           {product.published ? "Publicado" : "Rascunho"}

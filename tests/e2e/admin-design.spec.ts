@@ -1,0 +1,76 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import mysql from "mysql2/promise";
+import { hash, randomToken } from "../../lib/credentials";
+import { adminEmail } from "../../lib/admin-mail";
+const uri = process.env.GOLD_E2E_DATABASE_URL;
+test.skip(!uri, "Configure um banco descartável gold_test_.");
+for (const width of [1440, 390]) {
+  test("admin organizado, formulários e acessibilidade em " + width, async ({ page }, testInfo) => {
+    const url = new URL(uri!);
+    if (!["localhost", "127.0.0.1"].includes(url.hostname) || !url.pathname.startsWith("/gold_test_")) throw new Error("Banco de teste inválido.");
+    const db = await mysql.createConnection(uri!);
+    const token = randomToken();
+    await db.execute("INSERT INTO admins (email) VALUES (?) ON DUPLICATE KEY UPDATE email=VALUES(email)", [adminEmail]);
+    const [[admin]] = await db.execute<mysql.RowDataPacket[]>("SELECT id FROM admins WHERE email=?", [adminEmail]);
+    await db.execute("INSERT INTO sessions VALUES (?,?,UTC_TIMESTAMP()+INTERVAL 1 HOUR)", [hash(token), admin.id]);
+    await page.context().addCookies([{ name: "gold_admin", value: token, domain: "localhost", path: "/", httpOnly: true, sameSite: "Strict" }]);
+    await page.setViewportSize({ width, height: 1000 });
+    try {
+      await page.goto("/admin");
+      await expect(page.getByRole("heading", { name: "Painel", exact: true })).toBeVisible();
+      await expect(page.locator(".admin-welcome")).toContainText("Olá, Maria.");
+      await expect(page.getByRole("navigation", { name: "Gerenciamento" }).getByRole("link")).toHaveCount(6);
+      await expect(page.getByRole("banner").filter({ has: page.locator(".gold-primary") })).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.screenshot({ path: testInfo.outputPath("painel-" + width + ".png"), fullPage: true });
+      let audit = await new AxeBuilder({ page }).include(".admin-app").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
+      await page.getByRole("link", { name: "Adicionar uma peça", exact: true }).click();
+      const create = page.locator(".admin-create");
+      await expect(create).toHaveAttribute("open", "");
+      await create.getByLabel("Preço (R$)", { exact: true }).fill("125,50");
+      await create.getByLabel("Preço (R$)", { exact: true }).blur();
+      await expect(create.locator('input[name="cents"]')).toHaveValue("12550");
+      await create.getByLabel("Adicionar fotografias").setInputFiles("public/marca/flor.webp");
+      await expect(create.getByRole("img", { name: "Prévia de flor.webp" })).toBeVisible();
+      await expect(create.getByText("Alterações não salvas")).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.getByRole("navigation", { name: "Gerenciamento" }).getByRole("link", { name: "Conteúdo", exact: true }).click();
+      await page.getByLabel("Buscar página ou seção").fill("cuidados");
+      await expect(page.locator(".admin-record:visible").filter({hasText:"Cuidados com as peças"})).toHaveCount(1);
+      const care = page.locator(".admin-record").filter({has:page.locator('summary strong', {hasText:"Cuidados com as peças"})});
+      await care.locator(":scope > summary").click();
+      await care.getByRole("button", { name: "Ver prévia do texto" }).click();
+      await expect(care.locator(".admin-content-preview").getByRole("heading", {name:"Relógios",exact:true})).toBeVisible();
+      await page.screenshot({ path: testInfo.outputPath("conteudo-" + width + ".png"), fullPage: true });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      audit = await new AxeBuilder({ page }).include(".admin-app").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(audit.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) }))).toEqual([]);
+      await page.getByRole("navigation", { name: "Gerenciamento" }).getByRole("link", { name: "Visitas e entregas", exact: true }).click();
+      await page.getByLabel("Buscar bairro ou cidade").fill("Paulas");
+      const region = page.locator(".admin-record").filter({has:page.locator('summary strong',{hasText:"Paulas"})});
+      await region.locator(":scope > summary").click();
+      await expect(region.getByLabel("Taxa mínima (R$)", {exact:true})).toHaveValue("5,00");
+      await region.getByLabel("Taxa mínima (R$)", {exact:true}).fill("7,50");
+      await region.getByLabel("Taxa máxima (R$)", {exact:true}).fill("7,50");
+      await region.getByRole("button",{name:"Salvar",exact:true}).click();
+      await expect(region.getByRole("status")).toContainText("Alteração salva.");
+      const [[saved]] = await db.execute<mysql.RowDataPacket[]>("SELECT min_fee,max_fee FROM regions WHERE id='paulas'");
+      expect(saved.min_fee).toBe(750); expect(saved.max_fee).toBe(750);
+      const editor=page.getByRole("form",{name:"Editar horários do dia",exact:true});
+      await editor.getByLabel("Ação",{exact:true}).selectOption("blocked");
+      await editor.getByLabel("Bloquear o dia inteiro").check();
+      await expect(editor.locator('input[name="times"][value="*"]')).toHaveCount(1);
+      await editor.getByLabel("Bloquear o dia inteiro").uncheck();
+      await expect(editor.getByRole("group",{name:"Blocos de horário"})).toBeEnabled();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    } finally {
+      await db.execute("UPDATE regions SET min_fee=500,max_fee=500 WHERE id='paulas'");
+      await db.execute("DELETE FROM sessions WHERE token=?", [hash(token)]);
+      await db.execute("DELETE FROM audit WHERE admin_id=?", [admin.id]);
+      await db.execute("DELETE FROM admins WHERE id=?", [admin.id]);
+      await db.end();
+    }
+  });
+}

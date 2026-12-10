@@ -1,5 +1,13 @@
 # Histórico
 
+## Admin mais intuitivo
+
+- Área de gestão com identidade própria, navegação lateral no computador e atalhos adaptados ao celular; tela de entrada renovada mantendo o acesso por código de e-mail.
+- Painel com saudação, indicadores reais do catálogo, ações rápidas, últimas peças e uma lista de preparação da loja.
+- Produtos com busca e filtros de publicação, categoria e disponibilidade; cadastro organizado por etapas, preços em reais e prévia das fotografias selecionadas.
+- Busca instantânea de categorias, coleções, páginas e regiões, prévia de textos, taxas em reais e bloqueio de dia inteiro sem digitação de códigos.
+- Formulários com indicação de alterações não salvas, feedback de salvamento e limpeza dos novos cadastros após sucesso. As operações e os valores continuam validados no servidor.
+
 ## Admin com código por e-mail
 
 - Acesso sem senha do site, por código de seis dígitos enviado exclusivamente para `goldsummerstore@gmail.com`, com validade de dez minutos, uso único e vínculo ao navegador que fez a solicitação.

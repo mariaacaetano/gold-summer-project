@@ -24,6 +24,14 @@ const messages: Record<string, string> = {
     "O registro está vinculado a produtos ou conteúdo. Remova os vínculos primeiro.",
   ER_NO_REFERENCED_ROW_2: "O registro relacionado já foi removido.",
 };
+const fieldLabels: Record<string, string> = {
+  id: "identificador", sku: "referência", name: "nome", description: "descrição",
+  category_id: "categoria", collection_id: "coleção", cents: "preço", promo: "preço promocional",
+  city: "cidade", neighborhood: "bairro", min_fee: "taxa mínima", max_fee: "taxa máxima",
+  day: "data ou dia da semana", time: "horário", title: "título", body: "texto", position: "posição",
+  finish: "banho e material",
+  times: "blocos de horário", recurrence: "repetição", until_day: "data final da repetição",
+};
 class Validation extends Error {}
 async function save(
   label: string,
@@ -46,7 +54,7 @@ async function save(
       return {
         message:
           "Verifique os campos: " +
-          error.issues.map((x) => x.path.join(".") || "valores").join(", ") +
+          [...new Set(error.issues.map((x) => fieldLabels[String(x.path[0])] || "informações preenchidas"))].join(", ") +
           ".",
       };
     const code =

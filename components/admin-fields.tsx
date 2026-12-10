@@ -1,379 +1,68 @@
-import {
-  type Product,
-  type Category,
-  type Content,
-  type Region,
-  type Schedule,
-  photos,
-} from "@/lib/catalog";
+import { type Product, type Category, type Content, type Region, type Schedule, photos } from "@/lib/catalog";
 import { AdminForm } from "./admin-form";
-import {
-  saveProduct,
-  deleteProduct,
-  saveGroup,
-  deleteGroup,
-  saveContent,
-  saveRegion,
-  deleteRegion,
-  saveSchedule,
-  deleteSchedule,
-} from "@/app/admin/manage";
-export function Check({
-  name,
-  label,
-  on,
-}: {
-  name: string;
-  label: string;
-  on?: boolean;
-}) {
-  return (
-    <label className="check">
-      <input type="checkbox" name={name} defaultChecked={on} />
-      {label}
-    </label>
-  );
+import { ContentEditor, MoneyField, PhotoUpload, ScheduleTime } from "./admin-inputs";
+import { saveProduct, deleteProduct, saveGroup, deleteGroup, saveContent, saveRegion, deleteRegion, saveSchedule, deleteSchedule } from "@/app/admin/manage";
+
+export function Check({ name, label, on }: { name: string; label: string; on?: boolean }) {
+  return <label className="check"><input type="checkbox" name={name} defaultChecked={on} />{label}</label>;
 }
-export async function ProductForm({
-  p,
-  groups,
-  collections,
-}: {
-  p?: Product;
-  groups: Category[];
-  collections: Category[];
-}) {
+
+export async function ProductForm({ p, groups, collections }: { p?: Product; groups: Category[]; collections: Category[] }) {
   const gallery = p ? await photos(p.id) : [];
-  return (
-    <>
-      <AdminForm action={saveProduct}>
-        <input type="hidden" name="id" value={p?.id || ""} />
-        <label>
-          Referência ou SKU
-          <input name="sku" defaultValue={p?.sku} required maxLength={60} />
-        </label>
-        <label>
-          Nome
-          <input name="name" defaultValue={p?.name} required maxLength={160} />
-        </label>
-        <label>
-          Descrição
-          <textarea
-            name="description"
-            defaultValue={p?.description}
-            maxLength={20000}
-          />
-        </label>
-        <label>
-          Categoria
-          <select
-            name="category_id"
-            required
-            defaultValue={p?.category_id || ""}
-          >
-            <option value="">Selecione</option>
-            {groups.map((x) => (
-              <option value={x.id} key={x.id}>
-                {x.name}
-                {!x.active && " (inativa)"}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Coleção
-          <select name="collection_id" defaultValue={p?.collection_id || ""}>
-            <option value="">Nenhuma</option>
-            {collections.map((x) => (
-              <option value={x.id} key={x.id}>
-                {x.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Preço em centavos
-          <input
-            name="cents"
-            type="number"
-            min={1}
-            max={999999999}
-            defaultValue={p?.cents || undefined}
-          />
-        </label>
-        <label>
-          Promoção em centavos
-          <input
-            name="promo"
-            type="number"
-            min={1}
-            max={999999999}
-            defaultValue={p?.promo ?? undefined}
-          />
-        </label>
-        <label>
-          Material
-          <input name="material" defaultValue={p?.material} maxLength={250} />
-        </label>
-        <label>
-          Dimensões
-          <input
-            name="dimensions"
-            defaultValue={p?.dimensions}
-            maxLength={250}
-          />
-        </label>
-        <label>
-          Cuidados
-          <textarea name="care" defaultValue={p?.care} maxLength={20000} />
-        </label>
-        <label>
-          Garantia
-          <textarea
-            name="warranty"
-            defaultValue={p?.warranty}
-            maxLength={20000}
-          />
-        </label>
-        <Check
-          name="available"
-          label="Disponível"
-          on={p ? Boolean(p.available) : true}
-        />
-        <Check name="launch" label="Lançamento" on={Boolean(p?.launch)} />
-        <Check name="featured" label="Destaque" on={Boolean(p?.featured)} />
-        <Check name="published" label="Publicado" on={Boolean(p?.published)} />
-        {gallery.length > 0 && (
-          <>
-            <p>A imagem com a menor posição será a principal.</p>
-            <div className="admin-photos">
-              {gallery.map((x, i) => (
-                <div key={x.media_id}>
-                  <img src={"/media/" + x.media_id} alt={x.alt} />
-                  <label>
-                    Posição
-                    <input
-                      type="number"
-                      name={"order-" + x.media_id}
-                      defaultValue={i}
-                      min={0}
-                      max={50}
-                      required
-                    />
-                  </label>
-                  <label>
-                    Texto alternativo
-                    <input
-                      name={"alt-" + x.media_id}
-                      defaultValue={x.alt}
-                      maxLength={180}
-                    />
-                  </label>
-                  <Check name={"delete-" + x.media_id} label="Remover foto" />
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-        <label>
-          Adicionar fotografias (JPEG, PNG ou WebP)
-          <input
-            type="file"
-            name="photos"
-            multiple
-            accept="image/jpeg,image/png,image/webp"
-          />
-        </label>
-      </AdminForm>
-      {p && (
-        <div className="actions">
-          <a href={"/admin/previa/" + p.id}>Pré-visualizar</a>
-          <AdminForm
-            action={deleteProduct}
-            label="Excluir produto"
-            confirmText="Excluir permanentemente este produto e suas fotografias?"
-          >
-            <input type="hidden" name="id" value={p.id} />
-          </AdminForm>
-        </div>
-      )}
-    </>
-  );
-}
-export function GroupForm({
-  group,
-  table,
-}: {
-  group?: Category;
-  table: "categories" | "collections";
-}) {
-  return (
-    <>
-      <AdminForm action={saveGroup}>
-        <input type="hidden" name="table" value={table} />
-        <input type="hidden" name="id" value={group?.id || ""} />
-        <label>
-          Nome
-          <input
-            name="name"
-            defaultValue={group?.name}
-            required
-            maxLength={160}
-          />
-        </label>
-        <label>
-          Posição
-          <input
-            type="number"
-            name="position"
-            defaultValue={group?.position ?? 0}
-            min={0}
-            max={10000}
-            required
-          />
-        </label>
-        <Check
-          name="active"
-          label="Ativo"
-          on={group ? Boolean(group.active) : true}
-        />
-      </AdminForm>
-      {group && (
-        <AdminForm
-          action={deleteGroup}
-          label="Excluir"
-          confirmText="Excluir este registro?"
-        >
-          <input type="hidden" name="table" value={table} />
-          <input type="hidden" name="id" value={group.id} />
-        </AdminForm>
-      )}
-    </>
-  );
-}
-export function ContentForm({ item }: { item?: Content }) {
-  return (
-    <AdminForm action={saveContent}>
-      <label>
-        Identificador
-        <input
-          name="id"
-          defaultValue={item?.id}
-          readOnly={Boolean(item)}
-          required
-          pattern="[a-z0-9][a-z0-9-]{0,63}"
-        />
-      </label>
-      <label>
-        Título
-        <input
-          name="title"
-          required
-          defaultValue={item?.title}
-          maxLength={160}
-        />
-      </label>
-      <label>
-        {item?.id === "canais"
-          ? "URL do Instagram e e-mail em linhas separadas"
-          : "Texto"}
-        <textarea name="body" defaultValue={item?.body} maxLength={20000} />
-      </label>
-      <label>
-        Posição na página inicial
-        <input
-          type="number"
-          name="position"
-          defaultValue={item?.position ?? 0}
-          min={0}
-          max={10000}
-          required
-        />
-      </label>
-      <Check name="visible" label="Visível" on={Boolean(item?.visible)} />
-      <Check
-        name="on_home"
-        label="Exibir na página inicial"
-        on={Boolean(item?.on_home)}
-      />
-      {item?.id === "garantia" && (
-        <Check
-          name="reviewed"
-          label="Confirmo que o texto jurídico foi revisado"
-          on={Boolean(item.visible)}
-        />
-      )}
-      {item?.image_id && (
-        <>
-          <img width="110" src={"/media/" + item.image_id} alt={item.title} />
-          <Check name="remove-image" label="Remover fotografia" />
-        </>
-      )}
-      <label>
-        Fotografia
-        <input
-          type="file"
-          name="image"
-          accept="image/jpeg,image/png,image/webp"
-        />
-      </label>
+  return <>
+    <AdminForm action={saveProduct} resetOnSuccess={!p}>
+      <input type="hidden" name="id" value={p?.id || ""} />
+      <fieldset className="admin-fieldset"><legend>1. Conheça a peça</legend><p>Comece pelo essencial. Você pode salvar um rascunho e continuar depois.</p>
+        <div className="admin-fields-grid"><label>Nome<input name="name" placeholder="Ex.: Brinco Flor do Verão" defaultValue={p?.name} required maxLength={160} /></label><label>Referência ou SKU<input name="sku" placeholder="Ex.: BR-001" defaultValue={p?.sku} required maxLength={60} /><small>Uma referência única para encontrar esta peça.</small></label></div>
+        <label>Descrição<textarea name="description" placeholder="Conte os detalhes que fazem essa peça especial…" defaultValue={p?.description} maxLength={20000} rows={4} /></label>
+        <div className="admin-fields-grid"><label>Categoria<select name="category_id" required defaultValue={p?.category_id || ""}><option value="">Selecione uma categoria</option>{groups.map(group => <option value={group.id} key={group.id}>{group.name}{!group.active && " (inativa)"}</option>)}</select></label><label>Coleção<select name="collection_id" defaultValue={p?.collection_id || ""}><option value="">Nenhuma coleção</option>{collections.map(group => <option value={group.id} key={group.id}>{group.name}{!group.active && " (inativa)"}</option>)}</select></label></div>
+      </fieldset>
+      <fieldset className="admin-fieldset"><legend>2. Preços</legend><p>Informe os valores em reais, do jeito que você fala com as clientes.</p><div className="admin-fields-grid"><MoneyField name="cents" label="Preço (R$)" cents={p?.cents || undefined} /><MoneyField name="promo" label="Preço promocional (R$)" cents={p?.promo} /></div><small>Deixe a promoção em branco quando não houver. O valor promocional deve ser menor que o preço original.</small></fieldset>
+      <fieldset className="admin-fieldset"><legend>3. Fotografias</legend><p>Mostre a peça de perto. A foto com a menor posição será a principal.</p>
+        {gallery.length > 0 && <div className="admin-photos">{gallery.map((photo, index) => <div key={photo.media_id}><img src={"/media/" + photo.media_id} alt={photo.alt || p?.name || "Foto do produto"} /><label>Posição<input type="number" name={"order-" + photo.media_id} defaultValue={index} min={0} max={50} required /></label><label>Descrição da foto<input name={"alt-" + photo.media_id} defaultValue={photo.alt} maxLength={180} /></label><Check name={"delete-" + photo.media_id} label="Remover foto" /></div>)}</div>}
+        <PhotoUpload name="photos" label="Adicionar fotografias" multiple />
+      </fieldset>
+      <fieldset className="admin-fieldset"><legend>4. Como aparece na loja</legend><p>Salve sem marcar “Publicado” para manter a peça como rascunho.</p><div className="admin-switches"><Check name="available" label="Disponível" on={p ? Boolean(p.available) : true} /><Check name="launch" label="Lançamento" on={Boolean(p?.launch)} /><Check name="featured" label="Destaque" on={Boolean(p?.featured)} /><Check name="published" label="Publicado" on={Boolean(p?.published)} /></div></fieldset>
+      <details className="admin-extra-fields"><summary>Mais detalhes da peça <span>Material, dimensões, cuidados e garantia</span></summary><div className="admin-fields-grid"><label>Material<input name="material" defaultValue={p?.material} maxLength={250} /></label><label>Dimensões<input name="dimensions" defaultValue={p?.dimensions} maxLength={250} /></label><label>Cuidados<textarea name="care" defaultValue={p?.care} maxLength={20000} /></label><label>Garantia<textarea name="warranty" defaultValue={p?.warranty} maxLength={20000} /></label></div></details>
     </AdminForm>
-  );
+    {p && <div className="admin-danger-zone"><a className="button outline" href={"/admin/previa/" + p.id}>Pré-visualizar</a><AdminForm action={deleteProduct} label="Excluir produto" confirmText="Excluir permanentemente este produto e suas fotografias?"><input type="hidden" name="id" value={p.id} /></AdminForm></div>}
+  </>;
 }
+
+export function GroupForm({ group, table }: { group?: Category; table: "categories" | "collections" }) {
+  return <>
+    <AdminForm action={saveGroup} resetOnSuccess={!group}>
+      <input type="hidden" name="table" value={table} /><input type="hidden" name="id" value={group?.id || ""} />
+      <label>Nome<input name="name" defaultValue={group?.name} required maxLength={160} /></label>
+      <label>Posição<input type="number" name="position" defaultValue={group?.position ?? 0} min={0} max={10000} required /></label>
+      <Check name="active" label="Ativo" on={group ? Boolean(group.active) : true} />
+    </AdminForm>
+    {group && <div className="admin-danger-zone"><p>Exclua apenas se não houver peças vinculadas.</p><AdminForm action={deleteGroup} label="Excluir" confirmText="Excluir este registro?"><input type="hidden" name="table" value={table} /><input type="hidden" name="id" value={group.id} /></AdminForm></div>}
+  </>;
+}
+
+export function ContentForm({ item }: { item?: Content }) {
+  return <AdminForm action={saveContent} resetOnSuccess={!item}>
+    {item ? <input type="hidden" name="id" value={item.id} /> : <label>Identificador da seção<input name="id" required pattern="[a-z0-9][a-z0-9-]{0,63}" placeholder="Ex.: novidades-do-verao" /><small>Use letras minúsculas e hífens, sem espaços ou acentos.</small></label>}
+    <label>Título<input name="title" required defaultValue={item?.title} maxLength={160} /></label>
+    {item?.id === "canais" ? <label>URL do Instagram e e-mail em linhas separadas<textarea name="body" defaultValue={item.body} maxLength={20000} /><small>Perfil do Instagram na primeira linha e e-mail na segunda.</small></label> : <ContentEditor text={item?.body || ""} rich={item?.id === "garantia" || item?.id === "cuidados"} />}
+    {item?.image_id && <div className="admin-current-image"><img src={"/media/" + item.image_id} alt={item.title} width={160} /><Check name="remove-image" label="Remover fotografia" /></div>}
+    <PhotoUpload name="image" label="Fotografia" />
+    <fieldset className="admin-fieldset"><legend>Exibição</legend><div className="admin-switches"><Check name="visible" label="Visível" on={Boolean(item?.visible)} /><Check name="on_home" label="Exibir na página inicial" on={Boolean(item?.on_home)} /></div><label>Posição na página inicial<input type="number" name="position" defaultValue={item?.position ?? 0} min={0} max={10000} required /><small>Números menores aparecem primeiro.</small></label></fieldset>
+    {item?.id === "garantia" && <Check name="reviewed" label="Confirmo que o texto jurídico foi revisado" on={Boolean(item.visible)} />}
+  </AdminForm>;
+}
+
 export function RegionForm({ region: r }: { region?: Region }) {
-  return (
-    <>
-      <AdminForm action={saveRegion}>
-        <input type="hidden" name="id" value={r?.id || ""} />
-        <label>
-          Cidade
-          <input name="city" defaultValue={r?.city} required maxLength={120} />
-        </label>
-        <label>
-          Bairro
-          <input
-            name="neighborhood"
-            defaultValue={r?.neighborhood}
-            maxLength={120}
-          />
-        </label>
-        <label>
-          Taxa mínima (centavos)
-          <input
-            type="number"
-            name="min_fee"
-            defaultValue={r?.min_fee ?? 0}
-            min={0}
-            required
-          />
-        </label>
-        <label>
-          Taxa máxima (centavos)
-          <input
-            type="number"
-            name="max_fee"
-            defaultValue={r?.max_fee ?? 0}
-            min={0}
-            required
-          />
-        </label>
-        <Check
-          name="active"
-          label="Região atendida"
-          on={r ? Boolean(r.active) : true}
-        />
-      </AdminForm>
-      {r && (
-        <AdminForm
-          action={deleteRegion}
-          label="Excluir região"
-          confirmText="Excluir esta região?"
-        >
-          <input type="hidden" name="id" value={r.id} />
-        </AdminForm>
-      )}
-    </>
-  );
+  return <>
+    <AdminForm action={saveRegion} resetOnSuccess={!r}>
+      <input type="hidden" name="id" value={r?.id || ""} />
+      <div className="admin-fields-grid"><label>Cidade<input name="city" defaultValue={r?.city} required maxLength={120} placeholder="Ex.: São Francisco do Sul" /></label><label>Bairro<input name="neighborhood" defaultValue={r?.neighborhood} maxLength={120} placeholder="Ex.: Centro" /></label><MoneyField name="min_fee" label="Taxa mínima (R$)" cents={r?.min_fee ?? 0} required allowZero /><MoneyField name="max_fee" label="Taxa máxima (R$)" cents={r?.max_fee ?? 0} required allowZero /></div>
+      <div className="admin-inline-tip">Para uma taxa fixa, repita o valor nos dois campos. Para gratuidade, use 0,00 nos dois.</div>
+      <Check name="active" label="Região atendida" on={r ? Boolean(r.active) : true} />
+    </AdminForm>
+    {r && <div className="admin-danger-zone"><AdminForm action={deleteRegion} label="Excluir região" confirmText="Excluir esta região?"><input type="hidden" name="id" value={r.id} /></AdminForm></div>}
+  </>;
 }
 const days = [
   "Domingo",

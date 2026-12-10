@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "./admin.css";
 export const metadata: Metadata = {
   title: "Gold Admin",
   robots: { index: false, follow: false },
@@ -8,5 +9,5 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <div className="admin-app">{children}</div>;
 }

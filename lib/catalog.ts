@@ -76,6 +76,7 @@ export async function products({
   categoryIds,
   collection,
   availability,
+  publication,
   launch,
   featured,
   min,
@@ -92,6 +93,7 @@ export async function products({
   categoryIds?: string[];
   collection?: string;
   availability?: string;
+  publication?: string;
   launch?: boolean;
   featured?: boolean;
   min?: number;
@@ -130,6 +132,8 @@ export async function products({
   if (collection) add("p.collection_id=? AND co.active=1", collection);
   if (availability === "sim" || availability === "nao")
     add("p.available=?", Number(availability === "sim"));
+  if (all && (publication === "publicado" || publication === "rascunho"))
+    add("p.published=?", Number(publication === "publicado"));
   if (launch) add("p.launch=1");
   if (featured) add("p.featured=1");
   if (min !== undefined) add("COALESCE(p.promo,p.cents)>=?", min);

@@ -254,7 +254,9 @@ test("estados vazios, validação e rotas protegidas", async ({
   expect((await request.get("/api/catalogo?ids=<x>")).status()).toBe(400);
   expect((await request.get("/produto/rascunho")).status()).toBe(404);
   expect((await request.get("/media/rascunho")).status()).toBe(404);
-  expect(
-    (await request.get("/admin/previa/rascunho", { maxRedirects: 0 })).status(),
-  ).toBe(307);
+  // The admin loading boundary permits Next.js to stream the redirect.
+  await page.goto("/admin/previa/rascunho");
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByRole("heading", {name:"Gold Admin",exact:true})).toBeVisible();
+  await expect(page.getByText(/Pré-visualização privada/)).toHaveCount(0);
 });

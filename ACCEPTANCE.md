@@ -1,5 +1,18 @@
 # Aceitação local
 
+## Redesenho do admin — 7 de dezembro de 2026
+
+- Build de produção, TypeScript e 48 testes aprovados; quatro testes Playwright administrativos passaram usando apenas MySQL descartável e SMTP local.
+- Painel e edição de conteúdo conferidos em 1440 px e 390 px, sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe nos cenários testados. Capturas revisadas para desktop e celular.
+- Verificados busca de páginas e regiões, prévia de texto e fotos, conversão de reais para centavos, salvamento de taxa, cadastro de produto, limpeza do formulário após cadastro, publicação, prévia privada e bloqueio de dia inteiro.
+- Entrada e navegação de volta à loja conferidas no ambiente local sem solicitar códigos reais. O catálogo da proprietária não recebeu produtos de teste.
+
+## Acesso por código de e-mail — 7 de dezembro de 2026
+
+- Compilação de produção e TypeScript aprovados. 48 testes passaram, incluindo 11 cenários de autenticação com MySQL descartável e SMTP local: destinatário fixo, hashes, uso único, vínculo ao navegador, cinco tentativas, expiração, reenvio, consumo concorrente, limites de envio e falha de entrega.
+- Dois testes Playwright administrativos aprovados com SMTP local: código incorreto rejeitado, acesso confirmado, cookie protegido, cadastro e publicação de produto, autorização da mídia e rascunho, seleção e encerramento de sessões; consulta de visita e bloqueio de horário também passaram.
+- Nenhuma mensagem real foi enviada pelos testes automatizados. Posteriormente, a configuração privada do Gmail foi concluída e a conexão SMTP com TLS e autenticação foi validada. O admin recarregou a configuração e permanece disponível para a proprietária solicitar o código no próprio navegador; o recebimento real ainda aguarda essa solicitação.
+
 ## Banco local com Docker — 7 de dezembro de 2026
 
 Verificado em Linux com Node.js 24.14.0, Docker Compose e MySQL 8.0.46:
@@ -10,6 +23,8 @@ Verificado em Linux com Node.js 24.14.0, Docker Compose e MySQL 8.0.46:
 - Compilação de produção, verificação TypeScript e 37 testes unitários aprovados. Os 14 testes Playwright passaram com MySQL real, incluindo autenticação com segundo fator e busca de produtos publicados.
 - Testes que criam registros executados somente em bancos descartáveis `gold_test_*`, removidos ao final. O banco da proprietária permaneceu com zero produtos e zero contas administrativas após a verificação.
 - `admin:create` alcançou o pedido de e-mail administrativo, sem solicitar conexão ou senha do MySQL. A conta será cadastrada pela proprietária no próprio terminal.
+
+## Verificação inicial
 
 Verificação executada em 6 de dezembro de 2026, no Windows com Node.js 22, Chromium e MariaDB 11.8 em instância isolada no WSL.
 
