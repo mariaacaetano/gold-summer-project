@@ -1,5 +1,11 @@
 # Aceitação local
 
+## Blocos e repetições de visitas — 8 de dezembro de 2026
+
+- Migração 018 validada em banco descartável e aplicada localmente, preservando os horários existentes. Build de produção e TypeScript aprovados; 71 testes passaram, com 11 cenários de autenticação dependentes de ambiente não executados nesta rodada.
+- Cinco cenários Playwright passaram em banco descartável: agenda e formulários em 1440 e 390 px, além da regressão de ordenação das listas. Sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe nos componentes verificados. Capturas da agenda revisadas em desktop e celular.
+- Verificados seleção múltipla e todos/limpar, horário antigo fora da grade, diário até data inclusiva, dias úteis sem fins de semana, semanal com término, deduplicação de salvamento, bloqueio repetido e integral, remoção da repetição, navegação e persistência da seleção de dia. Disponibilidade pública conferida após bloquear e remover bloqueios; entradas inválidas e sem sessão rejeitadas no servidor.
+
 ## Editor de conteúdo — 8 de dezembro de 2026
 
 - TypeScript e verificação de espaços do diff aprovados. Componente renderizado sem acesso ao banco e conferido no navegador em 1440 e 390 px: campo com peso 400, orientação Markdown visível e associada ao campo por `aria-describedby`.
@@ -8,6 +14,12 @@
 
 - TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.
 - Capturas revisadas no computador, painel alto e celular: flores individuais sem faixas de repetição, com menos elementos no celular. Nenhum código de acesso foi solicitado e nenhum cadastro foi alterado.
+
+## Calendário de visitas — 7 de dezembro de 2026
+
+- Build de produção e TypeScript aprovados. Suíte de 66 testes aprovada, seguida de sete testes focados de calendário incluindo o limite do seletor de ano; sete cenários Playwright administrativos passaram em banco descartável.
+- Calendário conferido em 1440 px e 390 px, antes de regiões e taxas, sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe no calendário. Capturas revisadas nos dois tamanhos.
+- Verificados cadastro de horário especial e semanal, bloqueios parcial e integral, remoção e restauração de disponibilidade também na página pública, navegação entre meses, botão Hoje, teclado e preservação da seleção após recarregar. Cadastros existentes e busca/ordenação da lista completa preservados.
 
 ## Ordenação no admin — 7 de dezembro de 2026
 

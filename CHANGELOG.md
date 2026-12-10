@@ -16,6 +16,12 @@
 - A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
 - O celular usa uma composição mais leve para preservar a leitura. A imagem original continua intacta e é reutilizada pelo navegador.
 
+## Calendário de visitas no admin
+
+- Agenda movida para cima de regiões e taxas, em calendário mensal com navegação, botão “Hoje”, escolha do mês, indicadores de horários e bloqueios e seleção por teclado.
+- Painel do dia selecionado reúne horários semanais, especiais e bloqueios, com ações para adicionar e remover regras. A lista completa continua disponível em seção recolhível com busca e ordenação.
+- A disponibilidade do calendário e da página pública usa a mesma regra de horários, respeitando bloqueios, datas passadas, deduplicação e o fuso de São Paulo. Os cadastros existentes são preservados.
+
 ## Ordenação nas listas do admin
 
 - Campo “Ordenar por” em produtos, categorias, coleções, conteúdo, regiões e horários, com nome A–Z/Z–A, criação mais recente/antiga e critérios próprios de cada lista: preço, referência, status, posição, cidade, taxa ou dia e horário.

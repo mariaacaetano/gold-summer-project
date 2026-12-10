@@ -373,3 +373,140 @@ body:has(.admin-app) #principal::before { display: none; }
   .admin-collection-search > span { grid-column: 2; }
 }
 /* Visit calendar */
+.admin-calendar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(350px, 410px); border: 1px solid var(--line); border-radius: 15px; background: #fff; overflow: clip; margin-bottom: 22px; align-items: start; }
+.admin-calendar-month { min-width: 0; padding: 24px; }
+.admin-calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-calendar-toolbar h3 { font: 500 1.6rem/1.3 var(--font-heading); letter-spacing: -0.04em; margin: 7px 0 0; }
+.admin-calendar-toolbar h3::first-letter { text-transform: uppercase; }
+.admin-calendar-navigation { display: flex; gap: 5px; align-items: center; }
+.admin-app .admin-calendar-navigation button { background: #fff; border: 1px solid var(--line); color: #6b0a27; padding: 8px 11px; min-width: 38px; min-height: 38px; font-size: 0.75rem; }
+.admin-app .admin-calendar-navigation button:hover { background: #fbe7ee; }
+.admin-calendar-previous svg { transform: rotate(180deg); }
+.admin-calendar-tools { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 22px 0 17px; }
+.admin-calendar-tools label { font-size: 0.7rem; }
+.admin-app .admin-calendar-tools input { font-size: 0.78rem; min-height: 38px; padding: 8px 10px; }
+.admin-calendar-tools > span { font-size: 0.67rem; color: #725b65; padding-bottom: 10px; }
+.admin-calendar-grid { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.admin-calendar-grid th { text-align: center; font-size: 0.69rem; font-weight: 500; color: #725b65; padding: 8px 0 13px; }
+.admin-calendar-grid abbr { text-decoration: none; cursor: default; }
+.admin-calendar-grid td { padding: 0; vertical-align: top; }
+.admin-app .admin-calendar-day { display: flex; flex-direction: column; align-items: stretch; justify-content: start; gap: 8px; min-height: 87px; width: 100%; background: #fff; color: #43252f; border: 1px solid #eee4e8; border-radius: 9px; padding: 10px 7px; text-align: left; font-size: 0.77rem; font-weight: 500; }
+.admin-app .admin-calendar-day:hover { background: #fff4f8; border-color: #c98da4; }
+.admin-calendar-day-number { line-height: 1.5; }
+.admin-calendar-day-status { display: block; min-height: 17px; font-size: 0.57rem; font-weight: 500; white-space: nowrap; }
+.admin-calendar-slot-label { display: inline-block; color: #1d6945; background: #e9f6ef; border-radius: 4px; padding: 3px 4px; }
+.admin-calendar-block-label { color: #8a1739; font-size: 0.55rem; }
+.admin-calendar-empty-day { color: #a08a94; }
+.admin-app .admin-calendar-day.is-outside { background: #fcfafb; color: #8a7780; }
+.admin-app .admin-calendar-day.is-past { color: #806f77; }
+.admin-calendar-day.is-past .admin-calendar-slot-label { background: #f2ecef; color: #725b65; }
+.admin-app .admin-calendar-day.is-blocked { background: #fff0f4; border-color: #ebc8d5; }
+.admin-app .admin-calendar-day.is-today .admin-calendar-day-number { color: #6b0a27; font-weight: 750; }
+.admin-app .admin-calendar-day.is-selected { background: #fce8ef; border: 2px solid #7c2041; padding: 9px 6px; color: #6b0a27; }
+.admin-calendar-day-dots { display: flex; gap: 4px; align-items: center; margin-top: auto; min-height: 6px; }
+.calendar-dot-free, .calendar-dot-block { display: inline-block; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; background: #257047; }
+.calendar-dot-block { background: #a02d54; }
+.admin-calendar-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 11px 18px; margin: 19px 3px 0; color: #725b65; font-size: 0.67rem; }
+.admin-calendar-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.admin-calendar-legend-today { color: #6b0a27; font-weight: 700; }
+.admin-calendar-hint { color: #725b65; font-size: 0.72rem; line-height: 1.6; margin: 17px 3px 0; }
+.admin-calendar-detail { min-width: 0; background: #fff9fb; border-left: 1px solid var(--line); padding: 26px 22px; width: 100%; scroll-margin-top: 20px; }
+.admin-calendar-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.admin-calendar-detail-heading h3 { font: 500 1.5rem/1.25 var(--font-heading); letter-spacing: -0.04em; margin: 9px 0 13px; }
+.admin-calendar-detail h4 { font: 650 0.8rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; color: #43252f; margin: 0 0 13px; }
+.admin-calendar-status { display: inline-flex; align-items: center; border-radius: 6px; padding: 6px 10px; background: #f1e9ed; color: #725b65; font-size: 0.69rem; font-weight: 500; }
+.admin-calendar-status.calendar-status-free { background: #e9f6ef; color: #1d6945; }
+.admin-calendar-status.calendar-status-block { background: #f9dfe8; color: #821c3d; }
+.admin-calendar-day-note { font-size: 0.76rem; color: #725b65; margin: 17px 0; }
+.admin-calendar-times { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.admin-calendar-times > span { padding: 6px 9px; border: 1px solid #c6dfcf; border-radius: 6px; background: #f3fbf6; color: #1d6945; font-size: 0.72rem; }
+.admin-calendar-times > .time-blocked { background: #fff0f4; border-color: #e8bfce; color: #8a1739; text-decoration: line-through; }
+.admin-calendar-times > .time-past { background: #f4edf0; border-color: #e6dce1; color: #725b65; }
+.admin-calendar-day-rules { margin-top: 23px; }
+.admin-calendar-day-rules > summary { cursor: pointer; color: #6b0a27; font-size: 0.78rem; font-weight: 600; padding-block: 8px; }
+.admin-calendar-rule { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: #fff; margin: 9px 0; }
+.admin-calendar-rule > span { min-width: 0; }
+.admin-calendar-rule strong { display: block; font-weight: 600; font-size: 0.74rem; }
+.admin-calendar-rule small { display: block; font-size: 0.67rem; margin-top: 3px; }
+.admin-calendar-rule .admin-form-actions { padding: 0; border: 0; position: static; background: transparent; }
+.admin-calendar-rule .admin-save-hint { display: none; }
+.admin-app .admin-calendar-rule button { color: #8a1739; background: #fff; border: 1px solid #e8c8d3; padding: 6px 9px; min-height: 36px; font-size: 0.67rem; }
+.admin-calendar-rule .notice { max-width: 160px; }
+.admin-calendar-editor { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 24px; }
+.admin-calendar-modes { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); background: #fff; border-radius: 9px; margin-bottom: 17px; }
+.admin-app .admin-calendar-modes button { flex: 1; padding: 8px 4px; min-height: 36px; border: 0; background: none; color: #725b65; font-size: 0.66rem; font-weight: 500; border-radius: 6px; white-space: nowrap; }
+.admin-app .admin-calendar-modes button[aria-selected="true"] { color: #6b0a27; background: #fbe5ed; font-weight: 650; }
+.admin-calendar-editor .admin-form { gap: 15px; }
+.admin-calendar-repeat-note { color: #725b65; font-size: 0.73rem; margin: 0; }
+.admin-calendar-editor .admin-form-actions { position: static; background: transparent; padding-top: 13px; flex-wrap: wrap; gap: 8px; }
+.admin-calendar-editor .admin-form-actions button { flex: 1; }
+.admin-calendar-editor .admin-save-hint { font-size: 0.64rem; }
+.admin-calendar-all-rules { border: 1px solid var(--line); border-radius: 11px; background: #fff; margin: 0 0 28px; padding: 17px 20px; }
+.admin-calendar-all-rules > summary { min-height: 28px; cursor: pointer; font-size: 0.81rem; font-weight: 550; }
+.admin-calendar-all-rules > summary > span { color: #725b65; font-weight: 400; margin-left: 12px; font-size: 0.71rem; }
+.admin-calendar-all-rules .admin-schedule-list { margin-top: 15px; }
+@media (max-width: 1200px) {
+  .admin-calendar { grid-template-columns: minmax(0, 1fr); }
+  .admin-calendar-detail { border-left: 0; border-top: 1px solid var(--line); }
+  .admin-app .admin-calendar-day { min-height: 84px; }
+}
+@media (max-width: 760px) {
+  .admin-calendar-month { padding: 18px 12px; }
+  .admin-calendar-toolbar { gap: 9px; padding: 0 3px; }
+  .admin-calendar-toolbar h3 { font-size: 1.3rem; }
+  .admin-calendar-navigation { gap: 3px; }
+  .admin-app .admin-calendar-navigation button { min-width: 32px; min-height: 36px; padding: 7px; }
+  .admin-calendar-tools { padding-inline: 3px; margin-top: 18px; }
+  .admin-calendar-tools > span { font-size: 0.59rem; }
+  .admin-calendar-grid { border-spacing: 2px; }
+  .admin-app .admin-calendar-day { min-height: 62px; padding: 8px 5px; gap: 5px; border-radius: 7px; font-size: 0.75rem; }
+  .admin-app .admin-calendar-day.is-selected { padding: 7px 4px; }
+  .admin-calendar-day-status { display: none; }
+  .admin-calendar-day-dots { gap: 3px; }
+  .admin-calendar-grid th { font-size: 0.61rem; padding-block: 6px 10px; }
+  .admin-calendar-legend { gap: 10px 13px; font-size: 0.61rem; }
+  .admin-calendar-hint { font-size: 0.68rem; }
+  .admin-calendar-detail { padding: 23px 19px; }
+  .admin-calendar-all-rules { padding: 15px; }
+  .admin-calendar-all-rules > summary { font-size: 0.76rem; }
+}
+.admin-calendar-day.is-past .calendar-dot-free { background: #9a8690; }
+.admin-app .admin-calendar-day.is-today:not(.is-selected) { background: #fff3f7; }
+.admin-section-heading > div { min-width: 0; }
+.admin-section-heading > a { flex-shrink: 0; white-space: nowrap; }
+/* Selected day: choose several half-hour blocks, then apply a recurrence. */
+.admin-day-editor { display: grid; gap: 13px; margin-top: 25px; }
+.admin-day-editor-heading h4 { margin-bottom: 4px; }
+.admin-day-editor-heading > span { color: #725b65; font-size: 0.68rem; }
+.admin-day-editor .admin-calendar-day-note { margin: 0; }
+.admin-day-selection-actions { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.admin-app .admin-day-selection-actions button { padding: 3px 0; min-height: 28px; color: #6b0a27; background: none; border: 0; font-size: 0.71rem; }
+.admin-app .admin-day-selection-actions button:hover { text-decoration: underline; }
+.admin-time-blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0; margin: 0; border: 0; min-width: 0; }
+.admin-app .admin-time-block { position: relative; display: flex; align-items: center; gap: 7px; border: 1px solid #e4d5dc; border-radius: 8px; padding: 9px 7px; cursor: pointer; background: #fff; min-height: 54px; }
+.admin-app .admin-time-block > input { margin: 0; width: 14px; height: 14px; padding: 0; }
+.admin-time-block > span { display: grid; min-width: 0; }
+.admin-time-block > span > span { font-size: 0.77rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.admin-app .admin-time-block small { font-size: 0.58rem; white-space: nowrap; }
+.admin-app .admin-time-block.is-available { background: #eff9f3; border-color: #bad7c5; }
+.admin-app .admin-time-block.is-available small { color: #1d6945; }
+.admin-app .admin-time-block.is-blocked { background: #fff0f4; border-color: #e6bdcc; }
+.admin-app .admin-time-block.is-blocked small { color: #8a1739; }
+.admin-app .admin-time-block.is-selected { background: #fbe1eb; border-color: #6b0a27; box-shadow: inset 0 0 0 1px #6b0a27; }
+.admin-time-block:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.admin-app .admin-time-block.is-past, .admin-time-blocks:disabled { opacity: 0.55; }
+.admin-app .admin-time-block.is-past { cursor: default; }
+.admin-day-selection-count { color: #6b0a27; font-size: 0.75rem; margin: 0; }
+.admin-day-options { display: grid; gap: 14px; border: 0; border-top: 1px solid var(--line); padding: 18px 0 0; margin: 0; min-width: 0; }
+.admin-day-options legend { padding: 0 8px 0 0; font-size: 0.78rem; font-weight: 600; }
+.admin-day-options .check { font-size: 0.77rem; }
+.admin-day-options select, .admin-day-options input { width: 100%; }
+.admin-day-options input[type="checkbox"] { width: auto; }
+@media (min-width: 761px) and (max-width: 1200px) {
+  .admin-time-blocks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .admin-day-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-day-options .admin-calendar-repeat-note, .admin-day-options > button { grid-column: 1/-1; }
+}
+@media (max-width: 380px) {
+  .admin-time-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

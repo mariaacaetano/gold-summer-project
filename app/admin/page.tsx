@@ -10,6 +10,8 @@ import { ContentForm, GroupForm, ProductForm, RegionForm, ScheduleForm } from "@
 import { AdminShell, adminSections } from "@/components/admin-shell";
 import { adminSortOptions, resolveAdminSort } from "@/lib/admin-sort";
 import { AdminCollection, AdminProductSort } from "@/components/admin-inputs";
+import { AdminCalendar } from "@/components/admin-calendar";
+import { isCalendarMonth, scheduleRuleKey, scheduleRuleLabel, scheduleRuleSummary } from "@/lib/visit-calendar";
 import { GoldIcon } from "@/components/gold-icon";
 import { AdminLoginFlorals } from "@/components/admin-login-florals";
 export const dynamic = "force-dynamic";
@@ -75,9 +77,15 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
     </>;
   } else if (tab === "visitas") {
     const [places, rules] = await Promise.all([regions(true), schedule()]);
+    const calendarNow = new Date();
+    const calendarDay = validDate.safeParse(get("dia")).success && isCalendarMonth(get("dia").slice(0,7)) ? get("dia") : dateKey(calendarNow);
     view = <>
-      <ScheduleForm />
-      {rules.map(rule => <ScheduleForm key={rule.kind + rule.day + rule.time} rule={rule} />)}
+      <div className="admin-section-heading"><div><h2>Agenda de visitas</h2><p>Escolha um dia para ver, adicionar ou bloquear horários.</p></div></div>
+      <AdminCalendar rules={rules} now={calendarNow.toISOString()} initialDay={calendarDay} />
+      {rules.length > 0 && <details className="admin-calendar-all-rules"><summary>Todos os horários cadastrados <span>{rules.length} registros</span></summary><div className="admin-schedule-list"><h3>Horários cadastrados</h3><AdminCollection key="agenda" sortOptions={adminSortOptions.agenda} defaultSort="dia-asc" initialSort={get("ordem_agenda")} sortParam="ordem_agenda" label="Buscar horário" placeholder="Ex.: segunda, especial, bloqueio…" items={rules.map(rule => {
+        const description = scheduleRuleLabel(rule) + " " + scheduleRuleSummary(rule);
+        return {id: scheduleRuleKey(rule), text: description, sort: {name: description, createdAt: rule.created_at, day: rule.day + " " + rule.time + " " + rule.kind}, children: <ScheduleForm rule={rule} />};
+      })} /></div></details>}
 
       <div className="admin-help-banner"><GoldIcon name="calendar" /><div><strong>As mesmas taxas, em dois lugares.</strong><p>Os valores por bairro aparecem nas entregas e na Gold em sua casa. Preencha em reais: 15,00 para uma taxa de R$ 15.</p></div></div>
       <div className="admin-section-heading"><div><h2>Regiões e taxas</h2><p>Defina onde a Gold chega e o valor para cada região.</p></div><Link href="/entregas" target="_blank" rel="noopener noreferrer">Ver na loja <GoldIcon name="external" /></Link></div>

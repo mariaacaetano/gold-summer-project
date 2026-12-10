@@ -3,6 +3,7 @@ import { AdminForm } from "./admin-form";
 import { ContentEditor, MoneyField, PhotoUpload, ScheduleTime } from "./admin-inputs";
 import { saveProduct, deleteProduct, saveGroup, deleteGroup, saveContent, saveRegion, deleteRegion, saveSchedule, deleteSchedule } from "@/app/admin/manage";
 
+import { scheduleRuleLabel, scheduleRuleSummary } from "@/lib/visit-calendar";
 import { productFinishes } from "@/lib/product-finishes";
 
 export function Check({ name, label, on }: { name: string; label: string; on?: boolean }) {
@@ -71,80 +72,6 @@ export function RegionForm({ region: r }: { region?: Region }) {
     {r && <div className="admin-danger-zone"><AdminForm action={deleteRegion} label="Excluir região" confirmText="Excluir esta região?"><input type="hidden" name="id" value={r.id} /></AdminForm></div>}
   </>;
 }
-const days = [
-  "Domingo",
-  "Segunda",
-  "Terça",
-  "Quarta",
-  "Quinta",
-  "Sexta",
-  "Sábado",
-];
-const types = {
-  recurring: "Recorrente",
-  extra: "Especial",
-  blocked: "Bloqueio",
-};
-export function ScheduleForm({ rule }: { rule?: Schedule }) {
-  if (rule)
-    return (
-      <div className="actions">
-        <span>
-          {types[rule.kind as keyof typeof types]} ·{" "}
-          {rule.kind === "recurring"
-            ? days[Number(rule.day)]
-            : rule.day.split("-").reverse().join("/")}{" "}
-          · {rule.time === "*" ? "Dia inteiro" : rule.time}
-        </span>
-        <AdminForm
-          action={deleteSchedule}
-          label="Remover horário"
-          confirmText="Remover esta regra de agenda?"
-        >
-          {Object.entries({ kind: rule.kind, day: rule.day, time: rule.time }).map(([name, value]) => (
-            <input key={name} type="hidden" name={name} value={value} />
-          ))}
-        </AdminForm>
-      </div>
-    );
-  return (
-    <div className="grid">
-      {Object.entries(types).map(([kind, label]) => (
-        <div className="panel" key={kind}>
-          <h3>{label}</h3>
-          <AdminForm action={saveSchedule} label="Adicionar">
-            <input type="hidden" name="kind" value={kind} />
-            {kind === "recurring" ? (
-              <label>
-                Dia da semana
-                <select name="day">
-                  {days.map((d, i) => (
-                    <option value={i} key={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <label>
-                Data
-                <input type="date" name="day" required />
-              </label>
-            )}
-            {kind === "blocked" ? (
-              <label>
-                Horário (HH:MM) ou * para o dia inteiro
-                <input name="time" placeholder="*" maxLength={5} required />
-              </label>
-            ) : (
-              <label>
-                Horário
-                <input type="time" name="time" required />
-              </label>
-            )}
-          </AdminForm>
-        </div>
-      ))}
-    </div>
-  );
+export function ScheduleForm({ rule }: { rule: Schedule }) {
+  return <div className="admin-schedule-rule"><span><strong>{scheduleRuleLabel(rule)}</strong><small>{scheduleRuleSummary(rule)}</small></span><AdminForm action={deleteSchedule} label="Remover horário" confirmText="Remover esta regra de agenda e todas as suas repetições?">{Object.entries(rule.id ? {id: rule.id} : { kind: rule.kind, day: rule.day, time: rule.time }).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}</AdminForm></div>;
 }
