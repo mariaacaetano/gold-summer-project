@@ -179,6 +179,9 @@
   .editorial {
     grid-template-columns: 1fr;
   }
+  .founder .founder-portrait {
+    grid-row: 1;
+  }
   .selection-list li {
     flex-wrap: wrap;
   }

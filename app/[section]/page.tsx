@@ -55,9 +55,9 @@ export default async function Institutional({
         <img
           className="founder-portrait"
           src={"/media/" + c.image_id}
-          alt="Retrato da fundadora da Gold Summer Store"
-          width={864}
-          height={1536}
+          alt="Maria, fundadora da Gold Summer"
+          width={1254}
+          height={1254}
         />
       </section>
     );

@@ -8,6 +8,12 @@
 
 - Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.
 
+## A fundadora
+
+- Página atualizada com a foto fornecida pela proprietária e o texto de apresentação da Maria, com abertura em negrito e assinatura em duas linhas.
+- Foto ao lado do texto no computador e acima dele no celular, preservando a proporção da imagem original.
+- Texto e foto armazenados no banco e editáveis pelo painel; original em `Imagens/fundadora.png` preservado.
+
 ## História da Gold
 
 - Página “História da Gold” atualizada com o texto aprovado pela proprietária, em oito parágrafos e com a frase final em destaque.

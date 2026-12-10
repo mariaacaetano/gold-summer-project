@@ -234,8 +234,8 @@ button:disabled {
 .founder .founder-portrait {
   width: min(100%, 460px);
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-position: center 55%;
+  aspect-ratio: 1;
+  object-position: center;
   justify-self: center;
   border-radius: 48% 48% 16px 16px / 29% 29% 16px 16px;
 }
