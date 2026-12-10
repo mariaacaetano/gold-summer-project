@@ -79,6 +79,7 @@ export default async function Catalog({
                 {groups
                   .filter(
                     ({ id }) =>
+                      id !== "semijoias" &&
                       (!section || section.categories.includes(id)),
                   )
                   .map((x) => (
