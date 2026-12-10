@@ -1,6 +1,7 @@
 import { hasDb, rows } from "./db";
 import { menuPhotography } from "./editorial";
 import { storeSections } from "./store-sections";
+import type { ProductFinish } from "./product-finishes";
 export type Category = {
   id: string;
   name: string;
@@ -27,6 +28,7 @@ export type Product = {
   featured: number;
   published: number;
   material: string;
+  finish: ProductFinish | null;
   dimensions: string;
   care: string;
   warranty: string;

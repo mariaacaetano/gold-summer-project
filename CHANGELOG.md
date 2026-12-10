@@ -10,6 +10,11 @@
 - A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
 - O celular usa uma composição mais leve para preservar a leitura. A imagem original continua intacta e é reutilizada pelo navegador.
 
+## Banho e material do produto
+
+- Cadastro com seção própria para escolher Banho em Ouro 18k, Banho em Prata 925, Banho em Ródio ou Aço Inoxidável. A opção “Não se aplica / não informado” mantém o cadastro adequado a outras linhas de produtos.
+- Migração 016 adiciona a escolha ao banco sem atribuir um material aos produtos existentes. Valores permitidos são validados no servidor e no banco; o banho/material escolhido aparece na página da peça e na prévia administrativa.
+
 ## Descrição das coleções
 
 - Coleções passam a ter nome, descrição e estado ativo, sem campo de posição. A descrição é salva no banco, exibida no resumo do registro e incluída na busca do painel.

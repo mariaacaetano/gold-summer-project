@@ -9,6 +9,11 @@
 - TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.
 - Capturas revisadas no computador, painel alto e celular: flores individuais sem faixas de repetição, com menos elementos no celular. Nenhum código de acesso foi solicitado e nenhum cadastro foi alterado.
 
+## Banho e material — 7 de dezembro de 2026
+
+- Migração 016 aplicada; build de produção e TypeScript aprovados. Três cenários Playwright passaram em banco descartável, incluindo o fluxo administrativo existente e o novo campo.
+- As quatro opções foram salvas e conferidas após recarregar, na página pública e na prévia privada. Verificados limpeza do novo cadastro, ausência de informação quando não se aplica, rejeição de valor inválido no servidor e acessibilidade das opções sem violações A/AA detectadas pelo axe.
+
 ## Coleções com descrição — 7 de dezembro de 2026
 
 - Migração 015 aplicada. Build de produção e TypeScript aprovados; três cenários Playwright passaram em banco descartável, cobrindo o fluxo administrativo existente e a criação e edição de coleções com descrição.

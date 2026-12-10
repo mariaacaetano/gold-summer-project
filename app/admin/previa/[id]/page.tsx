@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { photos, products, productPrice } from "@/lib/catalog";
 import { itemId, price } from "@/lib/rules";
+import { productFinishLabel } from "@/lib/product-finishes";
 export const dynamic = "force-dynamic";
 export default async function Preview({
   params,
@@ -37,6 +38,7 @@ export default async function Preview({
           {product.cents ? price(productPrice(product)) : "Preço pendente"}
         </strong>
         <p>{product.description}</p>
+        {product.finish && <dl><dt>Banho e material</dt><dd>{productFinishLabel(product.finish)}</dd></dl>}
       </div>
     </section>
   );

@@ -18,6 +18,7 @@ import {
 } from "@/lib/admin-data";
 import { dateKey, validDate, validTime } from "@/lib/rules";
 import type { FormState } from "@/components/admin-form";
+import { productFinishIds } from "@/lib/product-finishes";
 const messages: Record<string, string> = {
   ER_DUP_ENTRY: "Já existe um registro com essa referência ou horário.",
   ER_ROW_IS_REFERENCED_2:
@@ -76,6 +77,7 @@ const productSchema = z.object({
   cents: z.union([z.literal(""), positiveMoney]),
   promo: z.union([z.literal(""), positiveMoney]),
   material: z.string().max(250),
+  finish: z.union([z.enum(productFinishIds), z.literal("")]),
   dimensions: z.string().max(250),
   care: body,
   warranty: body,
@@ -114,18 +116,19 @@ export async function saveProduct(_prev: FormState, form: FormData) {
       checked(form, "featured"),
       publish,
       p.material,
+      p.finish || null,
       p.dimensions,
       p.care,
       p.warranty,
     ];
     if (p.id)
       await db.execute(
-        "UPDATE products SET sku=?,name=?,description=?,category_id=?,collection_id=?,cents=?,promo=?,available=?,launch=?,featured=?,published=?,material=?,dimensions=?,care=?,warranty=? WHERE id=?",
+        "UPDATE products SET sku=?,name=?,description=?,category_id=?,collection_id=?,cents=?,promo=?,available=?,launch=?,featured=?,published=?,material=?,finish=?,dimensions=?,care=?,warranty=? WHERE id=?",
         [...data, id],
       );
     else
       await db.execute(
-        "INSERT INTO products (sku,name,description,category_id,collection_id,cents,promo,available,launch,featured,published,material,dimensions,care,warranty,id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO products (sku,name,description,category_id,collection_id,cents,promo,available,launch,featured,published,material,finish,dimensions,care,warranty,id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         [...data, id],
       );
     const [existing] = await db.execute<RowDataPacket[]>(

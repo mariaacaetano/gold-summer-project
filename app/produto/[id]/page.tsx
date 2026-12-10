@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { products, photos, productPrice } from "@/lib/catalog";
 import { itemId, price } from "@/lib/rules";
 import { ProductActions } from "@/components/selection";
+import { productFinishLabel } from "@/lib/product-finishes";
 export const dynamic = "force-dynamic";
 const find = async (id: string) =>
   itemId.safeParse(id).success ? (await products({ id }))[0] : undefined;
@@ -75,6 +76,7 @@ export default async function Detail({
         </p>
         <dl>
           {[
+            ["Banho e material", productFinishLabel(p.finish)],
             ["Material", p.material],
             ["Dimensões", p.dimensions],
             ["Cuidados", p.care],
