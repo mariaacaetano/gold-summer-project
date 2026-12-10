@@ -30,6 +30,7 @@ const paths = {
       <path d="m3 6 9 7 9-7" />
     </>
   ),
+  shield: <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />,
   instagram: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="5" />

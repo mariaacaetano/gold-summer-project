@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/lora/wght-italic.css";
 import "./style.css";
 import "./editorial.css";
-import { email, instagram } from "@/lib/rules";
+import { instagram } from "@/lib/rules";
 import { requireProductionUrl } from "@/lib/db";
 import { contents } from "@/lib/catalog";
 import { storeSections } from "@/lib/store-sections";
 import BrandImage from "@/components/brand-image";
 import { GoldIcon } from "@/components/gold-icon";
+import { SiteFooter } from "@/components/site-footer";
 import { GoldMenu } from "@/components/gold-menu";
 export const metadata: Metadata = {
   metadataBase: requireProductionUrl(),
@@ -34,7 +34,7 @@ export default async function Layout({
 }) {
   const sections = await contents();
   const settings = sections.find((c) => c.id === "canais");
-  const [social, contact] = settings?.body.split("\n") ?? [instagram, email];
+  const [social] = settings?.body.split("\n") ?? [instagram];
   return (
     <html lang="pt-BR">
       <body>
@@ -75,44 +75,7 @@ export default async function Layout({
         <main id="principal" tabIndex={-1}>
           {children}
         </main>
-        <footer className="gold-footer">
-          <Link
-            href="/"
-            className="gold-footer-brand"
-            aria-label="Gold Summer Store, início"
-          >
-            <Image
-              src="/marca/assinatura.png"
-              alt="Gold Summer Store"
-              width={132}
-              height={95}
-              unoptimized
-            />
-          </Link>
-          <nav aria-label="Informações da Gold">
-            <h2>A Gold</h2>
-            <Link href="/historia">História da Gold</Link>
-            <Link href="/fundadora">Fundadora</Link>
-          </nav>
-          <nav aria-label="Atendimento">
-            <h2>Atendimento</h2>
-            <Link href="/gold-em-sua-casa">Gold em sua casa</Link>
-            <Link href="/contato">Contato e atendimento</Link>
-            <Link href="/garantia">Garantia</Link>
-            <Link href="/cuidados">Cuidados</Link>
-            <Link href="/privacidade">Privacidade</Link>
-          </nav>
-          <div>
-            <h2>Siga a Gold</h2>
-            <a className="gold-social" href={social || instagram}>
-              <GoldIcon name="instagram" /> Instagram
-            </a>
-            <a href={"mailto:" + (contact || email)}>{contact || email}</a>
-          </div>
-          <p className="gold-copyright">
-            © {new Date().getFullYear()} Gold Summer Store
-          </p>
-        </footer>
+        <SiteFooter social={social || instagram} />
       </body>
     </html>
   );

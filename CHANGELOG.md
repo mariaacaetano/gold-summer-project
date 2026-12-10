@@ -34,6 +34,14 @@
 - Quatro links no rodapé para retirada na Gold, entregas em São Francisco do Sul, entregas em Barra do Sul e envios por transportadora/correios, cada um abrindo a seção correspondente em `/entregas`.
 - Página com retirada gratuita e taxas locais por bairro, usando as mesmas regiões e valores da Gold em sua casa conforme confirmação da proprietária. Frete e prazo de envios consultados pelo Instagram.
 
+## Nome do Instagram no rodapé
+
+- Link do Instagram na área “Siga a Gold” exibe “Instagram” no lugar do nome de usuário.
+
+## Contato no rodapé
+
+- Área “Entre em contato” com um único link “Contato e atendimento” para `/contato`, substituindo o endereço de e-mail e o link “Contato por e-mail”.
+
 ## Redes profissionais da fundadora
 
 - Card rosa “Conecte-se comigo” abaixo da foto na página “A fundadora”, com uma breve mensagem e links do LinkedIn e GitHub da Maria em formato de botão, no computador e no celular, com abertura em nova aba.
@@ -50,6 +58,14 @@
 
 - Página de contato com seção dedicada ao e-mail da Gold e botão “Enviar e-mail”, que abre o aplicativo de e-mail da pessoa.
 - Acesso direto pelo rodapé e cartões adaptados ao computador e ao celular, mantendo o atendimento comercial pelo Instagram.
+
+## Novo rodapé institucional
+
+- Layout em cinco colunas inspirado na referência: logo, contato e Instagram, pagamento e entrega, institucional e segurança; divisórias e faixa inferior de direitos autorais.
+- Mantidas as cores escolhidas para a Gold, a assinatura em branco e rosa claro e a tipografia do site.
+- Formas de pagamento confirmadas pela proprietária: Pix, crédito Mastercard/Elo/Visa, débito e dinheiro.
+- Entrega com retirada, atendimento em São Francisco do Sul e Barra do Sul com ou sem taxa conforme a localidade, e envio por transportadora e Correios.
+- Colunas adaptadas para tablet e celular, preservando os links das páginas e o contato comercial pelo Instagram.
 
 ## A fundadora
 
