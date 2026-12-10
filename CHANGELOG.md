@@ -80,6 +80,17 @@
 - Link “Home” adicionado antes das categorias nos menus do computador e do celular.
 - Menu superior usa apenas a flor oficial da marca, com tamanho adaptado ao computador e ao celular. A assinatura completa permanece no rodapé.
 
+## Filtros responsivos do catálogo
+
+- Filtros em barra lateral à esquerda no computador e botão com ícone que abre um modal em telas de até 800 px.
+- Modal com fechamento pelo botão, tecla Esc ou fundo, contenção do foco e bloqueio da rolagem da página. O atalho de busca do cabeçalho também abre os filtros no celular.
+- Campos, parâmetros de busca e limpeza por linha do catálogo preservados.
+- Opção “Semijoias” removida do filtro de categoria; a linha continua disponível na navegação.
+- Campo “Disponibilidade” removido dos filtros no computador e no celular.
+- Largura do painel de filtros no computador ampliada de 280 px para 340 px.
+- Contêiner do catálogo ampliado para até 1680 px, oferecendo mais espaço para os resultados no computador.
+- Categoria “Correntes” incluída na linha Semijoias e no catálogo geral. “Pulseiras” permanece disponível, sem duplicação; a migração 006 garante o cadastro das duas categorias no banco.
+
 ## Atualização editorial
 
 - Nova página inicial com abertura fotográfica, oito categorias ilustradas e os editoriais Borboleta e Búzios.

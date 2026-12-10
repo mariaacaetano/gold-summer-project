@@ -285,11 +285,11 @@ button:disabled {
   text-align: center;
 }
 .catalog-page {
-  width: min(1310px, 100%);
+  width: min(1680px, 100%);
 }
 .catalog-layout {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: clamp(20px, 3vw, 40px);
   align-items: start;
   margin-top: 1.5rem;
