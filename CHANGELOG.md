@@ -18,6 +18,12 @@
 - Títulos e links da garantia simplificados para “Garantia”, incluindo a página, a Home, os produtos e o campo do painel.
 - Migração 011 substitui o rascunho pelo texto enviado pela proprietária e torna a página visível, com subtítulos, listas, negritos e links para Instagram e a base legal no Planalto. O conteúdo continua editável no painel.
 
+## Taxas por bairro em São Francisco do Sul
+
+- Miranda, Gamboa e Ervino: R$ 15,00; Praias e Iperoba: R$ 10,00; Paulas e Rocio Grande: R$ 5,00.
+- Demais bairros já listados (Acaraí, Água Branca, Centro, Reta e Rocio Pequeno) gratuitos; outras localidades de São Francisco do Sul sob consulta pelo Instagram.
+- Migração 010 atualiza os valores compartilhados pelas páginas de entregas e Gold em sua casa, preservando a taxa de Barra do Sul.
+
 ## Condições de envio
 
 - Página de entregas informa que o frete por Correios ou transportadora é calculado por pedido, conforme a localidade e o peso da caixa.

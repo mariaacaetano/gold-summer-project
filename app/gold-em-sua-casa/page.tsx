@@ -44,6 +44,7 @@ export default async function VisitPage() {
       ) : (
         <p>Consulte as regiões diretamente com a Gold.</p>
       )}
+      <p>Outras localidades em São Francisco do Sul: sob consulta pelo Instagram.</p>
       <a className="button outline" href={social}>
         Falar pelo Instagram
       </a>
