@@ -60,6 +60,7 @@ export const categories = async (
       ? [
           ...menuPhotography,
           { id: "colares", name: "Colares" },
+          { id: "correntes", name: "Correntes" },
           { id: "outros", name: "Outros" },
           ...storeSections,
         ].map(({ id, name }, position) => ({ id, name, position, active: 1 }))

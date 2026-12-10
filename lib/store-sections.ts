@@ -7,6 +7,7 @@ export const storeSections = [
       "aneis",
       "brincos",
       "colares",
+      "correntes",
       "conjuntos",
       "gargantilhas",
       "pulseiras",
