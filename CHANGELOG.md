@@ -66,6 +66,7 @@
 - Formas de pagamento confirmadas pela proprietária: Pix, crédito Mastercard/Elo/Visa, débito e dinheiro.
 - Entrega com retirada, atendimento em São Francisco do Sul e Barra do Sul com ou sem taxa conforme a localidade, e envio por transportadora e Correios.
 - Colunas adaptadas para tablet e celular, preservando os links das páginas e o contato comercial pelo Instagram.
+- TikTok oficial `@goldsummerstore` incluído na área “Siga a Gold”, com ícone e link ao lado do Instagram.
 
 ## A fundadora
 

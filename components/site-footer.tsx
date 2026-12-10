@@ -45,6 +45,10 @@ export function SiteFooter({ social }: { social: string }) {
             <span className="gold-footer-social-icon"><GoldIcon name="instagram" /></span>
             <span>Instagram</span>
           </a>
+          <a className="gold-footer-social" href="https://www.tiktok.com/@goldsummerstore" aria-label="TikTok da Gold">
+            <span className="gold-footer-social-icon"><GoldIcon name="tiktok" /></span>
+            <span>TikTok</span>
+          </a>
         </section>
 
         <section className="gold-footer-column" aria-labelledby="footer-payment-title">

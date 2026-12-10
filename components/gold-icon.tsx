@@ -31,6 +31,7 @@ const paths = {
     </>
   ),
   shield: <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />,
+  tiktok: <path d="M14 3h3a5 5 0 0 0 4 4v3a8 8 0 0 1-4-1v7a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3Z" />,
   instagram: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="5" />
