@@ -505,6 +505,53 @@ textarea {
 .empty p {
   margin-inline: auto;
 }
+.delivery-options {
+  display: grid;
+  gap: 24px;
+  margin: 32px 0;
+}
+.delivery-option {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--header-border);
+  border-radius: 18px;
+  background: var(--paper);
+  scroll-margin-top: 24px;
+}
+.delivery-option h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.2;
+}
+.delivery-option p:last-child {
+  margin-bottom: 0;
+}
+.delivery-rates {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+}
+.delivery-rates th,
+.delivery-rates td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--header-border);
+  text-align: left;
+  vertical-align: top;
+}
+.delivery-rates th[scope="row"] {
+  font-weight: 400;
+}
+.delivery-rates th:last-child,
+.delivery-rates td {
+  padding-left: 12px;
+  text-align: right;
+}
+.delivery-rates td {
+  white-space: nowrap;
+}
+.delivery-rates tbody tr:last-child > * {
+  border-bottom: 0;
+}
 .selection-list,
 .regions {
   padding: 0;

@@ -18,6 +18,11 @@
 - Títulos e links da garantia simplificados para “Garantia”, incluindo a página, a Home, os produtos e o campo do painel.
 - Migração 011 substitui o rascunho pelo texto enviado pela proprietária e torna a página visível, com subtítulos, listas, negritos e links para Instagram e a base legal no Planalto. O conteúdo continua editável no painel.
 
+## Entregas e taxas
+
+- Quatro links no rodapé para retirada na Gold, entregas em São Francisco do Sul, entregas em Barra do Sul e envios por transportadora/correios, cada um abrindo a seção correspondente em `/entregas`.
+- Página com retirada gratuita e taxas locais por bairro, usando as mesmas regiões e valores da Gold em sua casa conforme confirmação da proprietária. Frete e prazo de envios consultados pelo Instagram.
+
 ## Redes profissionais da fundadora
 
 - Card rosa “Conecte-se comigo” abaixo da foto na página “A fundadora”, com uma breve mensagem e links do LinkedIn e GitHub da Maria em formato de botão, no computador e no celular, com abertura em nova aba.
