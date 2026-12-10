@@ -1,5 +1,5 @@
 "use client";
-import { startTransition, useActionState, useEffect, useState, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { sendLoginCode, signIn } from "@/app/admin/actions";
 export type FormState = { message: string; ok?: boolean };
 export function AdminForm({
@@ -7,16 +7,35 @@ export function AdminForm({
   children,
   label = "Salvar",
   confirmText,
+  resetOnSuccess = false,
 }: {
   action: (state: FormState, data: FormData) => Promise<FormState>;
   children: ReactNode;
   label?: string;
   confirmText?: string;
+  resetOnSuccess?: boolean;
 }) {
   const [state, submit, pending] = useActionState(action, { message: "" });
+  const formRef = useRef<HTMLFormElement>(null);
+  const [dirty, setDirty] = useState(false);
+  useEffect(() => {
+    if (state.ok) {
+      setDirty(false);
+      if (resetOnSuccess) formRef.current?.reset();
+    }
+  }, [state, resetOnSuccess]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   return (
     <form
       className="admin-form"
+      ref={formRef}
+      onChange={() => { if (label !== "Entrar") setDirty(true); }}
+      aria-busy={pending}
       action={submit}
       onSubmit={(e) => {
         e.preventDefault();
@@ -26,11 +45,12 @@ export function AdminForm({
       }}
     >
       {children}
-      <div>
-        <button disabled={pending}>{pending ? "Aguarde…" : label}</button>
+      <div className="admin-form-actions">
+        <span className="admin-save-hint">{dirty ? "Alterações não salvas" : state.ok ? "Tudo salvo" : ""}</span>
+        <button disabled={pending}>{pending ? label === "Entrar" ? "Entrando…" : label.startsWith("Excluir") ? "Excluindo…" : label.startsWith("Remover") ? "Removendo…" : "Salvando…" : label}</button>
       </div>
       {state.message && (
-        <p className="notice" role={state.ok ? "status" : "alert"}>
+        <p className={"notice " + (state.ok ? "admin-notice-success" : "admin-notice-error")} role={state.ok ? "status" : "alert"}>
           {state.message}
         </p>
       )}
