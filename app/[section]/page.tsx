@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { contents } from "@/lib/catalog";
 import { email, instagram } from "@/lib/rules";
 import { InstitutionalContent } from "@/components/institutional-content";
+import { GoldIcon } from "@/components/gold-icon";
 import { LocalSelection } from "@/components/selection";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
@@ -120,17 +121,28 @@ export default async function Institutional({
                 <a href={"mailto:" + (contact || email)}>{contact || email}</a>.
               </p>
             </>
-          ) : section === "contato" ? null : (
+          ) : section === "contato" ? (
+            <p>Quer falar com a Gold? Escolha como prefere entrar em contato.</p>
+          ) : (
             <p>
               Conteúdo em preparação. Fale com a Gold para mais informações.
             </p>
           )}
           {section === "contato" && (
-            <div className="actions">
-              <a className="button" href={social || instagram}>
-                Instagram
-              </a>
-              <a href={"mailto:" + (contact || email)}>{contact || email}</a>
+            <div className="contact-channels">
+              <section id="email" className="contact-card contact-card-email" aria-labelledby="contact-email-title">
+                <span className="contact-card-icon"><GoldIcon name="mail" /></span>
+                <h2 id="contact-email-title">Contato por e-mail</h2>
+                <p>Escreva para a Gold. Será um prazer conversar com você.</p>
+                <a className="contact-email-address" href={"mailto:" + (contact || email)}>{contact || email}</a>
+                <a className="button" href={"mailto:" + (contact || email)}>Enviar e-mail</a>
+              </section>
+              <section className="contact-card" aria-labelledby="contact-instagram-title">
+                <span className="contact-card-icon"><GoldIcon name="instagram" /></span>
+                <h2 id="contact-instagram-title">Atendimento pelo Instagram</h2>
+                <p>Para saber mais sobre as peças, tirar dúvidas ou fazer seu pedido, fale com a Gold pelo Instagram.</p>
+                <a className="button outline" href={social || instagram}>Conversar no Instagram</a>
+              </section>
             </div>
           )}
         </>

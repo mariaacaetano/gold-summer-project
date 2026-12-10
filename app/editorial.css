@@ -101,6 +101,55 @@
   align-items: center;
   gap: 8px;
 }
+.contact-channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+.contact-card-email {
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+.contact-card-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.contact-card h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+.contact-card p {
+  margin: 0;
+}
+.contact-email-address {
+  overflow-wrap: anywhere;
+  text-underline-offset: 4px;
+}
+.contact-card .button {
+  margin-top: auto;
+}
+@media (max-width: 700px) {
+  .contact-channels {
+    grid-template-columns: 1fr;
+  }
+}
 .gold-footer {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1.25fr;

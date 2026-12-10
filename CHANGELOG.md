@@ -30,6 +30,11 @@
 
 - Fundo do cabeçalho e do card de catálogo vazio ou sem resultados atualizado para `#f7a8b8`.
 
+## Contato por e-mail
+
+- Página de contato com seção dedicada ao e-mail da Gold e botão “Enviar e-mail”, que abre o aplicativo de e-mail da pessoa.
+- Acesso direto pelo rodapé e cartões adaptados ao computador e ao celular, mantendo o atendimento comercial pelo Instagram.
+
 ## A fundadora
 
 - Página atualizada com a foto fornecida pela proprietária e o texto de apresentação da Maria, com abertura em negrito e assinatura em duas linhas.
