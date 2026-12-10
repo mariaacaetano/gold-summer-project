@@ -5,6 +5,13 @@
 - Migração 021 substitui a apresentação da Maria pelo texto enviado pela proprietária, mantendo os parágrafos, os dois destaques e a assinatura em duas linhas.
 - Página e prévia administrativa usam a formatação Markdown existente também para destaques dentro dos parágrafos.
 
+## Calendário público e solicitações de visita por e-mail
+
+- “Gold em sua casa” oferece calendário mensal com os horários dos próximos 30 dias e uma lista alternativa sincronizada. Formulário reúne nome, e-mail, endereço, região e inclusão opcional da sacola, com resumo da taxa e do horário.
+- Solicitações são enviadas pelo e-mail fixo da Gold à própria Gold e à cliente, sempre pendentes de confirmação e sem bloquear o horário automaticamente. Responder à cópia da Gold direciona a resposta à cliente; responder à cópia da cliente direciona à Gold.
+- Servidor consulta novamente agenda, região, taxas, preços e disponibilidade antes do primeiro envio. Migração 020 mantém controle temporário de entrega e resumo sem nome/e-mail/endereço em texto aberto. Tentativas repetidas usam a mesma referência e retomam somente cópias ainda não aceitas pelo SMTP; há limites de envio e campo antispam.
+- Nome, e-mail e endereço não entram no link compartilhável nem são persistidos pelo formulário no navegador. A política padrão de privacidade foi atualizada para esse fluxo.
+
 ## Sacola lateral
 
 - Sacola abre em painel pela direita, sobre a página atual, pelo ícone do cabeçalho ou ao adicionar uma peça. Fecha pelo X, Esc, clique fora ou “Continuar escolhendo”, com foco contido no painel e rolagem de fundo bloqueada.

@@ -8,6 +8,8 @@ Sessões persistidas por hash expiram em oito horas, usam cookies HttpOnly e Sam
 
 O servidor autoriza ações administrativas e prévias. As Server Actions comparam a origem com o host e os cookies administrativos são restritos. A CSP usa nonce nos scripts. Estilos inline cobrem as posições de imagens e a renderização do framework. Consultas usam parâmetros e os valores que selecionam tabelas passam por enumeração. O upload valida o formato decodificado e as dimensões, remove metadados na recodificação e só serve WebP. Imagens verificam a visibilidade atual e usam `no-store`.
 
+O catálogo não exige cadastro. No pedido de visita, a cliente informa nome, e-mail e endereço para enviar a solicitação pendente à Gold e receber uma cópia, sem reserva automática. Esses dados não entram nos links nem no armazenamento local do formulário. A tabela `visit_requests` mantém apenas hash, resumo sem esses dados em texto aberto e estados de envio; registros com mais de 24 horas são eliminados na próxima solicitação, quando não há envio em andamento. As mensagens persistem nas caixas de e-mail dos destinatários. O SMTP usa remetente fixo da Gold; dados de destinatário e Reply-To são validados. A ação pública aplica limites por e-mail, IP e global, além de campo antispam, sem compartilhar os contadores do acesso administrativo. Logs e respostas não incluem credenciais, dados pessoais ou detalhes de falha SMTP.
+
 Cookies administrativos servem à sessão. A hospedagem pode registrar IP, URL, horários e erros técnicos. Links compartilhados podem aparecer em logs técnicos. O Instagram tem suas próprias práticas. Valide a política final, a retenção real de logs e o tratamento operacional de dados conforme a LGPD antes da publicação.
 
 ## Riscos operacionais

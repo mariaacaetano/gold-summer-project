@@ -96,6 +96,8 @@ export default async function Institutional({
             )
           ) : section === "privacidade" ? (
             <>
+              <p>Ao solicitar uma visita em “Gold em sua casa”, usamos seu nome, e-mail, endereço, região, dia, horário e as peças que você optar por incluir para enviar a solicitação ao e-mail da Gold e uma cópia ao seu e-mail. A visita depende de confirmação. Esses dados ficam no conteúdo dos e-mails, sem aparecer no link compartilhável e sem serem salvos no navegador pelo formulário.</p>
+              <p>Para controlar o envio e evitar duplicações, usamos um registro técnico válido por 24 horas, com um resumo de região, horário, taxas e peças, sem nome, e-mail ou endereço em texto aberto. Registros expirados são eliminados no próximo envio de solicitação. Os e-mails recebidos continuam nas caixas de entrada dos destinatários.</p>
               <p>
                 O site guarda itens da sacola e a indicação de
                 primeira visita no seu navegador. Você pode apagar esses dados

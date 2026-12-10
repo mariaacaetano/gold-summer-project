@@ -4,6 +4,13 @@
 
 - Migração 021 aplicada. Texto completo conferido no navegador em 1440 e 390 px, com os seis parágrafos, os dois destaques e a quebra da assinatura; fotografia e links de LinkedIn/GitHub preservados. Sem rolagem horizontal. TypeScript e verificação de espaços do diff aprovados.
 
+## Calendário público e e-mails de visita — 8 de dezembro de 2026
+
+- Migração 020 conferida em banco descartável e aplicada localmente. Build de produção e TypeScript aprovados; todos os 91 testes passaram com MySQL descartável e SMTP local, incluindo acesso administrativo após reutilização do transportador SMTP.
+- Sete cenários Playwright aprovados: solicitação pública em 1440 e 390 px, bloqueio entre seleção e envio, recuperação de cópia parcial, acesso e seleção administrativa, links antigos de visita e calendário administrativo nos dois tamanhos. Calendário público e formulário sem rolagem horizontal ou violações WCAG A/AA detectadas pelo axe; capturas revisadas.
+- Conferidos calendário/lista sincronizados, teclado, região e taxa reais, peças com promoção, duas mensagens com remetente Gold e Reply-To apropriado, sucesso pendente sem bloqueio automático, limites de envio, concorrência e idempotência no mesmo formulário. Falha da cópia da cliente retomada sem reenviar a cópia já aceita da Gold; horário bloqueado antes do envio rejeitado e calendário atualizado.
+- Nome, e-mail e endereço ausentes dos links, do armazenamento local do formulário e do resumo persistido em texto aberto; dados enviados por POST. Mensagens reais de teste não foram enviadas: os envios foram capturados apenas pelo SMTP local. O recebimento real depende de uma solicitação feita pela cliente no ambiente com Gmail configurado.
+
 ## Sacola lateral — 8 de dezembro de 2026
 
 - Build de produção, TypeScript e verificação de espaços aprovados; 71 testes unitários passaram, com 11 de autenticação dependentes de ambiente não executados nesta rodada. Doze cenários Playwright de sacola, vitrine, navegação, autenticação e compartilhamento aprovados em banco descartável e SMTP local.

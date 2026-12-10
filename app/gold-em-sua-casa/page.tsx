@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { contents, regions, schedule } from "@/lib/catalog";
-import { instagram, openSlots, price } from "@/lib/rules";
+import { dateKey, instagram, openSlots, price } from "@/lib/rules";
 import Visit from "@/components/visit";
+import "./visit.css";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Gold em sua casa",
@@ -20,10 +21,10 @@ export default async function VisitPage() {
       <p className="eyebrow">ATENDIMENTO DOMICILIAR</p>
       <h1>Gold em sua casa</h1>
       <p>
-        Escolha uma região e um horário para solicitar a visita. A confirmação é
-        feita pelo Instagram.
+        Escolha sua região, um dia no calendário e o melhor horário. Enviaremos
+        a solicitação para o seu e-mail e para a Gold. A visita fica pendente de confirmação.
       </p>
-      <Visit regions={places} slots={openSlots(rules)} instagram={social} />
+      <Visit regions={places} slots={openSlots(rules)} instagram={social} today={dateKey(new Date())} />
       <h2>Regiões e taxas</h2>
       {places.length ? (
         <ul className="regions">

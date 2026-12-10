@@ -1,0 +1,62 @@
+.visit-request { --line: #edd2df; --field-border: #c08b9e; --button-bg: #6b0a27; --button-text: #fff; --button-hover: #8f1541; --button-hover-text: #fff; --focus: #6b0a27; display: grid; grid-template-columns: minmax(0,1fr) 340px; align-items: start; gap: 28px; margin: 35px 0 64px; }
+.visit-form-fields { padding: 26px; margin: 0; border: 1px solid var(--line); border-radius: 18px; background: #fffafd; display: grid; gap: 22px; min-width: 0; }
+.visit-form-fields > label, .visit-contact-fields label { display: grid; gap: 8px; font-size: 0.9rem; }
+.visit-form-fields input, .visit-form-fields select, .visit-form-fields textarea { background: #fff; border-radius: 9px; color: #6b0a27; padding: 12px; min-width: 0; font-weight: 400; }
+.visit-form-fields textarea { resize: vertical; }
+.visit-honeypot { display: none; }
+.visit-picker-tabs { display: flex; gap: 6px; padding: 5px; background: #fcedf2; border-radius: 10px; }
+.visit-picker-tabs button { flex: 1; gap: 8px; color: #6b0a27; background: transparent; border: 0; border-radius: 7px; font-size: 0.8rem; padding: 10px; }
+.visit-picker-tabs button[aria-selected="true"] { background: #fff; box-shadow: 0 2px 8px #6b0a2710; }
+.visit-picker-tabs svg { width: 18px; height: 18px; }
+.visit-picker { display: grid; gap: 24px; }
+.visit-picker[hidden], .visit-form-fields [hidden] { display: none; }
+.visit-calendar-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.visit-calendar-heading h2 { font-size: 1.65rem; font-style: normal; margin: 0; line-height: 1.3; }
+.visit-calendar-heading h2::first-letter { text-transform: uppercase; }
+.visit-calendar-heading > div { display: flex; gap: 6px; }
+.visit-calendar-heading button { width: 38px; min-height: 38px; padding: 6px; border-radius: 8px; border-color: var(--line); color: #6b0a27; background: #fff; }
+.visit-calendar-heading button:first-child svg { transform: rotate(180deg); }
+.visit-calendar-heading button:disabled { opacity: 0.3; cursor: default; }
+.visit-calendar-grid { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; }
+.visit-calendar-grid th { text-align: center; padding: 8px 0; font-size: 0.72rem; font-weight: 400; }
+.visit-calendar-grid abbr { text-decoration: none; }
+.visit-calendar-grid td { padding: 0; text-align: center; }
+.visit-calendar-grid button { width: 100%; min-height: 55px; display: flex; flex-direction: column; gap: 5px; padding: 8px 3px; border: 1px solid #ebc8d7; border-radius: 10px; background: #fff3f7; color: #6b0a27; font-weight: 500; font-size: 0.87rem; }
+.visit-calendar-grid button:disabled { background: #fff; border-color: #f3e7ed; color: #8d7681; cursor: default; font-weight: 400; }
+.visit-calendar-grid button.is-outside { opacity: 0.45; }
+.visit-calendar-grid button.is-selected { background: #6b0a27; color: #fff; border-color: #6b0a27; }
+.visit-calendar-grid button[aria-current="date"] { box-shadow: inset 0 0 0 1px #bb6082; }
+.visit-calendar-grid i, .visit-calendar-legend i { width: 5px; height: 5px; border-radius: 50%; background: #ad3c66; }
+.visit-calendar-grid .is-selected i { background: #f7a8b8; }
+.visit-calendar-legend { display: flex; align-items: center; gap: 7px; color: #805466; font-size: 0.7rem; margin: 16px 0 0; }
+.visit-calendar-legend i { flex-shrink: 0; }
+.visit-day-times { border: 0; border-top: 1px solid var(--line); padding: 18px 0 0; margin: 0; display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.visit-day-times legend { font-size: 0.88rem; font-weight: 500; padding: 0 10px 0 0; }
+.visit-day-times > p { font-size: 0.78rem; color: #805466; margin: 0; }
+.visit-day-times label { display: flex; align-items: center; gap: 7px; background: #fff; border: 1px solid #d9aabd; border-radius: 8px; padding: 9px 12px; font-size: 0.85rem; cursor: pointer; }
+.visit-day-times label.is-selected { background: #fbe3ec; border-color: #6b0a27; }
+.visit-day-times input { width: 14px; height: 14px; margin: 0; accent-color: #6b0a27; }
+.visit-contact-fields { display: grid; gap: 18px; border-top: 1px solid var(--line); padding-top: 24px; }
+.visit-contact-fields h2 { font-size: 1.8rem; margin: 0; }
+.visit-contact-fields > p { font-size: 0.82rem; line-height: 1.6; margin: 0; }
+.visit-contact-fields .visit-privacy { font-size: 0.72rem; color: #805466; }
+.visit-form-fields .check { display: flex; align-items: center; gap: 10px; font-size: 0.83rem; }
+.visit-form-fields .check input { width: 16px; height: 16px; }
+.visit-request-summary { background: #fceaf1; border: 1px solid #ebbed0; border-radius: 18px; padding: 26px; position: sticky; top: 24px; }
+.visit-request-summary .eyebrow { font-size: 0.66rem; margin-bottom: 16px; }
+.visit-request-summary h2 { font-size: 2.15rem; line-height: 1.15; margin-bottom: 26px; }
+.visit-request-summary dl { margin: 0 0 22px; }
+.visit-request-summary dt { font-size: 0.73rem; margin-top: 17px; font-weight: 600; }
+.visit-request-summary dd { margin: 7px 0 0; font-size: 0.88rem; line-height: 1.6; }
+.visit-request-summary dd small { display: block; font-size: 0.7rem; }
+.visit-request-summary > p:not(.eyebrow) { font-size: 0.79rem; line-height: 1.7; padding-top: 19px; border-top: 1px solid #ebbed0; }
+.visit-request-summary > button { width: 100%; margin-top: 7px; font-size: 0.82rem; padding: 13px; border-radius: 9px; }
+.visit-request-summary > small { display: block; margin-top: 12px; font-size: 0.68rem; line-height: 1.6; text-align: center; }
+.visit-feedback { margin-top: 20px; padding: 15px; border: 1px solid #b55b7c; background: #fff; border-radius: 10px; font-size: 0.8rem; line-height: 1.6; }
+.visit-feedback p:last-child { margin: 0; }
+.visit-feedback.is-success { border-color: #8fbaa4; background: #f0faf4; color: #235b3d; }
+.visit-feedback button { font-size: 0.75rem; margin-top: 12px; }
+.visit-empty { font-size: 0.85rem; }
+@media (max-width: 1000px) { .visit-request { grid-template-columns: minmax(0,1fr); gap: 20px; } .visit-request-summary { position: static; } .visit-request-summary h2 { max-width: 20ch; } }
+@media (max-width: 640px) { .visit-form-fields { padding: 20px 14px; gap: 20px; } .visit-calendar-heading { gap: 8px; } .visit-calendar-heading h2 { font-size: 1.35rem; } .visit-calendar-grid { border-spacing: 2px; } .visit-calendar-grid button { min-height: 46px; border-radius: 7px; font-size: 0.8rem; } .visit-calendar-grid th { font-size: 0.65rem; } .visit-picker-tabs button { font-size: 0.75rem; } .visit-request-summary { padding: 24px; } .visit-request { margin-top: 26px; } }
+@media (max-width: 640px) { .visit-form-fields input:not([type="checkbox"]):not([type="radio"]), .visit-form-fields select, .visit-form-fields textarea { font-size: 1rem; } }
