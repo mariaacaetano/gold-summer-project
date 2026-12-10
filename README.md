@@ -23,9 +23,5 @@ Preserve `.local/mysql` e o volume do banco. Remover o volume com `docker compos
 
 - **Produtos** — Cadastre SKU, nome e categoria. Para publicar, acrescente descrição, valor e fotografia. Os campos de preço do painel usam centavos. Use a ordem das imagens para escolher a foto principal. Um rascunho pode ser conferido pela prévia privada.
 - **Conteúdo** — Edite os registros iniciais e adicione seções editoriais. Use posição, visibilidade e exibição na página inicial. Em Canais comerciais, informe primeiro o perfil HTTPS do Instagram e depois o e-mail. Revise os textos institucionais antes de exibi-los.
-- **Visitas** — Defina uma taxa gratuita com dois zeros, fixa com valores iguais ou uma faixa com valores distintos. Os horários seguem o fuso de São Paulo. Depois de confirmar uma visita pelo Instagram, cadastre um bloqueio. Use `*` para bloquear um dia inteiro.
-- **Acesso** — Um código de recuperação substitui o TOTP em um único login. O comando `npm run admin:recover` troca senha e segredo TOTP, emite novos códigos e revoga sessões.
-
-Execute `npm test` para testes unitários. Instale o Chromium de testes com `npx playwright install chromium` e rode `npm run build` e `npm run test:e2e`. Para o cenário completo, configure um banco local descartável migrado com nome que começa com `gold_test_` e defina `GOLD_E2E_DATABASE_URL` e `TOTP_KEY` no terminal de testes. Os testes criam credenciais, produto e regras de agenda temporários.
-
+- **Entregas** — A página `/entregas`, acessível pelas quatro opções do rodapé, mostra retirada gratuita e taxas locais por bairro. Conforme aprovado pela proprietária, as entregas usam as mesmas regiões ativas e valores cadastrados para visitas. Alterar essas taxas no painel atualiza ambas as páginas. Frete de transportadora/Correios é calculado individualmente por pedido conforme a localidade e o peso da caixa; valores e prazos são consultados pelo Instagram. Pelos Correios, são enviadas somente semijoias; produtos Natura e Avon não são enviados por essa modalidade.
 Consulte [deploy](DEPLOYMENT.md), [arquitetura](ARCHITECTURE.md) e [aceitação](ACCEPTANCE.md).

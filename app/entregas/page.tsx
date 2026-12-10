@@ -67,6 +67,15 @@ export default async function DeliveryPage() {
         <section className="delivery-option" id="envios" aria-labelledby="shipping-title">
           <h2 id="shipping-title">Envios por transportadora/correios</h2>
           <p>
+            O frete dos envios por Correios ou transportadora é calculado
+            individualmente para cada pedido, conforme a localidade de destino
+            e o peso da caixa.
+          </p>
+          <p>
+            <strong>Os envios pelos Correios são exclusivos para semijoias.</strong>{" "}
+            Produtos Natura e Avon não são enviados pelos Correios.
+          </p>
+          <p>
             Consulte o valor do frete e o prazo pelo Instagram, informando seu
             CEP e as peças escolhidas. O valor é confirmado antes do envio.
           </p>
