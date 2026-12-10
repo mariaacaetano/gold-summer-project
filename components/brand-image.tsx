@@ -23,10 +23,10 @@ export default function BrandImage() {
   return (
     <Image
       ref={image}
-      src="/marca/assinatura.png"
+      src="/marca/flor.webp"
       alt="Gold Summer Store"
-      width={130}
-      height={93}
+      width={88}
+      height={88}
       unoptimized
       priority
     />

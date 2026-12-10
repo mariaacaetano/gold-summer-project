@@ -87,6 +87,7 @@ for (const width of [390, 1440]) {
         page.getByRole("heading", { name: "Conjunto Borboleta" }),
       ).toBeVisible();
       const expectedMenu = [
+        "Home",
         "Semijoias",
         "Acessórios",
         "Masculino",

@@ -50,6 +50,7 @@ export default async function Layout({
             <BrandImage />
           </Link>
           <nav className="gold-primary" aria-label="Menu principal">
+            <Link href="/">Home</Link>
             {storeSections.map(({ id, name }) => (
               <Link href={"/catalogo?linha=" + id} key={id}>
                 {name}

@@ -66,6 +66,11 @@
 - Páginas internas usam rosa nos botões, filtros, cabeçalho e detalhes, com fundos suaves.
 - A paleta sazonal da landing page permanece independente das páginas internas.
 
+## Marca no cabeçalho
+
+- Link “Home” adicionado antes das categorias nos menus do computador e do celular.
+- Menu superior usa apenas a flor oficial da marca, com tamanho adaptado ao computador e ao celular. A assinatura completa permanece no rodapé.
+
 ## Atualização editorial
 
 - Nova página inicial com abertura fotográfica, oito categorias ilustradas e os editoriais Borboleta e Búzios.

@@ -33,6 +33,7 @@ export function GoldMenu() {
         }}
       >
         <nav aria-label="Categorias do menu">
+          <Link href="/">Home</Link>
           {storeSections.map(({ id, name }) => (
             <Link key={id} href={"/catalogo?linha=" + id}>
               {name}
