@@ -7,6 +7,12 @@
 - `db:backup` exporta o banco e as imagens em SQL compactado para a futura migração à hospedagem.
 - Painel administrativo conectado ao banco; criação da conta exige senha e confirmação do autenticador no terminal da proprietária.
 
+## Tipografia do site
+
+- Estilo da referência aplicado em todo o site: Lora em itálico, peso 500, nos títulos; Lora regular nos textos, menus, botões e formulários.
+- Títulos da landing, páginas internas, produtos, filtros, serviços e rodapé compartilham o mesmo estilo, com tamanhos adaptados a cada contexto.
+- Texto dos filtros reduzido para 14 px, com rótulos e campos em Lora regular, sem negrito.
+
 ## Atualização editorial
 
 - Nova página inicial com abertura fotográfica, oito categorias ilustradas e os editoriais Borboleta e Búzios.

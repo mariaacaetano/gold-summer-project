@@ -7,7 +7,8 @@
   --petal: #f6c8d9;
   --gold: #c5a36a;
   --line: #e3cdc2;
-  --serif: "Lora Variable", Georgia, serif;
+  --font-body: "Lora Variable", Georgia, serif;
+  --font-heading: var(--font-body);
 }
 * {
   box-sizing: border-box;
@@ -16,7 +17,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--berry);
-  font-family: var(--serif);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
   line-height: 1.55;
 }
 a {
@@ -31,26 +34,43 @@ textarea {
 h1,
 h2,
 h3,
+h4,
+h5,
+h6,
 p {
   margin: 0 0 0.65em;
 }
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-  line-height: 1.09;
+h3,
+h4,
+h5,
+h6,
+.gold-services strong {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   overflow-wrap: anywhere;
 }
 h1 {
   font-size: clamp(3.15rem, 7.4vw, 7.1rem);
-  letter-spacing: -0.033em;
 }
 h2 {
   font-size: clamp(2.3rem, 4vw, 4rem);
 }
 h3 {
   font-size: 1.9rem;
+}
+h4 {
+  font-size: 1.5rem;
+}
+h5 {
+  font-size: 1.25rem;
+}
+h6 {
+  font-size: 1.125rem;
 }
 img {
   display: block;
@@ -202,6 +222,11 @@ button:disabled {
   grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
   gap: 1rem;
   align-items: end;
+  font-size: 0.875rem;
+}
+.filters label {
+  font-size: inherit;
+  font-weight: 400;
 }
 .filters .actions {
   margin: 0;
