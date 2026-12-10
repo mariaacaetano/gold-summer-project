@@ -10,6 +10,7 @@ import { ContentForm, GroupForm, ProductForm, RegionForm, ScheduleForm } from "@
 import { AdminShell, adminSections } from "@/components/admin-shell";
 import { AdminCollection } from "@/components/admin-inputs";
 import { GoldIcon } from "@/components/gold-icon";
+import { AdminLoginFlorals } from "@/components/admin-login-florals";
 export const dynamic = "force-dynamic";
 
 function Badge({ children, active = false }: { children: React.ReactNode; active?: boolean }) {
@@ -21,7 +22,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   const admin = await currentAdmin();
   if (!admin) return (
     <section className="admin-login-page">
-      <div className="admin-login-story"><Link href="/" className="admin-login-brand"><img src="/marca/flor.webp" alt="" width={64} height={64} />Gold Summer Store</Link><div><p className="admin-overline">UM ESPAÇO SÓ SEU</p><h2>Por trás de cada detalhe, <br />tem você.</h2><p>Cuide das suas peças, conte sua história e deixe a sua Gold pronta para encantar.</p></div><span>Permita-se ser sempre o verão.</span></div>
+      <div className="admin-login-story"><AdminLoginFlorals /><Link href="/" className="admin-login-brand"><img src="/marca/flor.webp" alt="" width={64} height={64} />Gold Summer Store</Link><div><p className="admin-overline">UM ESPAÇO SÓ SEU</p><h2>Por trás de cada detalhe, <br />tem você.</h2><p>Cuide das suas peças, conte sua história e deixe a sua Gold pronta para encantar.</p></div><span>Permita-se ser sempre o verão.</span></div>
       <div className="admin-login-side"><div className="admin-login-card"><span className="admin-login-symbol"><GoldIcon name="shield" /></span><p className="admin-overline">BEM-VINDA DE VOLTA</p><h1>Gold Admin</h1><p className="admin-login-intro">Sua loja, organizada. Seu dia, mais leve.</p>{hasDb() ? <Login email={adminEmail} sent={Boolean((await cookies()).get("gold_admin_challenge")?.value)} /> : <p>O acesso administrativo ainda não está disponível.</p>}<Link className="admin-back-link" href="/">Voltar para a loja <Arrow /></Link></div></div>
     </section>
   );

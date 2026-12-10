@@ -1,5 +1,10 @@
 # Aceitação local
 
+## Fundo fluido do admin — 8 de dezembro de 2026
+
+- TypeScript e verificação de espaços do diff aprovados. Entrada conferida no navegador em 1440 × 1000, 1920 × 1500, 390 × 844 e 320 × 568, sem rolagem horizontal ou erros de JavaScript; título e botão de acesso visíveis.
+- Capturas revisadas no computador, painel alto e celular: flores individuais sem faixas de repetição, com menos elementos no celular. Nenhum código de acesso foi solicitado e nenhum cadastro foi alterado.
+
 ## Redesenho do admin — 7 de dezembro de 2026
 
 - Build de produção, TypeScript e 48 testes aprovados; quatro testes Playwright administrativos passaram usando apenas MySQL descartável e SMTP local.

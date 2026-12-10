@@ -1,5 +1,10 @@
 # Histórico
 
+## Fundo fluido na entrada do admin
+
+- A estampa repetida foi substituída por uma composição de flores individuais da marca, com posições proporcionais, tamanhos e rotações diferentes, sem emendas entre blocos de imagem.
+- O celular usa uma composição mais leve para preservar a leitura. A imagem original continua intacta e é reutilizada pelo navegador.
+
 ## Admin mais intuitivo
 
 - Área de gestão com identidade própria, navegação lateral no computador e atalhos adaptados ao celular; tela de entrada renovada mantendo o acesso por código de e-mail.
