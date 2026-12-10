@@ -100,14 +100,6 @@ export default async function Catalog({
                 ))}
               </select>
             </label>
-        <label>
-          Disponibilidade
-          <select name="disponibilidade" defaultValue={val("disponibilidade")}>
-            <option value="">Todas</option>
-            <option value="sim">Disponível</option>
-            <option value="nao">Indisponível</option>
-          </select>
-        </label>
             <label>
               Preço mínimo (R$)
               <input name="min" defaultValue={val("min")} inputMode="decimal" />
