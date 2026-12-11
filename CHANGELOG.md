@@ -1,5 +1,11 @@
 # Histórico
 
+## Compilação na Hostinger
+
+- `npm run build` passa a executar Webpack e o carregamento nativo de `next.config.ts`, permitindo manter o comando simples aceito pelo painel da Hostinger.
+- Ajuste restrito à compilação, preservando a versão do Next.js e as funcionalidades do site.
+- Compilação e 12 cenários de navegação aprovados em cópia isolada com Node.js 22.24.0 e SWC em WASM forçado, incluindo busca e filtros no computador e no celular. A implantação real na Hostinger ainda precisa ser reexecutada.
+
 ## Carrinho e finalização no atendimento
 
 - Favoritos removidos do cabeçalho, dos produtos e das mensagens da loja. O endereço antigo `/favoritos` redireciona ao catálogo.

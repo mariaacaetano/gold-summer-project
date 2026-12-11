@@ -4,7 +4,7 @@
   "scripts": {
     "test": "vitest run",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack --experimental-next-config-strip-types",
     "start": "next start",
     "db:migrate": "node --experimental-strip-types scripts/setup.ts migrate",
     "db:local": "node --experimental-strip-types scripts/local-db.ts setup",
